@@ -24,14 +24,15 @@ const STAT_CARDS = [
 
 const RANK = { urgent: 0, high: 1, normal: 2, low: 3 };
 
-const DashboardHome = ({ range, error, onRangeChange, onRetry }) => {
+const DashboardHome = ({ stats: apiTotals, range, error, onRangeChange, onRetry }) => {
   const { access, edit } = usePermissions();
   // همه‌ی آمار از داده‌ی زنده‌ی پنل محاسبه می‌شود؛ با هر تغییر خودکار به‌روز می‌شود
   const missions = useStore((s) => s.missions);
-  const customers = useStore((s) => s.customers);
-  const installers = useStore((s) => s.installers);
   const qrs = useStore((s) => s.qr);
-  const stats = dashboardStats({ missions, customers, installers });
+  const live = dashboardStats({ missions });
+  // مشتریان و تکنسین‌ها از API: در حال دریافت = اسکلت، خطا/نبود دسترسی = «—»
+  const total = (k) => (apiTotals == null ? null : apiTotals[k] ?? "—");
+  const stats = { ...live, customers: total("customers"), technicians: total("technicians") };
   const siteStats = requestSeries(missions, range);
 
   // درخواست‌هایی که هنوز تکنسین ندارند یا رد شده‌اند
@@ -73,7 +74,7 @@ const DashboardHome = ({ range, error, onRangeChange, onRetry }) => {
               title="نیازمند اقدام"
               hint="درخواست‌های بدون تکنسین؛ فوری‌ها اول"
               actions={
-                <Link to="/missions" className="textlink">
+                <Link to="/dashboard/missions" className="textlink">
                   همه‌ی درخواست‌ها
                 </Link>
               }
@@ -92,7 +93,7 @@ const DashboardHome = ({ range, error, onRangeChange, onRetry }) => {
                       </div>
                       <Badge tone={PRIORITY[m.priority].tone}>{PRIORITY[m.priority].label}</Badge>
                       <Link
-                        to={edit("missions") ? "/missions/assign" : `/missions/${m.id}`}
+                        to={edit("missions") ? "/dashboard/missions/assign" : `/dashboard/missions/${m.id}`}
                         className="btnicon"
                         aria-label={edit("missions") ? "اختصاص تکنسین" : "مشاهده"}
                         title={edit("missions") ? "اختصاص تکنسین" : "مشاهده"}
@@ -111,7 +112,7 @@ const DashboardHome = ({ range, error, onRangeChange, onRetry }) => {
               title="گارانتی‌های رو به پایان"
               hint="تا ۳۰ روز آینده"
               actions={
-                <Link to="/products/warranties" className="textlink">
+                <Link to="/dashboard/products/warranties" className="textlink">
                   همه‌ی گارانتی‌ها
                 </Link>
               }
@@ -127,7 +128,7 @@ const DashboardHome = ({ range, error, onRangeChange, onRetry }) => {
                         <span className="muted">{q.customer}</span>
                       </div>
                       <Badge tone="gold">{tofa(q.w.days)} روز</Badge>
-                      <Link to={`/products/qr/${q.id}`} className="btnicon" aria-label="پرونده محصول" title="پرونده محصول">
+                      <Link to={`/dashboard/products/qr/${q.id}`} className="btnicon" aria-label="پرونده محصول" title="پرونده محصول">
                         <LuArrowLeft />
                       </Link>
                     </li>

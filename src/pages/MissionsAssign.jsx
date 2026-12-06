@@ -5,6 +5,7 @@ import PageHeader from "../component/ui/PageHeader";
 import Badge from "../component/table/Badge";
 import { useToast } from "../component/ToastContext";
 import { useCollection } from "../services/store";
+import useInstallers from "../hooks/useInstallers";
 import { missionsApi } from "../services/actions";
 import { apiErrorMessage } from "../services/apiService";
 import { PRIORITY } from "../services/constants";
@@ -16,7 +17,7 @@ const RANK = { urgent: 0, high: 1, normal: 2, low: 3 };
 const MissionsAssign = () => {
   const toast = useToast();
   const missions = useCollection("missions");
-  const installers = useCollection("installers");
+  const { installers, loading: loadingInstallers, error: installersError } = useInstallers();
 
   const pending = missions
     .filter((m) => !m.installerId && m.stage !== "closed" && m.status !== "cancelled")
@@ -32,7 +33,7 @@ const MissionsAssign = () => {
   const submit = () => {
     try {
       const inst = installers.find((i) => i.id === installerId);
-      missionsApi.assign(mission.id, installerId);
+      missionsApi.assign(mission.id, { id: inst.id, name: inst.name, phone: inst.phone });
       toast.success(`درخواست ${mission.tracking} به ${inst.name} ارجاع شد`);
       setInstallerId(null);
       setSelectedId(null);
@@ -50,7 +51,7 @@ const MissionsAssign = () => {
           <span className="emptystateicon"><LuSend /></span>
           <h2>همه‌ی درخواست‌ها تکنسین دارند</h2>
           <p>درخواست جدید که ثبت شود، اینجا برای تخصیص نمایش داده می‌شود.</p>
-          <Link to="/missions" className="btnsecondary">فهرست درخواست‌ها</Link>
+          <Link to="/dashboard/missions" className="btnsecondary">فهرست درخواست‌ها</Link>
         </div>
       ) : (
         <div className="splitgrid">
@@ -75,7 +76,7 @@ const MissionsAssign = () => {
           <section className="maincard">
             <div className="detailhead">
               <div>
-                <Link to={`/missions/${mission.id}`} className="textlink"><h2 className="sectiontitle">{mission.service}</h2></Link>
+                <Link to={`/dashboard/missions/${mission.id}`} className="textlink"><h2 className="sectiontitle">{mission.service}</h2></Link>
                 <p className="muted">مشتری: {mission.customer} · <span dir="ltr">{toFaDigits(mission.phone)}</span></p>
                 <p className="muted">{mission.city} - {mission.address}</p>
                 <p>{mission.description}</p>
@@ -90,23 +91,32 @@ const MissionsAssign = () => {
 
             <h3 className="subhead">انتخاب نصاب</h3>
             <div className="installerlist">
-              {installers.map((ins) => (
-                <label key={ins.id} className={`installercard ${installerId === ins.id ? "installercardactive" : ""}`}>
-                  <input type="radio" name="installer" checked={installerId === ins.id} onChange={() => setInstallerId(ins.id)} />
-                  <div className="installerinfo">
-                    <strong>{ins.name}</strong>
-                    <span className="muted">
-                      {ins.city}{ins.rating > 0 ? ` · امتیاز ${toFaDigits(ins.rating.toFixed(1))}` : ""} · {tofa(ins.doneJobs)} ماموریت
-                    </span>
-                    <span className="installerphone" dir="ltr">{toFaDigits(ins.phone)}</span>
-                    <span className="installerstatus">
-                      <Badge tone={ins.online ? "success" : "slate"}>{ins.online ? "آنلاین" : "آفلاین"}</Badge>
-                      <Badge tone={activeCount(ins.id) >= 3 ? "gold" : "slate"}>{tofa(activeCount(ins.id))} فعال</Badge>
-                      {rejectedBefore.includes(ins.id) && <Badge tone="danger">قبلاً رد کرده</Badge>}
-                    </span>
-                  </div>
-                </label>
-              ))}
+              {loadingInstallers && <p className="muted">در حال دریافت نصابان...</p>}
+              {installersError && <p className="formerror">{installersError}</p>}
+              {!loadingInstallers && !installersError && installers.length === 0 && <p className="muted">هنوز نصابی ثبت نشده است. از «کارکنان و نصابان ← نصاب‌ها» اضافه کنید.</p>}
+              {installers.map((ins) => {
+                const mine = missions.filter((m) => m.installerId === ins.id);
+                const rated = mine.filter((m) => m.rating);
+                const rating = rated.length ? rated.reduce((s, m) => s + m.rating, 0) / rated.length : 0;
+                const suspended = ins.status !== "active";
+                return (
+                  <label key={ins.id} className={`installercard ${installerId === ins.id ? "installercardactive" : ""}`}>
+                    <input type="radio" name="installer" checked={installerId === ins.id} disabled={suspended} onChange={() => setInstallerId(ins.id)} />
+                    <div className="installerinfo">
+                      <strong>{ins.name}</strong>
+                      <span className="muted">
+                        {rating > 0 ? `امتیاز ${toFaDigits(rating.toFixed(1))} · ` : ""}{tofa(mine.filter((m) => m.stage === "closed").length)} ماموریت انجام‌شده
+                      </span>
+                      <span className="installerphone" dir="ltr">{toFaDigits(ins.phone)}</span>
+                      <span className="installerstatus">
+                        <Badge tone={suspended ? "danger" : "success"}>{suspended ? "معلق" : "فعال"}</Badge>
+                        <Badge tone={activeCount(ins.id) >= 3 ? "gold" : "slate"}>{tofa(activeCount(ins.id))} فعال</Badge>
+                        {rejectedBefore.includes(ins.id) && <Badge tone="danger">قبلاً رد کرده</Badge>}
+                      </span>
+                    </div>
+                  </label>
+                );
+              })}
             </div>
 
             <div className="detailactions">

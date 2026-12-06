@@ -1,93 +1,172 @@
 import React, { useMemo, useState } from "react";
-import { LuPackage, LuPackageCheck, LuTriangleAlert, LuPackageX } from "react-icons/lu";
+import { Link } from "react-router-dom";
+import { LuPencil, LuTrash2, LuImage } from "react-icons/lu";
 import PageHeader from "../component/ui/PageHeader";
-import StatStrip from "../component/ui/StatStrip";
 import SearchBox from "../component/ui/SearchBox";
 import FilterTabs from "../component/ui/FilterTabs";
 import AddAction from "../component/ui/AddAction";
-import RowActions from "../component/ui/RowActions";
+import Pager from "../component/ui/Pager";
 import FormDialog from "../component/crud/FormDialog";
 import ConfirmDialog from "../component/crud/ConfirmDialog";
-import useCrudPage from "../component/crud/useCrudPage";
 import DataTable from "../component/table/DataTable";
 import Badge from "../component/table/Badge";
-import { useCollection } from "../services/store";
-import { productsApi } from "../services/actions";
-import { norm, tofa } from "../utils/format";
+import { useToast } from "../component/ToastContext";
+import usePermissions from "../hooks/usePermissions";
+import useApiList from "../hooks/useApiList";
+import useDebounced from "../hooks/useDebounced";
+import useCategories from "../hooks/useCategories";
+import { api, PRODUCT_UNITS } from "../services/apiService";
+import { logActivity } from "../services/actions";
+import { productFields, productToRow, productPayload, stockState, STOCK_STATE } from "./productForm";
+import { tofa } from "../utils/format";
 
-const LOW = 5; // موجودی کمتر یا مساوی این «کم‌موجود» حساب می‌شود
-const stateOf = (p) => (p.stock === 0 ? "out" : p.stock <= LOW ? "low" : "ok");
-const STATE = {
-  ok: { label: "موجود", tone: "success" },
-  low: { label: "کم‌موجود", tone: "gold" },
-  out: { label: "ناموجود", tone: "danger" },
-};
+const PER_PAGE = 20;
 
+/** فهرست محصولات از /admin/products با فیلتر، جستجو و صفحه‌بندی سمت سرور. */
 const ProductsList = () => {
-  const products = useCollection("products");
-  const categories = useCollection("categories");
-  const { editing, setEditing, deleting, setDeleting, save, remove } = useCrudPage(productsApi, "محصول");
+  const toast = useToast();
+  const { has } = usePermissions();
+  const canCreate = has("products.create");
+  const canEdit = has("products.update");
+  const canDelete = has("products.delete");
+  const { flat: cats } = useCategories();
+
   const [query, setQuery] = useState("");
-  const [tab, setTab] = useState("all");
+  const search = useDebounced(query.trim());
+  const [tab, setTab] = useState("all"); // all | active | inactive | out
+  const [categoryId, setCategoryId] = useState("");
+  const [page, setPage] = useState(1);
+  const [dialog, setDialog] = useState(null); // { type: create | edit | delete, product? }
 
-  const fields = [
-    { key: "name", label: "نام محصول", type: "text", required: true, span: 2 },
-    { key: "category", label: "دسته‌بندی", type: "select", required: true, options: categories.map((c) => c.name) },
-    { key: "stock", label: "موجودی انبار", type: "number", default: "0" },
-    { key: "price", label: "قیمت", type: "money", required: true, span: 2 },
-  ];
+  const params = {
+    search, page, per_page: PER_PAGE,
+    category_id: categoryId,
+    is_active: tab === "active" ? 1 : tab === "inactive" ? 0 : "",
+    in_stock: tab === "out" ? 0 : "",
+  };
+  const { items: rows, meta, loading, error, reload } = useApiList(api.products.list, params);
 
-  const rows = useMemo(() => {
-    const q = norm(query.trim());
-    return products.filter((p) => (tab === "all" || stateOf(p) === tab) && (!q || norm(p.name).includes(q) || norm(p.category).includes(q)));
-  }, [products, query, tab]);
-
-  const n = (s) => products.filter((p) => stateOf(p) === s).length;
+  const categoryOptions = useMemo(() => cats.filter((c) => c.isActive).map((c) => ({ value: String(c.id), label: c.path })), [cats]);
+  const fields = useMemo(() => productFields(categoryOptions), [categoryOptions]);
+  const change = (fn) => (v) => { fn(v); setPage(1); };
 
   const columns = [
-    { key: "name", header: "نام محصول", render: (r) => <strong>{r.name}</strong> },
-    { key: "category", header: "دسته" },
-    { key: "price", header: "قیمت", render: (r) => `${tofa(r.price)} تومان` },
-    { key: "stock", header: "موجودی", render: (r) => tofa(r.stock) },
-    { key: "status", header: "وضعیت", render: (r) => <Badge tone={STATE[stateOf(r)].tone}>{STATE[stateOf(r)].label}</Badge> },
+    {
+      key: "name", header: "محصول",
+      render: (p) => (
+        <Link to={`/dashboard/products/${p.id}`} className="personlink">
+          <span className="prodcell">
+            {p.firstImage ? <img className="prodthumb" src={p.firstImage} alt="" loading="lazy" /> : <span className="prodthumb prodthumb-empty"><LuImage /></span>}
+            <span className="stackcell">
+              <strong>{p.name}</strong>
+              {p.sku && <span className="stackcellsub" dir="ltr">{p.sku}</span>}
+            </span>
+          </span>
+        </Link>
+      ),
+    },
+    { key: "category", header: "دسته", render: (p) => p.categoryName || <span className="muted">—</span> },
+    { key: "price", header: "قیمت", render: (p) => `${tofa(p.price)} تومان` },
+    { key: "stock", header: "موجودی", render: (p) => `${tofa(p.stock)} ${PRODUCT_UNITS[p.unit] || ""}` },
+    {
+      key: "status", header: "وضعیت",
+      render: (p) => (
+        <span className="badgerow">
+          <Badge tone={STOCK_STATE[stockState(p.stock)].tone}>{STOCK_STATE[stockState(p.stock)].label}</Badge>
+          {!p.isActive && <Badge tone="slate">غیرفعال</Badge>}
+        </span>
+      ),
+    },
     {
       key: "actions", header: "", className: "colactions",
-      render: (r) => <RowActions module="products" label={r.name} onEdit={() => setEditing(r)} onDelete={() => setDeleting(r)} />,
+      render: (p) => (
+        <div className="table-actions">
+          {canEdit && <button type="button" className="btnicon" title="ویرایش" aria-label={`ویرایش ${p.name}`} onClick={() => setDialog({ type: "edit", product: p })}><LuPencil /></button>}
+          {canDelete && <button type="button" className="btnicon btnicon-danger" title="حذف" aria-label={`حذف ${p.name}`} onClick={() => setDialog({ type: "delete", product: p })}><LuTrash2 /></button>}
+        </div>
+      ),
     },
   ];
+
+  const done = (msg) => { toast.success(msg); setDialog(null); reload(); };
+  const total = meta?.total;
 
   return (
     <div className="modulepage">
       <PageHeader
         title="فهرست محصولات"
-        subtitle="قیمت و موجودی محصولات؛ وضعیت از روی موجودی انبار تعیین می‌شود"
-        actions={<AddAction module="products" onClick={() => setEditing({})}>محصول جدید</AddAction>}
+        subtitle="قیمت، موجودی، تصاویر و گارانتی محصولات"
+        actions={canCreate ? <AddAction onClick={() => setDialog({ type: "create" })}>محصول جدید</AddAction> : null}
       />
-      <StatStrip
-        items={[
-          { label: "همه‌ی محصولات", value: products.length, icon: LuPackage, tone: "gold" },
-          { label: "موجود", value: n("ok"), icon: LuPackageCheck, tone: "success" },
-          { label: "کم‌موجود", value: n("low"), icon: LuTriangleAlert, tone: "gold" },
-          { label: "ناموجود", value: n("out"), icon: LuPackageX, tone: "danger" },
-        ]}
-      />
-      <div className="toolbar">
-        <FilterTabs value={tab} onChange={setTab} options={[["all", "همه"], ["ok", "موجود"], ["low", "کم‌موجود"], ["out", "ناموجود"]]} />
-        <SearchBox value={query} onChange={setQuery} placeholder="جستجوی نام یا دسته..." />
-      </div>
-      <DataTable columns={columns} rows={rows} empty="محصولی پیدا نشد." footer={`${tofa(rows.length)} محصول`} />
 
-      {editing && (
+      <div className="toolbar">
+        <FilterTabs value={tab} onChange={change(setTab)} options={[["all", "همه"], ["active", "فعال"], ["inactive", "غیرفعال"], ["out", "ناموجود"]]} />
+        <span className="fieldbox toolbarselect">
+          <select value={categoryId} onChange={(e) => change(setCategoryId)(e.target.value)} aria-label="فیلتر دسته‌بندی">
+            <option value="">همه‌ی دسته‌ها</option>
+            {cats.map((c) => <option key={c.id} value={c.id}>{c.path}</option>)}
+          </select>
+        </span>
+        <SearchBox value={query} onChange={change(setQuery)} placeholder="جستجوی نام، slug یا SKU..." />
+      </div>
+
+      {error && (
+        <div className="errorbanner" role="alert">
+          <span>{error}</span>
+          <button type="button" className="btnghost" onClick={reload}>تلاش دوباره</button>
+        </div>
+      )}
+
+      <DataTable
+        columns={columns}
+        rows={rows}
+        empty={loading ? "در حال بارگذاری..." : "محصولی پیدا نشد."}
+        footer={loading ? "در حال دریافت اطلاعات..." : `${tofa(total ?? rows.length)} محصول`}
+      />
+      <Pager page={page} lastPage={meta?.lastPage || 1} onChange={setPage} />
+
+      {dialog?.type === "create" && (
         <FormDialog
-          title={editing.id ? "ویرایش محصول" : "محصول جدید"}
+          title="محصول جدید"
           fields={fields}
-          row={editing.id ? editing : null}
-          onSubmit={save}
-          onClose={() => setEditing(null)}
+          row={{}}
           size="md"
+          onSubmit={async (v) => {
+            await api.products.create(productPayload(v));
+            logActivity("create", "ثبت محصول", v.name);
+            setPage(1);
+            done("محصول اضافه شد؛ تصاویر و گارانتی را از صفحه‌ی محصول اضافه کنید");
+          }}
+          onClose={() => setDialog(null)}
         />
       )}
-      {deleting && <ConfirmDialog title="حذف محصول" message={`«${deleting.name}» حذف شود؟`} onConfirm={remove} onClose={() => setDeleting(null)} />}
+      {dialog?.type === "edit" && (
+        <FormDialog
+          title="ویرایش محصول"
+          fields={fields}
+          row={productToRow(dialog.product)}
+          size="md"
+          onSubmit={async (v) => {
+            await api.products.update(dialog.product.id, productPayload(v));
+            logActivity("update", "ویرایش محصول", v.name);
+            done("تغییرات ذخیره شد");
+          }}
+          onClose={() => setDialog(null)}
+        />
+      )}
+      {dialog?.type === "delete" && (
+        <ConfirmDialog
+          title="حذف محصول"
+          message={`«${dialog.product.name}» حذف شود؟ (تصاویر و پیوند گارانتی آن نگه داشته می‌شود.)`}
+          onConfirm={async () => {
+            await api.products.destroy(dialog.product.id);
+            logActivity("delete", "حذف محصول", dialog.product.name);
+            toast.success("محصول حذف شد");
+            reload();
+          }}
+          onClose={() => setDialog(null)}
+        />
+      )}
     </div>
   );
 };

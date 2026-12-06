@@ -7,27 +7,35 @@ import BarList from "../component/ui/BarList";
 import Person from "../component/ui/Person";
 import DataTable from "../component/table/DataTable";
 import { useCollection } from "../services/store";
+import useInstallers from "../hooks/useInstallers";
 import { REPORT_BASE } from "../services/constants";
 import { toFaDigits, tofa } from "../utils/format";
 
-// گزارش عملکرد تکنسین‌ها از روی نصابان و درخواست‌های واقعی
+// گزارش عملکرد تکنسین‌ها: فهرست و نام نصاب‌ها از workforce API، آمار از ماموریت‌ها
 const ReportTechnicians = () => {
-  const installers = useCollection("installers");
   const missions = useCollection("missions");
+  const { installers, error } = useInstallers();
 
-  const rows = useMemo(
-    () =>
-      installers.map((i) => ({
-        id: i.id,
-        name: i.name,
-        done: i.doneJobs,
-        rating: i.rating,
-        active: missions.filter((m) => m.installerId === i.id && ["assigned", "inprogress"].includes(m.stage)).length,
-        rejected: missions.reduce((s, m) => s + (m.rejections || []).filter((r) => r.installerId === i.id).length, 0),
+  const rows = useMemo(() => {
+    // همه‌ی نصاب‌های تأییدشده (حتی بدون ماموریت) + شناسه‌هایی که فقط در ماموریت‌های محلی مانده‌اند
+    const byId = new Map(installers.map((i) => [i.id, { id: i.id, name: i.name }]));
+    missions.forEach((m) => {
+      const ids = new Set([m.installerId, ...(m.rejections || []).map((r) => r.installerId)].filter(Boolean));
+      ids.forEach((id) => { if (!byId.has(id)) byId.set(id, { id, name: m.installer || `تکنسین ${id}` }); });
+    });
+    return [...byId.values()].map((i) => {
+      const mine = missions.filter((m) => m.installerId === i.id);
+      const ratedMissions = mine.filter((m) => m.rating);
+      return {
+        ...i,
+        done: mine.filter((m) => m.stage === "closed").length,
+        rating: ratedMissions.length ? ratedMissions.reduce((a, m) => a + m.rating, 0) / ratedMissions.length : 0,
+        active: mine.filter((m) => ["assigned", "inprogress"].includes(m.stage)).length,
+        rejected: missions.reduce((a, m) => a + (m.rejections || []).filter((r) => r.installerId === i.id).length, 0),
         avgHours: REPORT_BASE.avgHours[i.name] ?? null,
-      })),
-    [installers, missions],
-  );
+      };
+    });
+  }, [missions, installers]);
 
   const rated = rows.filter((r) => r.rating > 0);
   const avgRating = rated.reduce((s, r) => s + r.rating, 0) / (rated.length || 1);
@@ -46,6 +54,7 @@ const ReportTechnicians = () => {
   return (
     <div className="modulepage">
       <PageHeader title="عملکرد تکنسین‌ها" subtitle="بر اساس ماموریت‌های بسته‌شده و امتیاز مشتریان" />
+      {error && <p className="formerror" role="alert">{error}</p>}
       <StatStrip
         items={[
           { label: "ماموریت انجام‌شده", value: rows.reduce((s, r) => s + r.done, 0), icon: LuCircleCheck, tone: "success" },

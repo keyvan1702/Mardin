@@ -11,9 +11,9 @@ import { apiErrorMessage } from "../services/apiService";
 import { daysFromNow } from "../utils/warranty";
 
 const TYPES = {
-  pages: { one: "صفحه", list: "/site-content/pages", slug: true, author: false, dateKey: "updatedAt" },
-  articles: { one: "مقاله", list: "/site-content/articles", slug: false, author: true, dateKey: "date" },
-  news: { one: "خبر", list: "/site-content/news", slug: false, author: false, dateKey: "date" },
+  pages: { one: "صفحه", list: "/dashboard/site-content/pages", slug: true, author: false, dateKey: "updatedAt" },
+  articles: { one: "مقاله", list: "/dashboard/site-content/articles", slug: false, author: true, dateKey: "date" },
+  news: { one: "خبر", list: "/dashboard/site-content/news", slug: false, author: false, dateKey: "date" },
 };
 
 // ثبت و ویرایش صفحه، مقاله و خبر (مدیریت محتوای ساده)
@@ -47,7 +47,7 @@ const ContentForm = () => {
     return (
       <div className="modulepage">
         <PageHeader title="مورد پیدا نشد" subtitle="این محتوا وجود ندارد یا حذف شده است" />
-        <Link to="/site-content/pages" className="btnsecondary"><LuArrowRight /> بازگشت</Link>
+        <Link to="/dashboard/site-content/pages" className="btnsecondary"><LuArrowRight /> بازگشت</Link>
       </div>
     );
   }

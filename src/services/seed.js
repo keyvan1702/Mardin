@@ -12,43 +12,6 @@ const Y = () => jalaliYear();
 export function makeSeed() {
   const year = Y();
 
-  const staff = [
-    { id: 1, name: "علی کیوانلو", title: "مدیر کل", roleKey: "manager", phone: "09121110001", city: "تهران", username: "admin", password: "1234", active: true },
-    { id: 2, name: "مریم احمدی", title: "اپراتور پشتیبانی", roleKey: "operator", phone: "09354445566", city: "تهران", username: "operator", password: "1234", active: true },
-    { id: 3, name: "لیلا بهرامی", title: "حسابدار", roleKey: "accountant", phone: "09121110006", city: "تهران", username: "accountant", password: "1234", active: true },
-    { id: 4, name: "رضا صادقی", title: "تکنسین ارشد", roleKey: "technician", phone: "09121112233", city: "تهران", username: "tech", password: "1234", active: true },
-    { id: 5, name: "کاظم رحیمی", title: "تکنسین", roleKey: "technician", phone: "09187778899", city: "کرج", username: "kazem", password: "1234", active: false },
-  ];
-
-  const customers = [
-    { id: 1, name: "مهدی رضایی", phone: "09121234567", email: "mahdi@example.com", city: "تهران", address: "خیابان ولیعصر، پلاک ۱۲", status: "active", note: "", joinedAt: daysFromNow(-120) },
-    { id: 2, name: "زهرا کریمی", phone: "09351112233", email: "zahra@example.com", city: "اصفهان", address: "خیابان چهارباغ، کوچه ۵", status: "active", note: "", joinedAt: daysFromNow(-95) },
-    { id: 3, name: "حسین نادری", phone: "09189998877", email: "hossein@example.com", city: "مشهد", address: "بلوار وکیل‌آباد", status: "inactive", note: "", joinedAt: daysFromNow(-200) },
-    { id: 4, name: "نگین شریفی", phone: "09127776655", email: "negin@example.com", city: "شیراز", address: "خیابان زند، پلاک ۴۲", status: "active", note: "", joinedAt: daysFromNow(-60) },
-    { id: 5, name: "امیر قاسمی", phone: "09364445566", email: "amir@example.com", city: "تبریز", address: "خیابان امام", status: "blocked", note: "عدم پرداخت فاکتور", joinedAt: daysFromNow(-260) },
-  ];
-
-  const installers = [
-    { id: 1, name: "رضا صادقی", phone: "09121112233", city: "تهران", rating: 4.8, doneJobs: 132, online: true },
-    { id: 2, name: "علی موسوی", phone: "09123334455", city: "تهران", rating: 4.6, doneJobs: 87, online: true },
-    { id: 3, name: "سعید کاظمی", phone: "09356667788", city: "کرج", rating: 4.9, doneJobs: 210, online: false },
-    { id: 4, name: "حمید نوری", phone: "09199998877", city: "تهران", rating: 4.3, doneJobs: 45, online: true },
-  ];
-
-  const categories = [
-    { id: 1, name: "درب کرکره‌ای" }, { id: 2, name: "جکی" }, { id: 3, name: "ریلی" },
-    { id: 4, name: "سایبان برقی" }, { id: 5, name: "اپراتور" },
-  ];
-
-  const products = [
-    { id: 1, name: "درب کرکره‌ای برقی ۳ متری", category: "درب کرکره‌ای", price: 4200000, stock: 12 },
-    { id: 2, name: "درب کرکره‌ای صنعتی ۵ متری", category: "درب کرکره‌ای", price: 8900000, stock: 5 },
-    { id: 3, name: "اپراتور جکی ۶۰۰ کیلوگرم", category: "جکی", price: 3200000, stock: 0 },
-    { id: 4, name: "سایبان برقی ۴ متری", category: "سایبان برقی", price: 6100000, stock: 7 },
-    { id: 5, name: "درب ریلی اتوماتیک", category: "ریلی", price: 7400000, stock: 3 },
-    { id: 6, name: "ریموت کنترل ۴ کاناله (قطعه)", category: "اپراتور", price: 350000, stock: 40 },
-  ];
-
   const services = [
     { id: 1, name: "نصب کرکره برقی", basePrice: 1500000, active: true },
     { id: 2, name: "تعمیر موتور کرکره", basePrice: 850000, active: true },
@@ -78,21 +41,6 @@ export function makeSeed() {
     { id: 2, title: "ورکشاپ عیب‌یابی موتور و ریموت", instructor: "سعید کاظمی", date: daysFromNow(25), capacity: 20, enrolled: 20, status: "full", location: "آنلاین" },
     { id: 3, title: "ورکشاپ ایمنی و نگهداری درب‌های برقی", instructor: "علی موسوی", date: daysFromNow(45), capacity: 25, enrolled: 8, status: "open", location: "اصفهان" },
     { id: 4, title: "ورکشاپ نصب سایبان برقی", instructor: "حمید نوری", date: daysFromNow(-40), capacity: 30, enrolled: 30, status: "done", location: "مشهد" },
-  ];
-
-  const registrations = [
-    { id: 1, name: "مهدی رضایی", phone: "09121234567", workshopId: 1, createdAt: daysFromNow(-9), status: "confirmed" },
-    { id: 2, name: "زهرا کریمی", phone: "09351112233", workshopId: 2, createdAt: daysFromNow(-8), status: "confirmed" },
-    { id: 3, name: "نگین شریفی", phone: "09127776655", workshopId: 3, createdAt: daysFromNow(-4), status: "pending" },
-    { id: 4, name: "حسین نادری", phone: "09189998877", workshopId: 1, createdAt: daysFromNow(-7), status: "canceled" },
-    { id: 5, name: "سمیرا رستمی", phone: "09357778899", workshopId: 3, createdAt: daysFromNow(-3), status: "prereg" },
-    { id: 6, name: "امیر حسینی", phone: "09123456789", workshopId: 2, createdAt: daysFromNow(-2), status: "prereg" },
-  ];
-
-  const resumes = [
-    { id: 1, name: "امیر حسینی", phone: "09123456789", email: "amir.h@example.com", city: "تهران", position: "نصاب کرکره برقی", experience: "۳ سال سابقه نصب کرکره و درب برقی", submittedAt: daysFromNow(-3), status: "pending", note: "" },
-    { id: 2, name: "سمیرا رستمی", phone: "09357778899", email: "samira@example.com", city: "کرج", position: "پشتیبان مشتریان", experience: "۲ سال تجربه پشتیبانی تلفنی", submittedAt: daysFromNow(-6), status: "approved", note: "مصاحبه تلفنی موفق بود." },
-    { id: 3, name: "سعید فروغی", phone: "09121113344", email: "saeed@example.com", city: "تهران", position: "نصاب کرکره برقی", experience: "بدون سابقه", submittedAt: daysFromNow(-8), status: "rejected", note: "نیاز به سابقه کار مرتبط." },
   ];
 
   const qr = [
@@ -145,7 +93,7 @@ export function makeSeed() {
   ];
 
   return {
-    staff, customers, installers, categories, products, services, missions, workshops, registrations, resumes,
+    services, missions, workshops,
     qr, pages, articles, news, slides, invoices, notifyRules,
     notifyLog: [
       { id: 3, event: "ثبت درخواست", to: "مهدی رضایی", channel: "inapp", status: "delivered", at: agoISO(0, 3), text: "" },
@@ -153,9 +101,8 @@ export function makeSeed() {
       { id: 1, event: "اعزام تکنسین", to: "09121234567", channel: "sms", status: "delivered", at: agoISO(1, 4.5), text: "" },
     ],
     inbox: [
-      { id: 3, title: "درخواست فوری جدید", text: `MR-${year}-0105 • تعمیر موتور کرکره • تهران`, at: agoISO(0, 3), unread: true, to: "/missions/105" },
-      { id: 2, title: "ماموریت رد شد", text: `سعید کاظمی ماموریت MR-${year}-0103 را رد کرد`, at: agoISO(1, 22), unread: true, to: "/missions/103" },
-      { id: 1, title: "رزومه‌ی جدید", text: "امیر حسینی برای «نصاب کرکره برقی» درخواست داده است", at: agoISO(3), unread: false, to: "/registrations/resumes" },
+      { id: 3, title: "درخواست فوری جدید", text: `MR-${year}-0105 • تعمیر موتور کرکره • تهران`, at: agoISO(0, 3), unread: true, to: "/dashboard/missions/105" },
+      { id: 2, title: "ماموریت رد شد", text: `سعید کاظمی ماموریت MR-${year}-0103 را رد کرد`, at: agoISO(1, 22), unread: true, to: "/dashboard/missions/103" },
     ],
     activity: [
       { id: 2, user: "مریم احمدی", type: "assign", action: "ارجاع درخواست به تکنسین", target: `MR-${year}-0101 ← رضا صادقی`, at: agoISO(1, 4.5) },

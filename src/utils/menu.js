@@ -1,10 +1,13 @@
 import {
   LuHouse, LuUsers, LuBriefcase, LuSend, LuPackage, LuFileText, LuGraduationCap, LuHeadphones,
   LuSettings, LuList, LuTags, LuNewspaper, LuImage, LuSlidersHorizontal, LuUserCog, LuClipboardList,
-  LuFileUser, LuWrench, LuHistory, LuUserRound, LuQrCode, LuBadgeCheck, LuReceipt, LuFilePlus,
+  LuWrench, LuHistory, LuUserRound, LuQrCode, LuBadgeCheck, LuReceipt, LuFilePlus,
   LuTrendingUp, LuScrollText, LuBell, LuShieldCheck, LuBookOpen, LuTriangleAlert, LuUserPlus, LuLayoutTemplate,
 } from "react-icons/lu";
 import { canAccess, canEdit } from "./permissions";
+
+// پنل مدیریت زیر این مسیر است؛ مسیرهای ریشه برای سایت عمومی‌اند
+export const DASH = "/dashboard";
 
 /**
  * تنها منبع تعریف بخش‌ها (منو، میان‌بر داشبورد، مسیرها).
@@ -13,89 +16,83 @@ import { canAccess, canEdit } from "./permissions";
  * ساختار بر اساس «پنل مدیریت» در پیوست شماره ۱ قرارداد است.
  */
 export const MENU_ITEMS = [
-  { key: "dashboard", label: "داشبورد", icon: LuHouse, path: "/", end: true, module: "dashboard" },
+  { key: "dashboard", label: "داشبورد", icon: LuHouse, path: DASH, end: true, module: "dashboard" },
+
+  { key: "customers", label: "مدیریت مشتریان", icon: LuUsers, path: DASH + "/customers", module: "customers", quick: true },
 
   {
-    key: "customers", label: "مدیریت مشتریان", icon: LuUsers, path: "/customers", module: "customers", quick: true,
+    key: "staff", label: "کارکنان و نصابان", icon: LuBriefcase, path: DASH + "/staff",
     children: [
-      { key: "customers-list", label: "فهرست مشتریان", path: "/customers", end: true, icon: LuList },
-      { key: "customers-new", label: "افزودن مشتری", path: "/customers/new", icon: LuUserPlus, needsEdit: true },
+      { key: "staff-list", label: "فهرست کارکنان", path: DASH + "/staff", end: true, icon: LuUserRound, module: "staff" },
+      { key: "staff-installers", label: "نصاب‌ها", path: DASH + "/staff/installers", icon: LuWrench, module: "installers" },
+      { key: "staff-roles", label: "نقش‌ها و دسترسی‌ها", path: DASH + "/staff/roles", icon: LuShieldCheck, module: "roles" },
     ],
   },
 
   {
-    key: "staff", label: "کارکنان و نصابان", icon: LuBriefcase, path: "/staff",
+    key: "missions", label: "درخواست‌های خدمات", icon: LuSend, path: DASH + "/missions", module: "missions", quick: true,
     children: [
-      { key: "staff-list", label: "فهرست کارکنان", path: "/staff", end: true, icon: LuUserRound, module: "staff" },
-      { key: "staff-installers", label: "نصاب‌ها", path: "/staff/installers", icon: LuWrench, module: "installers" },
-      { key: "staff-roles", label: "نقش‌ها و دسترسی‌ها", path: "/staff/roles", icon: LuShieldCheck, module: "roles" },
+      { key: "missions-active", label: "فهرست درخواست‌ها", path: DASH + "/missions", end: true, icon: LuClipboardList },
+      { key: "missions-new", label: "ثبت درخواست", path: DASH + "/missions/new", icon: LuFilePlus, needsEdit: true },
+      { key: "missions-assign", label: "تخصیص به تکنسین", path: DASH + "/missions/assign", icon: LuUserRound, needsEdit: true },
+      { key: "missions-history", label: "تاریخچه", path: DASH + "/missions/history", icon: LuHistory },
     ],
   },
 
   {
-    key: "missions", label: "درخواست‌های خدمات", icon: LuSend, path: "/missions", module: "missions", quick: true,
+    key: "products", label: "محصولات و QR", icon: LuPackage, path: DASH + "/products", quick: true,
     children: [
-      { key: "missions-active", label: "فهرست درخواست‌ها", path: "/missions", end: true, icon: LuClipboardList },
-      { key: "missions-new", label: "ثبت درخواست", path: "/missions/new", icon: LuFilePlus, needsEdit: true },
-      { key: "missions-assign", label: "تخصیص به تکنسین", path: "/missions/assign", icon: LuUserRound, needsEdit: true },
-      { key: "missions-history", label: "تاریخچه", path: "/missions/history", icon: LuHistory },
+      { key: "products-list", label: "فهرست محصولات", path: DASH + "/products", end: true, icon: LuList, module: "products" },
+      { key: "products-categories", label: "دسته‌بندی‌ها", path: DASH + "/products/categories", icon: LuTags, module: "products" },
+      { key: "products-qr", label: "QR کد و پرونده محصول", path: DASH + "/products/qr", icon: LuQrCode, module: "qr" },
+      { key: "products-warranty-plans", label: "پلن‌های گارانتی", path: DASH + "/products/warranty-plans", icon: LuShieldCheck, module: "warranty" },
+      { key: "products-warranties", label: "گارانتی و سرویس", path: DASH + "/products/warranties", icon: LuBadgeCheck, module: "warranty" },
+    ],
+  },
+
+  { key: "services", label: "مدیریت خدمات", icon: LuHeadphones, path: DASH + "/services", module: "services" },
+
+  {
+    key: "registrations", label: "دوره‌ها و ورکشاپ‌ها", icon: LuGraduationCap, path: DASH + "/registrations", module: "courses",
+    children: [
+      { key: "registrations-workshops", label: "ورکشاپ‌ها", path: DASH + "/registrations/workshops", end: true, icon: LuGraduationCap },
+      { key: "registrations-learners", label: "هنرجوها", path: DASH + "/registrations/learners", icon: LuUsers },
     ],
   },
 
   {
-    key: "products", label: "محصولات و QR", icon: LuPackage, path: "/products", quick: true,
+    key: "site-content", label: "محتوای وبسایت", icon: LuFileText, path: DASH + "/site-content", module: "content", quick: true,
     children: [
-      { key: "products-list", label: "فهرست محصولات", path: "/products", end: true, icon: LuList, module: "products" },
-      { key: "products-categories", label: "دسته‌بندی‌ها", path: "/products/categories", icon: LuTags, module: "products" },
-      { key: "products-qr", label: "QR کد و پرونده محصول", path: "/products/qr", icon: LuQrCode, module: "qr" },
-      { key: "products-warranties", label: "گارانتی و سرویس", path: "/products/warranties", icon: LuBadgeCheck, module: "warranty" },
-    ],
-  },
-
-  { key: "services", label: "مدیریت خدمات", icon: LuHeadphones, path: "/services", module: "services" },
-
-  {
-    key: "registrations", label: "دوره‌ها و ورکشاپ‌ها", icon: LuGraduationCap, path: "/registrations", module: "courses",
-    children: [
-      { key: "registrations-workshops", label: "ورکشاپ‌ها", path: "/registrations/workshops", end: true, icon: LuGraduationCap },
-      { key: "registrations-workshop-members", label: "ثبت‌نام و پیش‌ثبت‌نام", path: "/registrations/workshops/registrations", icon: LuUsers },
-      { key: "registrations-resumes", label: "بررسی رزومه‌ها", path: "/registrations/resumes", icon: LuFileUser },
+      { key: "site-pages", label: "صفحات", path: DASH + "/site-content/pages", icon: LuLayoutTemplate },
+      { key: "site-articles", label: "مقالات", path: DASH + "/site-content/articles", icon: LuBookOpen },
+      { key: "site-news", label: "اخبار", path: DASH + "/site-content/news", icon: LuNewspaper },
+      { key: "site-slider", label: "اسلایدر", path: DASH + "/site-content/slider", icon: LuImage },
     ],
   },
 
   {
-    key: "site-content", label: "محتوای وبسایت", icon: LuFileText, path: "/site-content", module: "content", quick: true,
+    key: "finance", label: "فاکتور و پرداخت", icon: LuReceipt, path: DASH + "/finance", module: "invoices", quick: true,
     children: [
-      { key: "site-pages", label: "صفحات", path: "/site-content/pages", icon: LuLayoutTemplate },
-      { key: "site-articles", label: "مقالات", path: "/site-content/articles", icon: LuBookOpen },
-      { key: "site-news", label: "اخبار", path: "/site-content/news", icon: LuNewspaper },
-      { key: "site-slider", label: "اسلایدر", path: "/site-content/slider", icon: LuImage },
+      { key: "finance-list", label: "فاکتورها", path: DASH + "/finance", end: true, icon: LuReceipt },
+      { key: "finance-new", label: "ثبت فاکتور", path: DASH + "/finance/new", icon: LuFilePlus, needsEdit: true },
     ],
   },
 
   {
-    key: "finance", label: "فاکتور و پرداخت", icon: LuReceipt, path: "/finance", module: "invoices", quick: true,
+    key: "reports", label: "گزارش‌ها", icon: LuTrendingUp, path: DASH + "/reports", module: "reports", quick: true,
     children: [
-      { key: "finance-list", label: "فاکتورها", path: "/finance", end: true, icon: LuReceipt },
-      { key: "finance-new", label: "ثبت فاکتور", path: "/finance/new", icon: LuFilePlus, needsEdit: true },
+      { key: "reports-technicians", label: "عملکرد تکنسین‌ها", path: DASH + "/reports", end: true, icon: LuWrench },
+      { key: "reports-faults", label: "خرابی‌ها و خدمات", path: DASH + "/reports/faults", icon: LuTriangleAlert },
+      { key: "reports-activity", label: "لاگ فعالیت‌ها", path: DASH + "/reports/activity", icon: LuScrollText, module: "activity" },
     ],
   },
 
   {
-    key: "reports", label: "گزارش‌ها", icon: LuTrendingUp, path: "/reports", module: "reports", quick: true,
+    key: "settings", label: "تنظیمات", icon: LuSettings, path: DASH + "/settings", bottom: true,
     children: [
-      { key: "reports-technicians", label: "عملکرد تکنسین‌ها", path: "/reports", end: true, icon: LuWrench },
-      { key: "reports-faults", label: "خرابی‌ها و خدمات", path: "/reports/faults", icon: LuTriangleAlert },
-      { key: "reports-activity", label: "لاگ فعالیت‌ها", path: "/reports/activity", icon: LuScrollText, module: "activity" },
-    ],
-  },
-
-  {
-    key: "settings", label: "تنظیمات", icon: LuSettings, path: "/settings", bottom: true,
-    children: [
-      { key: "settings-general", label: "عمومی", path: "/settings", end: true, icon: LuSlidersHorizontal, module: "settings" },
-      { key: "settings-notifications", label: "اعلان‌ها و پیامک", path: "/settings/notifications", icon: LuBell, module: "notifications" },
-      { key: "settings-profile", label: "پروفایل من", path: "/settings/profile", icon: LuUserCog, module: "profile" },
+      { key: "settings-general", label: "عمومی", path: DASH + "/settings", end: true, icon: LuSlidersHorizontal, module: "settings" },
+      { key: "settings-notifications", label: "اعلان‌ها و پیامک", path: DASH + "/settings/notifications", icon: LuBell, module: "notifications" },
+      { key: "settings-profile", label: "پروفایل من", path: DASH + "/settings/profile", icon: LuUserCog, module: "profile" },
     ],
   },
 ];

@@ -41,7 +41,7 @@ const MissionsList = () => {
   const urgent = missions.filter((m) => m.priority === "urgent" && FILTERS.open(m)).length;
 
   const columns = [
-    { key: "tracking", header: "شماره پیگیری", render: (r) => <Link to={`/missions/${r.id}`} className="textlink" dir="ltr">{toFaDigits(r.tracking)}</Link> },
+    { key: "tracking", header: "شماره پیگیری", render: (r) => <Link to={`/dashboard/missions/${r.id}`} className="textlink" dir="ltr">{toFaDigits(r.tracking)}</Link> },
     { key: "customer", header: "مشتری", render: (r) => <Person name={r.customer} sub={r.service} /> },
     { key: "city", header: "شهر" },
     { key: "priority", header: "اولویت", render: (r) => <Badge tone={PRIORITY[r.priority].tone}>{PRIORITY[r.priority].label}</Badge> },
@@ -55,7 +55,7 @@ const MissionsList = () => {
       <PageHeader
         title="فهرست درخواست‌ها"
         subtitle="هر درخواست شماره پیگیری، اولویت و وضعیت چندمرحله‌ای دارد؛ برای دیدن جزئیات و پیشبرد کار روی شماره بزنید"
-        actions={<AddAction module="missions" to="/missions/new">ثبت درخواست</AddAction>}
+        actions={<AddAction module="missions" to="/dashboard/missions/new">ثبت درخواست</AddAction>}
       />
       <StatStrip
         items={[

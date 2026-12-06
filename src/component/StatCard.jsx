@@ -11,7 +11,7 @@ const StatCard = ({ icon: Icon, label, value, tone = "gold" }) => (
       {value == null ? (
         <span className="skeleton skeleton-num" />
       ) : (
-        <strong className="statcardvalue">{tofa(value)}</strong>
+        <strong className="statcardvalue">{typeof value === "number" ? tofa(value) : value}</strong>
       )}
       <span className="statcardlabel">{label}</span>
     </div>

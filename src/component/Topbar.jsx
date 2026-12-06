@@ -3,13 +3,14 @@ import { Link, useNavigate } from "react-router-dom";
 import {
   LuSearch, LuBell, LuChevronDown, LuMenu, LuSun, LuMoon, LuSettings, LuLogOut,
 } from "react-icons/lu";
-import { getStoredUser, clearUser } from "./Login";
+import { clearUser } from "./Login";
+import useSessionUser from "../hooks/useSessionUser";
 import { useTheme } from "./ThemeContext";
 import { useToast } from "./ToastContext";
 import { MENU_LEAVES } from "../utils/menu";
 import { ROLE_LABELS, canAccess, normalizeRole } from "../utils/permissions";
 import { fmtDateTime, initials, norm, tofa } from "../utils/format";
-import { useCollection, useStore } from "../services/store";
+import { useCollection } from "../services/store";
 import { notifyApi } from "../services/actions";
 
 // بستن یک پنجره‌ی بازشو با کلیک بیرون یا Esc
@@ -31,14 +32,13 @@ const Topbar = ({ onMenuClick }) => {
   const navigate = useNavigate();
   const toast = useToast();
   const { theme, toggleTheme } = useTheme();
-  const user = getStoredUser();
+  const user = useSessionUser();
   const role = normalizeRole(user?.role);
 
   const [query, setQuery] = useState("");
   const [profileOpen, setProfileOpen] = useState(false);
   const [bellOpen, setBellOpen] = useState(false);
   const inbox = useCollection("inbox"); // اعلان‌های داخلی؛ با رویدادهای واقعی پنل پر می‌شود
-  useStore((s) => s.staff); // تغییر نام در پروفایل فوراً دیده شود
   const profileRef = useRef(null);
   const bellRef = useRef(null);
 
@@ -162,7 +162,7 @@ const Topbar = ({ onMenuClick }) => {
                 role="menuitem"
                 onClick={() => {
                   setProfileOpen(false);
-                  navigate("/settings/profile");
+                  navigate("/dashboard/settings/profile");
                 }}
               >
                 <LuSettings /> پروفایل من

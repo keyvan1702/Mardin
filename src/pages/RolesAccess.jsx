@@ -8,12 +8,11 @@ import { useStore } from "../services/store";
 import { accessApi } from "../services/actions";
 import { ACCESS_LABELS, ACCESS_ORDER, DEFAULT_ACCESS, MODULES, ROLES, ROLE_LABELS } from "../utils/permissions";
 
-const ROLE_LIST = [ROLES.MANAGER, ROLES.OPERATOR, ROLES.ACCOUNTANT, ROLES.TECHNICIAN];
+// فعلاً فقط دو نقشِ پنل: مدیر کل (super-admin) و ادمین (admin)
+const ROLE_LIST = [ROLES.MANAGER, ROLES.OPERATOR];
 const ROLE_DESC = {
-  manager: "همه‌ی بخش‌ها؛ دسترسی‌ها را او تعریف می‌کند",
-  operator: "مشتریان، درخواست‌ها، ارجاع به تکنسین و محتوا",
-  accountant: "فاکتور و پرداخت و گزارش‌های مالی",
-  technician: "ماموریت‌ها و پرونده‌ی محصولات",
+  manager: "super-admin • همه‌ی بخش‌ها؛ دسترسی‌ها را او تعریف می‌کند",
+  operator: "admin • مشتریان، درخواست‌ها، ارجاع به تکنسین و محتوا",
 };
 
 // ماتریس سطح دسترسی؛ با «ذخیره» فوراً روی منو و صفحه‌ها اثر می‌کند
@@ -37,7 +36,7 @@ const RolesAccess = () => {
     <div className="modulepage">
       <PageHeader
         title="نقش‌ها و سطح دسترسی"
-        subtitle="چهار نقش پنل و دسترسی هرکدام به بخش‌ها؛ روی هر خانه بزنید تا سطح عوض شود"
+        subtitle="دسترسی مدیر کل و ادمین به بخش‌های پنل؛ روی هر خانه بزنید تا سطح عوض شود. اجازه‌ی کارهای «کاربران» را خود API با permission تعیین می‌کند."
         actions={
           canEditMatrix && (
             <>

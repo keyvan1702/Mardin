@@ -11,6 +11,7 @@ import ConfirmDialog from "../component/crud/ConfirmDialog";
 import { useToast } from "../component/ToastContext";
 import usePermissions from "../hooks/usePermissions";
 import { useCollection } from "../services/store";
+import useInstallers from "../hooks/useInstallers";
 import { qrApi } from "../services/actions";
 import { WARRANTY_EXCLUSIONS } from "../services/constants";
 import { WARRANTY_STATUS, nextService, warrantyInfo } from "../utils/warranty";
@@ -23,7 +24,7 @@ const QrDetail = () => {
   const toast = useToast();
   const { edit } = usePermissions();
   const qrs = useCollection("qr");
-  const installers = useCollection("installers");
+  const { installers } = useInstallers();
   const item = qrs.find((q) => String(q.id) === id);
   const [dialog, setDialog] = useState(null);
 
@@ -31,7 +32,7 @@ const QrDetail = () => {
     return (
       <div className="modulepage">
         <PageHeader title="پرونده پیدا نشد" subtitle="این QR وجود ندارد یا حذف شده است" />
-        <Link to="/products/qr" className="btnsecondary"><LuArrowRight /> بازگشت به فهرست</Link>
+        <Link to="/dashboard/products/qr" className="btnsecondary"><LuArrowRight /> بازگشت به فهرست</Link>
       </div>
     );
   }
@@ -46,7 +47,7 @@ const QrDetail = () => {
       <PageHeader
         title={item.product}
         subtitle={`پرونده‌ی محصول${item.category ? ` • ${item.category}` : ""}`}
-        actions={<button type="button" className="btnsecondary" onClick={() => navigate("/products/qr")}><LuArrowRight /> بازگشت</button>}
+        actions={<button type="button" className="btnsecondary" onClick={() => navigate("/dashboard/products/qr")}><LuArrowRight /> بازگشت</button>}
       />
 
       <div className="detailgrid">
@@ -124,7 +125,7 @@ const QrDetail = () => {
         />
       )}
       {dialog === "delete" && (
-        <ConfirmDialog title="حذف QR" message={`QR ${item.code} و پرونده‌ی آن حذف شود؟`} onConfirm={() => { qrApi.remove(item.id); toast.success("QR حذف شد"); navigate("/products/qr"); }} onClose={() => setDialog(null)} />
+        <ConfirmDialog title="حذف QR" message={`QR ${item.code} و پرونده‌ی آن حذف شود؟`} onConfirm={() => { qrApi.remove(item.id); toast.success("QR حذف شد"); navigate("/dashboard/products/qr"); }} onClose={() => setDialog(null)} />
       )}
     </div>
   );

@@ -52,7 +52,7 @@ const QrPreview = ({ code, size = 120, inactive = false }) => {
     >
       <rect x="-1" y="-1" width={N + 2} height={N + 2} fill="#fff" />
       {m.map((row, r) =>
-        row.map((on, c) => (on ? <rect key={`${r}-${c}`} x={c} y={r} width="1" height="1" fill="#1d2026" /> : null)),
+        row.map((on, c) => (on ? <rect key={`${r}-${c}`} x={c} y={r} width="1" height="1" fill="#25282b" /> : null)),
       )}
     </svg>
   );

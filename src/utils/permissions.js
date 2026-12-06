@@ -9,11 +9,23 @@ export const ROLES = {
   TECHNICIAN: "technician",
 };
 
+// فعلاً فقط دو نقشِ ادمین پنل استفاده می‌شوند: manager = super-admin ، operator = admin
 export const ROLE_LABELS = {
-  manager: "مدیر",
-  operator: "اپراتور",
+  manager: "مدیر کل",
+  operator: "ادمین",
   accountant: "حسابدار",
   technician: "تکنسین",
+};
+
+// نقش‌های API (برای نمایش)
+export const API_ROLE_LABELS = {
+  "super-admin": "مدیر کل",
+  admin: "ادمین",
+  operator: "اپراتور",
+  accountant: "حسابدار",
+  technician: "نصاب",
+  customer: "مشتری",
+  learner: "هنرجو",
 };
 
 // نقش‌های قدیمی که ممکن است در نشست ذخیره‌شده باشند
@@ -42,3 +54,8 @@ export const can = (role, permission) => {
   if (permission === "write") return r === ROLES.MANAGER || r === ROLES.OPERATOR;
   return true;
 };
+
+
+// بررسی permission سرور (مثلاً "users.view") روی نشست فعلی؛ مدیر کل همه‌چیز را دارد
+export const sessionCan = (session, permission) =>
+  !!session && (session.roles?.includes("super-admin") || session.permissions?.includes(permission));

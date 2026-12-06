@@ -70,7 +70,7 @@ const InvoicesList = () => {
                 <LuBanknote />
               </button>
             )}
-            <RowActions label={r.number} editTo={`/finance/${r.id}`} onDelete={() => setDeleting(r)} />
+            <RowActions label={r.number} editTo={`/dashboard/finance/${r.id}`} onDelete={() => setDeleting(r)} />
           </div>
         ),
     },
@@ -81,7 +81,7 @@ const InvoicesList = () => {
       <PageHeader
         title="فاکتورها"
         subtitle="فاکتور و پیش‌فاکتور خدمات و قطعات؛ مشتری آن‌ها را در پنل خودش می‌بیند"
-        actions={<AddAction module="invoices" to="/finance/new">ثبت فاکتور</AddAction>}
+        actions={<AddAction module="invoices" to="/dashboard/finance/new">ثبت فاکتور</AddAction>}
       />
       <StatStrip
         items={[

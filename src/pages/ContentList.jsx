@@ -32,13 +32,13 @@ const ContentList = ({ type, title, subtitle, addLabel, label, extra }) => {
     { key: "status", header: "وضعیت", render: (r) => <Badge tone={r.status === "published" ? "success" : "slate"}>{r.status === "published" ? "منتشرشده" : "پیش‌نویس"}</Badge> },
     {
       key: "actions", header: "", className: "colactions",
-      render: (r) => <RowActions module="content" label={r.title} editTo={`/site-content/${type}/${r.id}`} onDelete={() => setDeleting(r)} />,
+      render: (r) => <RowActions module="content" label={r.title} editTo={`/dashboard/site-content/${type}/${r.id}`} onDelete={() => setDeleting(r)} />,
     },
   ];
 
   return (
     <div className="modulepage">
-      <PageHeader title={title} subtitle={subtitle} actions={<AddAction module="content" to={`/site-content/${type}/new`}>{addLabel}</AddAction>} />
+      <PageHeader title={title} subtitle={subtitle} actions={<AddAction module="content" to={`/dashboard/site-content/${type}/new`}>{addLabel}</AddAction>} />
       <DataTable columns={columns} rows={rows} empty="موردی ثبت نشده است." footer={`${tofa(rows.length)} مورد`} />
       {deleting && (
         <ConfirmDialog

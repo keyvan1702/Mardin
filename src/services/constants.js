@@ -45,7 +45,7 @@ export const WARRANTY_EXCLUSIONS = [
 ];
 
 // پایه‌ی نمایشی آمار داشبورد (سوابق قبل از این پنل)؛ با اتصال API حذف می‌شود
-export const STATS_BASE = { requests: 3414, customers: 1245, technicians: 82 };
+export const STATS_BASE = { requests: 3414 };
 
 // پایه‌ی نمایشی گزارش‌ها
 export const REPORT_BASE = {

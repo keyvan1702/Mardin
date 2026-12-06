@@ -6,8 +6,8 @@ import { makeSeed } from "./seed";
  * فعلاً در localStorage مرورگر نگه داشته می‌شود؛ با وصل شدن API،
  * فقط توابع db و services/actions.js عوض می‌شوند و صفحه‌ها دست نمی‌خورند.
  */
-const KEY = "mardin_store_v2";
-const VERSION = 2;
+const KEY = "mardin_store_v3";
+const VERSION = 4;
 
 function load() {
   try {
@@ -48,7 +48,7 @@ export function useStore(selector) {
 
 export const useCollection = (name) => useStore((s) => s[name]);
 
-const nextId = (rows) => rows.reduce((m, r) => Math.max(m, r.id), 0) + 1;
+const nextId = (rows = []) => rows.reduce((m, r) => Math.max(m, r.id), 0) + 1;
 
 export const db = {
   all: (name) => state[name],
@@ -56,7 +56,7 @@ export const db = {
 
   insert(name, item) {
     const row = { ...item, id: item.id ?? nextId(state[name]) };
-    commit({ ...state, [name]: [row, ...state[name]] });
+    commit({ ...state, [name]: [row, ...(state[name] || [])] });
     return row;
   },
 

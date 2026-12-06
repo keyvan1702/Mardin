@@ -12,15 +12,18 @@ import DataTable from "../component/table/DataTable";
 import Badge from "../component/table/Badge";
 import { useToast } from "../component/ToastContext";
 import { useCollection } from "../services/store";
+import useUsers from "../hooks/useUsers";
+import useInstallers from "../hooks/useInstallers";
+import useProducts from "../hooks/useProducts";
 import { qrApi } from "../services/actions";
 import { WARRANTY_STATUS, warrantyInfo } from "../utils/warranty";
 import { fmtDate, norm, tofa } from "../utils/format";
 
 const QrList = () => {
   const qrs = useCollection("qr");
-  const products = useCollection("products");
-  const customers = useCollection("customers");
-  const installers = useCollection("installers");
+  const { products } = useProducts();
+  const { users: customers } = useUsers({ role: "customer", per_page: 100, direction: "desc" });
+  const { installers } = useInstallers();
   const toast = useToast();
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState("all");
@@ -50,7 +53,7 @@ const QrList = () => {
         <div className="qrcell">
           <QrPreview code={r.code} size={44} inactive={!r.active} />
           <div className="stackcell">
-            <Link to={`/products/qr/${r.id}`} className="textlink"><strong>{r.product}</strong></Link>
+            <Link to={`/dashboard/products/qr/${r.id}`} className="textlink"><strong>{r.product}</strong></Link>
             <span className="stackcellsub" dir="ltr">{r.code}</span>
           </div>
         </div>
@@ -61,7 +64,7 @@ const QrList = () => {
     { key: "installedAt", header: "تاریخ نصب", render: (r) => fmtDate(r.installedAt) },
     { key: "warranty", header: "گارانتی", render: (r) => <Badge tone={WARRANTY_STATUS[r.warranty.status].tone}>{WARRANTY_STATUS[r.warranty.status].label}</Badge> },
     { key: "active", header: "QR", render: (r) => <Badge tone={r.active ? "success" : "slate"}>{r.active ? "فعال" : "غیرفعال"}</Badge> },
-    { key: "open", header: "", className: "colactions", render: (r) => <Link to={`/products/qr/${r.id}`} className="btnsecondary btnxs">پرونده</Link> },
+    { key: "open", header: "", className: "colactions", render: (r) => <Link to={`/dashboard/products/qr/${r.id}`} className="btnsecondary btnxs">پرونده</Link> },
   ];
 
   const n = (f) => items.filter(f).length;

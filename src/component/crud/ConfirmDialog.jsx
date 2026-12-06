@@ -5,13 +5,17 @@ import { apiErrorMessage } from "../../services/apiService";
 // تأیید عملیات خطرناک؛ onConfirm می‌تواند Error بیندازد (پیام آن نمایش داده می‌شود)
 const ConfirmDialog = ({ title, message, confirmLabel = "حذف", tone = "danger", onConfirm, onClose }) => {
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
-  const run = () => {
+  const run = async () => {
+    setBusy(true);
+    setError("");
     try {
-      onConfirm();
+      await onConfirm(); // می‌تواند async باشد (درخواست API)
       onClose();
     } catch (err) {
       setError(apiErrorMessage(err));
+      setBusy(false);
     }
   };
 
@@ -28,8 +32,8 @@ const ConfirmDialog = ({ title, message, confirmLabel = "حذف", tone = "danger
           <button type="button" className="btnsecondary" onClick={onClose}>
             انصراف
           </button>
-          <button type="button" className={tone === "danger" ? "btndanger" : "btnprimary"} onClick={run}>
-            {confirmLabel}
+          <button type="button" className={tone === "danger" ? "btndanger" : "btnprimary"} onClick={run} disabled={busy}>
+            {busy ? "لطفاً صبر کنید..." : confirmLabel}
           </button>
         </footer>
       </div>

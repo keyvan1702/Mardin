@@ -6,6 +6,8 @@ import FormSection from "../component/ui/FormSection";
 import { FormFields, initialValues, validateFields } from "../component/crud/FormFields";
 import { useToast } from "../component/ToastContext";
 import { db, useCollection } from "../services/store";
+import useUsers from "../hooks/useUsers";
+import useProducts from "../hooks/useProducts";
 import { invoicesApi } from "../services/actions";
 import { apiErrorMessage } from "../services/apiService";
 import { toLatinDigits, tofa } from "../utils/format";
@@ -19,9 +21,9 @@ const InvoiceForm = () => {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const toast = useToast();
-  const customers = useCollection("customers");
+  const { users: customers } = useUsers({ role: "customer", per_page: 100, direction: "desc" });
   const services = useCollection("services");
-  const products = useCollection("products");
+  const { products } = useProducts();
   const missions = useCollection("missions");
   const existing = id ? db.get("invoices", id) : null;
 
@@ -52,7 +54,7 @@ const InvoiceForm = () => {
     return (
       <div className="modulepage">
         <PageHeader title="فاکتور پیدا نشد" subtitle="این فاکتور وجود ندارد یا حذف شده است" />
-        <Link to="/finance" className="btnsecondary"><LuArrowRight /> بازگشت به فهرست</Link>
+        <Link to="/dashboard/finance" className="btnsecondary"><LuArrowRight /> بازگشت به فهرست</Link>
       </div>
     );
   }
@@ -80,7 +82,7 @@ const InvoiceForm = () => {
       const row = existing ? invoicesApi.update(existing.id, { ...data, linkSent: existing.linkSent }) : invoicesApi.create(data);
       if (send) invoicesApi.sendLink(row.id);
       toast.success(send ? "فاکتور ذخیره و لینک آن برای مشتری ارسال شد" : "فاکتور ذخیره شد");
-      navigate("/finance");
+      navigate("/dashboard/finance");
     } catch (err) {
       setFormError(apiErrorMessage(err));
     }
@@ -91,7 +93,7 @@ const InvoiceForm = () => {
       <PageHeader
         title={existing ? `ویرایش ${existing.number}` : "ثبت فاکتور"}
         subtitle="خدمات و قطعات را اضافه کنید؛ جمع کل خودکار محاسبه می‌شود"
-        actions={<button type="button" className="btnsecondary" onClick={() => navigate("/finance")}><LuArrowRight /> بازگشت</button>}
+        actions={<button type="button" className="btnsecondary" onClick={() => navigate("/dashboard/finance")}><LuArrowRight /> بازگشت</button>}
       />
       <form className="formcard formcard-flush" onSubmit={submit(false)} noValidate>
         {formError && <p className="formerror formerror-inline" role="alert">{formError}</p>}
@@ -130,7 +132,7 @@ const InvoiceForm = () => {
         </FormSection>
 
         <div className="formbar">
-          <button type="button" className="btnsecondary" onClick={() => navigate("/finance")}>انصراف</button>
+          <button type="button" className="btnsecondary" onClick={() => navigate("/dashboard/finance")}>انصراف</button>
           <button type="button" className="btnsecondary" onClick={submit(true)}><LuSend /> ذخیره و ارسال لینک</button>
           <button type="submit" className="btnprimary"><LuSave /> ذخیره فاکتور</button>
         </div>

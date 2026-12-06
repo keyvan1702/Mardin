@@ -8,8 +8,6 @@ export function dashboardStats(s) {
   return {
     openRequests: s.missions.filter(isOpen).length,
     requests: STATS_BASE.requests + s.missions.length,
-    customers: STATS_BASE.customers + s.customers.length,
-    technicians: STATS_BASE.technicians + s.installers.length,
   };
 }
 

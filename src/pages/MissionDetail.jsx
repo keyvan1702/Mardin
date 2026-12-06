@@ -30,7 +30,7 @@ const MissionDetail = () => {
     return (
       <div className="modulepage">
         <PageHeader title="درخواست پیدا نشد" subtitle="شماره‌ی درخواست درست نیست یا حذف شده است" />
-        <Link to="/missions" className="btnsecondary"><LuArrowRight /> بازگشت به فهرست</Link>
+        <Link to="/dashboard/missions" className="btnsecondary"><LuArrowRight /> بازگشت به فهرست</Link>
       </div>
     );
   }
@@ -49,7 +49,7 @@ const MissionDetail = () => {
   const actions = [];
   if (!ended && canEdit) {
     if (unassigned && m.stage === "registered") actions.push(<button key="review" type="button" className="btnsecondary" onClick={() => run(() => missionsApi.review(m.id), "بررسی آغاز شد")}>شروع بررسی</button>);
-    if (unassigned) actions.push(<Link key="assign" to="/missions/assign" className="btnprimary">اختصاص تکنسین</Link>);
+    if (unassigned) actions.push(<Link key="assign" to="/dashboard/missions/assign" className="btnprimary">اختصاص تکنسین</Link>);
     if (m.status === "assigned") {
       actions.push(<button key="acc" type="button" className="btnprimary" onClick={() => run(() => missionsApi.accept(m.id), "پذیرش تکنسین ثبت شد")}>ثبت پذیرش تکنسین</button>);
       actions.push(<button key="rej" type="button" className="btnsecondary" onClick={() => setDialog("reject")}>ثبت رد توسط تکنسین</button>);
@@ -69,7 +69,7 @@ const MissionDetail = () => {
           <>
             <Badge tone={pr.tone}>اولویت {pr.label}</Badge>
             <Badge tone={st.tone}>{st.label}</Badge>
-            <button type="button" className="btnsecondary" onClick={() => navigate("/missions")}><LuArrowRight /> بازگشت</button>
+            <button type="button" className="btnsecondary" onClick={() => navigate("/dashboard/missions")}><LuArrowRight /> بازگشت</button>
           </>
         }
       />
@@ -83,7 +83,7 @@ const MissionDetail = () => {
         <Panel title="اطلاعات درخواست">
           <InfoGrid
             items={[
-              ["مشتری", <Link key="c" to={`/customers/${m.customerId}`} className="textlink">{m.customer}</Link>],
+              ["مشتری", <Link key="c" to={`/dashboard/customers/${m.customerId}`} className="textlink">{m.customer}</Link>],
               ["تلفن", <span dir="ltr" key="p">{toFaDigits(m.phone)}</span>],
               ["آدرس", `${m.city} - ${m.address}`],
               ["خدمت", m.service],
@@ -95,7 +95,7 @@ const MissionDetail = () => {
           <p className="descbox">{m.description}</p>
           {canEdit && (
             <div className="detailactions">
-              <Link to={`/finance/new?request=${m.id}`} className="btnsecondary btnxs"><LuReceipt /> ثبت فاکتور برای این درخواست</Link>
+              <Link to={`/dashboard/finance/new?request=${m.id}`} className="btnsecondary btnxs"><LuReceipt /> ثبت فاکتور برای این درخواست</Link>
               <button type="button" className="btnsecondary btnxs" onClick={() => setDialog("delete")}><LuTrash2 /> حذف درخواست</button>
             </div>
           )}
@@ -158,7 +158,7 @@ const MissionDetail = () => {
           onSubmit={(v) => { missionsApi.cancel(m.id, v.reason); toast.info("درخواست لغو شد"); setDialog(null); }} onClose={() => setDialog(null)} size="sm" />
       )}
       {dialog === "delete" && (
-        <ConfirmDialog title="حذف درخواست" message={`درخواست ${m.tracking} برای همیشه حذف شود؟`} onConfirm={() => { missionsApi.remove(m.id); toast.success("درخواست حذف شد"); navigate("/missions"); }} onClose={() => setDialog(null)} />
+        <ConfirmDialog title="حذف درخواست" message={`درخواست ${m.tracking} برای همیشه حذف شود؟`} onConfirm={() => { missionsApi.remove(m.id); toast.success("درخواست حذف شد"); navigate("/dashboard/missions"); }} onClose={() => setDialog(null)} />
       )}
     </div>
   );

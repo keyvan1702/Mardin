@@ -34,7 +34,7 @@ const WarrantiesList = () => {
     { key: "days", header: "باقی‌مانده", render: (r) => (r.w.days >= 0 ? `${tofa(r.w.days)} روز` : <span className="muted">پایان‌یافته</span>) },
     { key: "next", header: "سرویس بعدی", render: (r) => fmtDate(r.next) },
     { key: "status", header: "وضعیت", render: (r) => <Badge tone={WARRANTY_STATUS[r.w.status].tone}>{WARRANTY_STATUS[r.w.status].label}</Badge> },
-    { key: "open", header: "", className: "colactions", render: (r) => <Link to={`/products/qr/${r.id}`} className="btnsecondary btnxs">پرونده</Link> },
+    { key: "open", header: "", className: "colactions", render: (r) => <Link to={`/dashboard/products/qr/${r.id}`} className="btnsecondary btnxs">پرونده</Link> },
   ];
 
   return (

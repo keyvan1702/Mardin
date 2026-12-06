@@ -23,7 +23,7 @@ const MissionsHistory = () => {
   const rows = (tab === "all" ? all : all.filter(match[tab])).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
   const columns = [
-    { key: "tracking", header: "شماره پیگیری", render: (r) => <Link to={`/missions/${r.id}`} className="textlink" dir="ltr">{toFaDigits(r.tracking)}</Link> },
+    { key: "tracking", header: "شماره پیگیری", render: (r) => <Link to={`/dashboard/missions/${r.id}`} className="textlink" dir="ltr">{toFaDigits(r.tracking)}</Link> },
     { key: "customer", header: "مشتری", render: (r) => <Person name={r.customer} sub={r.service} /> },
     { key: "installer", header: "تکنسین", render: (r) => r.installer || "—" },
     { key: "price", header: "هزینه", render: (r) => `${tofa(r.price)} تومان` },

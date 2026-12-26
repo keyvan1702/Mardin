@@ -1,0 +1,66 @@
+/* ════════════════════════════════════════════════════════════════
+   سایت عمومی — بازطراحی موبایل (بعد از public.css بارگذاری می‌شود)
+   ════════════════════════════════════════════════════════════════ */
+@media (max-width: 680px) {
+  .pub .p-topbar { display: none; }                      /* شماره‌ی تماس در هدر و نوار پایین هست */
+  .pub .p-header .p-wrap { min-height: 58px; }
+
+  /* ───── هیرو: کارت تیره‌ی تیتر + ویزارد روی آن ───── */
+  .pub .p-h { padding: 12px 0 30px; background: var(--p-bg); }
+  .pub .p-h::before, .pub .p-h-photo { display: none; }
+  .pub .p-h-grid { gap: 0; }
+  .pub .p-h-head {
+    position: relative; overflow: hidden; isolation: isolate; max-width: none; border: 0;
+    padding: 26px 22px 64px; border-radius: 28px; background: var(--p-dark); color: #fff;
+  }
+  .pub .p-h-head::before { content: ""; position: absolute; z-index: -1; inset-block-start: -70px; inset-inline-end: -50px; width: 170px; height: 170px; border-radius: 50%; background: var(--p-yellow); }
+  .pub .p-h-head::after { content: ""; position: absolute; z-index: -1; inset-block-end: -60px; inset-inline-start: -40px; width: 140px; height: 140px; border-radius: 50%; border: 20px solid rgba(251,205,11,.14); }
+  .pub .p-h h1 { color: #fff; font-size: 26px; line-height: 1.5; margin: 0; }
+  .pub .p-h h1 em { background: none; padding: 0; color: var(--p-yellow); font-size: .76em; font-weight: 800; margin-top: 6px; }
+  .pub .p-h .lead { margin-top: 12px; font-size: 13.5px; font-weight: 600; color: #c4c8cc; }
+  .pub .p-h-card { position: relative; z-index: 1; margin-top: -40px; margin-inline: 8px; }
+
+  /* ───── ویزارد ───── */
+  .pub .p-wiz { padding: 20px 14px 16px; border-radius: 28px; gap: 18px; border: 1px solid var(--p-line); box-shadow: 0 22px 44px -26px rgba(37,40,43,.5); }
+  .pub .p-stepper::before { top: 15px; }
+  .pub .p-stp { font-size: 11.5px; gap: 6px; }
+  .pub .p-stp i { width: 30px; height: 30px; font-size: 12.5px; }
+  .pub .p-wiz-step { gap: 16px; }
+  .pub .p-wiz-step h2 { font-size: 18.5px; text-align: center; }
+
+  .pub .p-devs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pub .p-dev {
+    min-height: 116px; padding: 16px 8px 12px; gap: 9px; border-radius: 22px;
+    background: #fff; border: 1.5px solid var(--p-line); box-shadow: 0 10px 20px -16px rgba(37,40,43,.55);
+    transition: transform .15s, border-color .15s, background .15s, box-shadow .15s;
+  }
+  .pub .p-dev:hover { transform: none; background: #fff; }
+  .pub .p-dev:active { transform: scale(.97); }
+  .pub .p-dev-art { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 20px; background: var(--p-yellow-soft); transition: background .15s; }
+  .pub .p-dev-art svg { width: 34px; height: 34px; }
+  .pub .p-dev-txt { font-size: 13.5px; font-weight: 800; }
+  .pub .p-dev-check { top: 8px; inset-inline-end: 8px; width: 24px; height: 24px; }
+  .pub .p-dev[aria-pressed="true"] { border-color: var(--p-yellow-d); background: #FFF8D6; box-shadow: 0 0 0 3px rgba(251,205,11,.3); }
+  .pub .p-dev[aria-pressed="true"] .p-dev-art { background: var(--p-yellow); }
+
+  .pub .p-wiz-nav-center .p-next, .pub .p-next { width: 100%; min-width: 0; min-height: 54px; }
+  .pub .p-kinds { justify-content: flex-start; }
+  .pub .p-kind { padding: 10px 16px; }
+
+  /* ───── نوار پایین ───── */
+  .pub .p-mnav { inset-inline: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); border-radius: 26px; }
+  .pub .p-mnav-item { font-size: 11px; }
+  .pub .p-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }  /* محتوا زیر نوار پایین نمی‌رود */
+  .pub .p-fab { display: none; }
+
+  /* ───── ریتم کلی بخش‌ها ───── */
+  .pub .p-sec { padding-block: 44px; }
+  .pub .p-sec-tight { padding-block: 20px 44px; }
+  .pub .p-sh { margin-bottom: 24px; }
+  .pub .p-sh h2 { font-size: 23px; }
+}
+
+@media (max-width: 360px) {
+  .pub .p-h h1 { font-size: 24px; }
+  .pub .p-dev-art { width: 52px; height: 52px; }
+}

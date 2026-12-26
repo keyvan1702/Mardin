@@ -1,0 +1,1127 @@
+<title>Mardin color direction</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Mardin brand color direction: the five official colors applied to the approved industrial work-order design system, with accessible contrast pairs, interaction states, typography, and a homepage concept for a Persian-language electric shutter company.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap">
+<style>
+:root{
+  --yellow:#FCCD0B; --yellow-hover:#E7B900; --yellow-press:#D4A900; --yellow-wash:#FBF1C8; --signal-ink:#6E5200;
+  --graphite:#24282B; --graphite-2:#2C3135; --graphite-3:#3A4248; --graphite-4:#4A535A;
+  --ww:#F1F0EB; --ww-2:#E7E5DE; --paper:#FBFAF7;
+  --titanium:#858B90; --ti-ink:#5E6468; --ti-light:#B9BEC2;
+  --slate:#344653; --slate-2:#2A3945; --slate-press:#22303C;
+  --line:#D5D3CB; --line-2:#C4C2B9;
+  --good:#16703A; --good-wash:#E6F0EA; --bad:#B3261E; --bad-wash:#FAE9E7;
+  --disabled-ink:#747A7E; --disabled-bg:#E3E1DA;
+  --sans:'Space Grotesk','Vazirmatn',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --fa:'Vazirmatn','Space Grotesk',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --maxw:1180px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ww);color:var(--graphite);
+  font-family:var(--sans);font-size:16px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,h4,p,figure,blockquote,dl,dd{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--yellow);color:var(--graphite)}
+.wrap{
+  width:100%;max-width:var(--maxw);margin-inline:auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.fa{font-family:var(--fa)}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;direction:ltr;unicode-bidi:isolate}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.rule{height:1px;background:var(--line);border:0}
+/* ---------- document chrome ---------- */
+.topbar{height:5px;background:var(--graphite);display:flex}
+.topbar span{display:block;height:100%}
+.topbar .y{width:96px;background:var(--yellow)}
+.topbar .s{width:32px;background:var(--slate)}
+.mast{padding-block:26px 0}
+.mast-row{display:flex;align-items:flex-start;justify-content:space-between;gap:20px 32px;flex-wrap:wrap}
+.wordmark{display:flex;align-items:center;gap:10px;direction:ltr}
+.wordmark b{font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:.26em;color:var(--graphite)}
+.wordmark i{display:block;width:22px;height:22px;background:var(--yellow);position:relative;flex:none}
+.wordmark i::after{content:"";position:absolute;inset:5px;border:1.5px solid var(--graphite)}
+.docmeta{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.docmeta div{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--ti-ink);white-space:nowrap}
+.docmeta div b{display:block;color:var(--graphite);font-weight:500;letter-spacing:.08em}
+.doc-title{font-family:var(--fa);font-weight:900;font-size:clamp(32px,5.4vw,62px);line-height:1.14;letter-spacing:-.025em;margin-block:34px 0;text-wrap:balance;max-width:16ch}
+.doc-title em{font-style:normal;background:linear-gradient(transparent 60%,var(--yellow) 60%);padding-inline:2px}
+.lede{max-width:66ch;font-family:var(--fa);font-size:clamp(15px,1.6vw,17.5px);line-height:1.95;color:var(--graphite-4);margin-block:20px 0}
+.lede b{color:var(--graphite);font-weight:700}
+.statusbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--graphite);margin-block:32px 0}
+.statusbar div{padding:13px 16px;border-inline-start:1px solid var(--line)}
+.statusbar div:first-child{border-inline-start:0;padding-inline-start:0}
+.statusbar .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--ti-ink);display:block}
+.statusbar .v{font-family:var(--fa);font-size:13px;font-weight:600;margin-top:2px;display:block}
+.chip-y{display:inline-flex;align-items:center;gap:7px;background:var(--yellow);color:var(--graphite);font-family:var(--fa);font-weight:700;font-size:12.5px;padding:4px 10px 4px 8px;line-height:1.6}
+.chip-y::before{content:"";width:7px;height:7px;background:var(--graphite);flex:none}
+/* index */
+.index{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line-2);margin-block:30px 0;background:var(--paper)}
+.index a{display:flex;align-items:baseline;gap:8px;padding:10px 14px;border-inline-end:1px solid var(--line);font-family:var(--fa);font-size:12.5px;color:var(--graphite-4);transition:background .18s var(--ease),color .18s var(--ease)}
+.index a:hover{background:var(--yellow);color:var(--graphite)}
+.index a b{font-family:var(--mono);font-size:10px;color:var(--ti-ink);font-weight:400}
+.index a:hover b{color:var(--graphite)}
+/* sections */
+.sec{padding-block:60px 66px;border-top:1px solid var(--line)}
+.sec:first-of-type{border-top:0}
+.sec-head{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px 28px;margin-bottom:34px;align-items:start}
+.sec-no{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ti-ink);padding-top:8px;display:flex;align-items:center;gap:9px}
+.sec-no::before{content:"";width:9px;height:9px;background:var(--yellow);flex:none}
+.sec-no span{color:var(--ti-ink)}
+h2{font-family:var(--fa);font-weight:800;font-size:clamp(23px,3vw,34px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+.sec-sub{margin-top:10px;max-width:70ch;font-family:var(--fa);font-size:14.5px;line-height:1.9;color:var(--ti-ink)}
+.sec-sub b{color:var(--graphite)}
+.eyebrow{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ti-ink)}
+.note{display:flex;gap:10px;padding:12px 14px;background:var(--yellow-wash);border-inline-start:3px solid var(--yellow);font-family:var(--fa);font-size:13px;line-height:1.85;color:var(--graphite-4);margin-top:20px}
+.note b{color:var(--signal-ink)}
+.note .mono{color:var(--signal-ink);flex:none;padding-top:3px}
+/* palette */
+.pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line-2);border:1px solid var(--line-2)}
+.sw{background:var(--paper);display:flex;flex-direction:column;min-width:0;position:relative}
+.sw-chip{height:126px;position:relative;border-bottom:1px solid var(--line-2)}
+.sw-chip .chip-note{position:absolute;bottom:8px;inset-inline-start:10px;font-family:var(--mono);font-size:8px;letter-spacing:.1em;padding:1px 5px}
+.sw-body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.sw-t{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.sw-n{font-family:var(--fa);font-weight:800;font-size:16px;line-height:1.35}
+.sw-en{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:var(--ti-ink);direction:ltr;margin-top:3px}
+.sw-hex{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--graphite);direction:ltr;border:1px solid var(--line-2);padding:1px 6px;white-space:nowrap;flex:none}
+.sw-role{font-family:var(--fa);font-size:11.5px;line-height:1.85;color:var(--ti-ink);flex:1}
+.sw-foot{display:flex;flex-wrap:wrap;gap:4px;padding-top:2px}
+.sw-foot span{font-family:var(--mono);font-size:7.5px;letter-spacing:.03em;border:1px solid var(--line-2);color:var(--ti-ink);padding:1px 4px;direction:ltr;white-space:nowrap}
+/* tables */
+.scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line-2);background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-family:var(--fa);font-size:12.5px;min-width:560px}
+thead th{font-family:var(--mono);font-weight:400;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ti-ink);text-align:start;padding:9px 12px;background:var(--ww-2);border-bottom:1px solid var(--graphite);white-space:nowrap}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle;line-height:1.7}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(252,205,11,.14)}
+td .mono{font-size:10px;color:var(--ti-ink)}
+td b{font-weight:600}
+.dot{display:inline-block;width:13px;height:13px;border:1px solid rgba(36,40,43,.22);vertical-align:-2px;margin-inline-end:7px}
+.badge{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.06em;padding:2px 6px;white-space:nowrap;border:1px solid transparent}
+.b-aaa{background:var(--graphite);color:var(--ww);border-color:var(--graphite)}
+.b-aa{background:var(--good-wash);color:var(--good);border-color:#BBD8C8}
+.b-lg{background:var(--yellow-wash);color:var(--signal-ink);border-color:#E8D28A}
+.b-no{background:var(--bad-wash);color:var(--bad);border-color:#EEC4BF}
+/* contrast specimens */
+.spec{display:inline-flex;align-items:center;justify-content:center;min-width:104px;padding:6px 12px;font-family:var(--fa);font-size:15px;font-weight:600;line-height:1.5;border:1px solid rgba(0,0,0,.06)}
+.spec.lg{font-size:21px}
+.spec.ok{width:auto}
+.pair-head{background:var(--ww-2);font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--ti-ink);padding:7px 12px;border-bottom:1px solid var(--line)}
+/* buttons & states */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;font-family:var(--fa);font-weight:700;font-size:13.5px;border:1px solid transparent;border-radius:2px;transition:background-color .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),transform .12s var(--ease)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--yellow);color:var(--graphite);border-color:var(--yellow)}
+.btn-primary:hover{background:var(--yellow-hover);border-color:var(--yellow-hover)}
+.btn-primary:active{background:var(--yellow-press);border-color:var(--yellow-press)}
+.btn-primary:focus-visible{outline:2px solid var(--graphite);outline-offset:3px}
+.btn-dark{background:var(--graphite);color:var(--ww);border-color:var(--graphite)}
+.btn-dark:hover{background:var(--graphite-3);border-color:var(--graphite-3)}
+.btn-dark:active{background:#191C1E;border-color:#191C1E}
+.btn-dark:focus-visible{outline:2px solid var(--graphite);outline-offset:3px}
+.btn-line{background:transparent;color:var(--graphite);border-color:var(--titanium)}
+.btn-line:hover{border-color:var(--graphite);background:var(--paper)}
+.btn-line:active{background:var(--ww-2)}
+.btn-line:focus-visible{outline:2px solid var(--graphite);outline-offset:3px}
+.btn-primary.is-hover{background:var(--yellow-hover);border-color:var(--yellow-hover)}
+.btn-primary.is-active{background:var(--yellow-press);border-color:var(--yellow-press)}
+.btn-dark.is-hover{background:var(--graphite-3);border-color:var(--graphite-3)}
+.btn-dark.is-active{background:#191C1E;border-color:#191C1E}
+.btn-line.is-hover{border-color:var(--graphite);background:var(--paper)}
+.btn-line.is-active{background:var(--ww-2)}
+.btn-ghost.is-hover{color:var(--graphite);background:var(--ww-2)}
+.btn-primary.is-focus{outline:2px solid var(--graphite);outline-offset:3px}
+.btn-dark.is-focus{outline:2px solid var(--ww);outline-offset:3px}
+.btn-line.is-focus{outline:2px solid var(--graphite);outline-offset:3px}
+.on-dark .btn-primary.is-focus{outline-color:var(--ww)}
+.on-dark .btn-line.is-focus{outline-color:var(--yellow)}
+.btn-ghost{background:transparent;color:var(--graphite-4);border-color:transparent;padding-inline:10px}
+.btn-ghost:hover{color:var(--graphite);background:var(--ww-2)}
+.btn-ghost:focus-visible{outline:2px solid var(--graphite);outline-offset:2px}
+.btn[disabled]{background:var(--disabled-bg);color:var(--disabled-ink);border-color:var(--disabled-bg);cursor:not-allowed;transform:none}
+.btn-sm{height:36px;font-size:12.5px;padding-inline:14px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.on-dark{background:var(--graphite);padding:26px 22px;border-radius:0}
+.on-dark .btn-primary:focus-visible{outline-color:var(--ww)}
+.on-dark .btn-line{color:var(--ww);border-color:var(--titanium)}
+.on-dark .btn-line:hover{background:var(--graphite-2);border-color:var(--ti-light)}
+.on-dark .btn-line:focus-visible{outline-color:var(--yellow)}
+.lnk{font-family:var(--fa);font-size:13.5px;font-weight:600;color:var(--graphite);text-decoration:underline;text-decoration-color:var(--yellow-press);text-decoration-thickness:2px;text-underline-offset:4px;transition:text-decoration-color .18s var(--ease)}
+.lnk:hover{text-decoration-color:var(--yellow)}
+.on-dark .lnk{color:var(--ww);text-decoration-color:var(--yellow)}
+.on-dark .lnk:hover{color:var(--yellow)}
+/* form */
+.field{display:block;min-width:0}
+.field .lab{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ti-ink);margin-bottom:6px}
+.inp{width:100%;height:42px;background:var(--paper);border:1px solid var(--titanium);border-radius:2px;padding:0 12px;font-family:var(--fa);font-size:13.5px;color:var(--graphite);transition:border-color .18s var(--ease),box-shadow .18s var(--ease)}
+.inp::placeholder{color:var(--ti-ink);opacity:1}
+.inp:hover{border-color:var(--ti-ink)}
+.inp:focus{outline:none;border-color:var(--graphite);box-shadow:0 0 0 3px var(--yellow-wash)}
+.inp.is-focus{border-color:var(--graphite);box-shadow:0 0 0 3px var(--yellow-wash)}
+.inp.err{border-color:var(--bad);box-shadow:0 0 0 3px var(--bad-wash)}
+.inp[disabled]{background:var(--disabled-bg);color:var(--disabled-ink);border-color:var(--disabled-bg)}
+.hint{font-family:var(--fa);font-size:11px;color:var(--bad);margin-top:5px}
+/* typography specimen */
+.type-list{border-top:1px solid var(--graphite)}
+.type-row{display:grid;grid-template-columns:112px minmax(0,1fr) 130px;gap:16px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line)}
+.type-row .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--ti-ink);direction:ltr}
+.type-row .v{min-width:0;color:var(--graphite)}
+.type-row .m{font-family:var(--mono);font-size:9.5px;color:var(--ti-ink);text-align:end;direction:ltr;white-space:nowrap}
+.t-display{font-family:var(--fa);font-weight:900;font-size:clamp(26px,3.4vw,38px);line-height:1.12;letter-spacing:-.02em}
+.t-h2{font-family:var(--fa);font-weight:800;font-size:26px;line-height:1.3}
+.t-h3{font-family:var(--fa);font-weight:700;font-size:19px}
+.t-body{font-family:var(--fa);font-size:15px;line-height:1.9}
+.t-lead{font-family:var(--fa);font-size:17px;line-height:1.9;color:var(--graphite-4)}
+.t-label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ti-ink)}
+.t-mono{font-family:var(--mono);font-size:13px;direction:ltr;display:inline-block}
+/* grid diagram */
+.gridd{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;height:56px;margin-block:4px 18px}
+.gridd i{background:var(--yellow-wash);border-inline:1px solid rgba(252,205,11,.5)}
+.gridd i:nth-child(3n){background:var(--ww-2);border-color:var(--line)}
+/* field sheet */
+.sheet{background:var(--paper);border:1px solid var(--line-2);position:relative;overflow:hidden}
+.sheet::before,.sheet::after{content:"";position:absolute;width:9px;height:9px;border:1.5px solid var(--graphite)}
+.sheet::before{top:7px;inset-inline-start:7px;border-inline-end:0;border-bottom:0}
+.sheet::after{bottom:7px;inset-inline-end:7px;border-inline-start:0;border-top:0}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 22px;background:var(--ww-2);border-bottom:1px solid var(--graphite)}
+.sheet-top .code{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--graphite);direction:ltr}
+.sheet-body{padding:20px 22px 24px}
+.sheet-row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-family:var(--fa);font-size:12.5px}
+.sheet-row .lab{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:var(--ti-ink);padding-top:3px;text-transform:uppercase}
+.sheet-row .val{color:var(--graphite);font-weight:500;min-width:0}
+.stamp{display:inline-block;border:2px solid var(--yellow-press);color:var(--signal-ink);font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;padding:3px 7px;transform:rotate(-3deg);text-transform:uppercase}
+/* wireframe */
+.wire{background:var(--ww);border:1px solid var(--line-2);font-family:var(--fa)}
+.wire .mk{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;background:var(--yellow);color:var(--graphite);font-family:var(--mono);font-size:9px;font-weight:600;flex:none;line-height:1}
+.wb{border-bottom:1px solid var(--line)}
+.wb:last-child{border-bottom:0}
+.wb-head{background:var(--graphite);color:var(--ww);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wb-head .lg{font-family:var(--sans);font-weight:700;font-size:10px;letter-spacing:.24em;direction:ltr}
+.wb-head .nv{display:flex;gap:9px;font-size:8.5px;color:var(--ti-light)}
+.wb-head .cta{background:var(--yellow);color:var(--graphite);font-size:9px;font-weight:700;padding:3px 8px}
+.wb-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;padding:22px 18px;background:var(--ww);position:relative}
+.wb-hero::before{content:"";position:absolute;inset-inline:0;top:0;height:2px;background:var(--yellow);width:38%}
+.wb-h1{font-weight:900;font-size:23px;line-height:1.22;letter-spacing:-.02em}
+.wb-h1 em{font-style:normal;background:var(--yellow);padding:0 3px}
+.wb-h1 small{display:block;font-family:var(--mono);font-size:7.5px;letter-spacing:.16em;color:var(--ti-ink);margin-bottom:6px;font-weight:400}
+.wb-lede{font-size:9.5px;line-height:1.9;color:var(--ti-ink);margin-top:8px;max-width:34ch}
+.wb-ctas{display:flex;gap:6px;margin-top:12px}
+.wb-ctas i{display:block;font-style:normal;font-size:8.5px;font-weight:700;padding:4px 9px;background:var(--yellow);color:var(--graphite)}
+.wb-ctas i:last-child{background:transparent;border:1px solid var(--line-2);color:var(--graphite-4)}
+.wb-card{background:var(--paper);border:1px solid var(--line-2);padding:11px 12px 13px;position:relative}
+.wb-card .tp{display:flex;justify-content:space-between;font-family:var(--mono);font-size:7px;letter-spacing:.1em;color:var(--ti-ink);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:9px;direction:ltr}
+.wb-steps{display:flex;gap:3px;margin-bottom:9px}
+.wb-steps i{flex:1;height:3px;background:var(--line)}
+.wb-steps i:first-child{background:var(--yellow)}
+.wb-dev{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:8px}
+.wb-dev i{height:34px;border:1px solid var(--line-2);background:var(--ww);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--titanium)}
+.wb-fld{height:12px;background:var(--paper);border:1px solid var(--line);margin-bottom:5px}
+.wb-fld.s{width:62%}
+.wb-btn{height:17px;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:7.5px;font-weight:700;color:var(--graphite)}
+.wb-stat{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper)}
+.wb-stat div{padding:10px 12px;border-inline-start:1px solid var(--line)}
+.wb-stat div:first-child{border-inline-start:0}
+.wb-stat b{display:block;font-family:var(--mono);font-size:15px;font-weight:500;line-height:1.2;color:var(--graphite)}
+.wb-stat span{display:block;font-size:8px;color:var(--ti-ink)}
+.wb-sv{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:9px 14px;align-items:center;border-bottom:1px solid var(--line);background:var(--ww);font-size:10px;position:relative}
+.wb-sv:last-child{border-bottom:0}
+.wb-sv b{font-family:var(--mono);font-size:9px;color:var(--ti-ink);font-weight:400}
+.wb-sv span{color:var(--graphite);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb-sv::before{content:"";position:absolute;inset-inline-start:0;inset-block:0;width:3px;background:var(--yellow);opacity:0}
+.wb-sv.hot{background:var(--yellow-wash)}
+.wb-sv.hot::before{opacity:1}
+.wb-sv em{font-style:normal;font-family:var(--mono);font-size:8px;color:var(--signal-ink)}
+.wb-dark{background:var(--graphite);color:var(--ww);padding:16px 18px}
+.wb-dark .ttl{font-size:10.5px;font-weight:700;display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.wb-chk{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 14px}
+.wb-chk div{display:flex;align-items:center;gap:6px;font-size:8.5px;color:var(--ti-light)}
+.wb-chk i{width:9px;height:9px;background:var(--yellow);flex:none;display:flex;align-items:center;justify-content:center;font-size:6px;color:var(--graphite);font-style:normal;font-weight:700}
+.wb-slate{background:var(--slate);color:var(--ww);padding:15px 18px;display:grid;grid-template-columns:.75fr 1.25fr;gap:14px;align-items:center}
+.wb-slate .q{font-size:9.5px;line-height:1.8;color:var(--ti-light)}
+.wb-slate .q b{display:block;color:var(--yellow);font-family:var(--mono);font-size:7.5px;letter-spacing:.14em;margin-bottom:4px;direction:ltr}
+.wb-slate .calc{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.wb-slate .calc i{height:11px;background:var(--slate-2);border:1px solid #46596A}
+.wb-slate .res{grid-column:1/-1;height:16px;border:1px solid var(--yellow);display:flex;align-items:center;justify-content:space-between;padding:0 6px;font-family:var(--mono);font-size:7px;color:var(--yellow)}
+.wb-proof{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;padding:16px 18px;background:var(--paper)}
+.wb-quote{font-size:9px;line-height:1.9;color:var(--graphite-4);border-inline-start:2px solid var(--yellow);padding-inline-start:9px}
+.wb-guar{border:1px solid var(--line-2);padding:9px;font-size:8px;color:var(--ti-ink);display:flex;flex-direction:column;justify-content:space-between;gap:5px}
+.wb-guar b{font-family:var(--mono);font-size:7px;letter-spacing:.1em;color:var(--graphite);direction:ltr}
+.wb-foot{background:var(--graphite);padding:14px 18px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.wb-foot .fm{font-family:var(--sans);font-weight:700;font-size:22px;letter-spacing:.16em;color:transparent;-webkit-text-stroke:1px var(--graphite-4);direction:ltr;line-height:1}
+.wb-foot .fc{display:flex;gap:16px;font-size:7.5px;color:var(--ti-light)}
+.wb-foot .fl{border-top:1px solid var(--graphite-3);margin-top:10px;padding-top:7px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:6.5px;letter-spacing:.08em;color:var(--ti-light);grid-column:1/-1;direction:ltr}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;border-top:1px solid var(--graphite)}
+.legend div{display:grid;grid-template-columns:22px 1fr;gap:9px;padding:10px 0;border-bottom:1px solid var(--line);font-family:var(--fa);font-size:11px;line-height:1.8;color:var(--graphite-4);min-width:0}
+.legend div .mk{width:18px;height:18px;background:var(--yellow);color:var(--graphite);font-family:var(--mono);font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center;line-height:1}
+.legend b{color:var(--graphite);font-weight:700;display:block;font-size:11.5px}
+/* phones */
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;align-items:start;margin-top:8px}
+.phone{border:7px solid var(--graphite);border-radius:24px;background:var(--ww);overflow:hidden;position:relative}
+.phone::before{content:"";position:absolute;top:5px;inset-inline:0;margin-inline:auto;width:42px;height:4px;background:var(--graphite-3);border-radius:3px;z-index:2}
+.pm{padding:16px 11px 0;font-family:var(--fa)}
+.pm-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:9px}
+.pm-top b{font-family:var(--sans);font-size:8px;letter-spacing:.2em}
+.pm-top i{display:block;width:14px;height:2px;background:var(--graphite);box-shadow:0 5px 0 var(--graphite)}
+.pm-h{font-size:15px;font-weight:900;line-height:1.25;letter-spacing:-.01em}
+.pm-h em{font-style:normal;background:var(--yellow)}
+.pm-s{font-size:8px;color:var(--ti-ink);margin-top:4px;line-height:1.8}
+.pm-card{margin-top:8px;border:1px solid var(--line-2);background:var(--paper);padding:9px}
+.pm-lab{font-family:var(--mono);font-size:6px;letter-spacing:.1em;color:var(--ti-ink);margin-bottom:4px;direction:ltr}
+.pm-dev{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;margin-bottom:5px}
+.pm-dev i{height:26px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--titanium)}
+.pm-dev i:first-child{border-color:var(--yellow);background:var(--yellow-wash);color:var(--signal-ink)}
+.pm-btn{height:15px;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:6.5px;font-weight:700}
+.pm-sec{border-top:1px solid var(--line);margin-top:10px;padding-top:7px}
+.pm-sec .h{font-family:var(--mono);font-size:5.5px;letter-spacing:.12em;color:var(--ti-ink);margin-bottom:4px;direction:ltr}
+.pm-row{display:flex;align-items:center;justify-content:space-between;font-size:8px;padding:4px 0;border-bottom:1px solid var(--line);color:var(--graphite-4)}
+.pm-row b{font-family:var(--mono);font-size:6.5px;color:var(--ti-ink);font-weight:400}
+.pm-band{background:var(--graphite);color:var(--ww);margin:9px -11px 0;padding:8px 11px;font-size:7.5px;display:flex;align-items:center;justify-content:space-between}
+.pm-band i{color:var(--yellow);font-style:normal;font-family:var(--mono);font-size:6px;letter-spacing:.08em}
+.pm-nav{margin:0 -11px;border-top:1px solid var(--line);background:var(--paper);display:grid;grid-template-columns:repeat(5,1fr);padding:5px 0 8px}
+.pm-nav span{text-align:center;font-size:6px;color:var(--ti-ink);line-height:1.5}
+.pm-nav span::before{content:"";display:block;width:9px;height:9px;border:1px solid var(--titanium);margin:0 auto 2px}
+.pm-nav .c{color:var(--graphite);font-weight:700}
+.pm-nav .c::before{width:22px;height:16px;background:var(--yellow);border:0;border-radius:1px;margin-bottom:1px}
+/* mixbar */
+.mixbar{display:flex;height:52px;border:1px solid var(--line-2);overflow:hidden;margin-block:6px 14px}
+.mixbar div{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8.5px;letter-spacing:.04em;white-space:nowrap;min-width:0;overflow:hidden;padding:0 4px}
+/* dos */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-2);border:1px solid var(--line-2)}
+.dos > div{background:var(--paper);padding:18px 18px 20px}
+.dos .hd{display:flex;align-items:center;gap:8px;font-family:var(--fa);font-weight:800;font-size:14px;margin-bottom:10px}
+.dos .hd i{width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-family:var(--mono)}
+.dos .yes .hd i{background:var(--yellow);color:var(--graphite)}
+.dos .no .hd i{background:var(--graphite);color:var(--ww)}
+.dos li{display:grid;grid-template-columns:14px 1fr;gap:9px;font-family:var(--fa);font-size:12px;line-height:1.85;color:var(--graphite-4);padding-block:6px;border-top:1px solid var(--line)}
+.dos li::before{content:"";width:8px;height:8px;margin-top:7px;background:var(--yellow);border:1px solid var(--graphite)}
+.dos .no li::before{background:transparent;border-color:var(--bad);position:relative}
+/* approval */
+.appr{background:var(--graphite);color:var(--ww);padding-block:52px 40px;margin-top:14px}
+.appr .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:start}
+.appr h2{color:var(--ww)}
+.appr p{color:var(--ti-light);font-family:var(--fa);font-size:14px;line-height:1.95;margin-top:12px;max-width:52ch}
+.appr .list li{display:grid;grid-template-columns:20px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--graphite-3);font-family:var(--fa);font-size:12.5px;line-height:1.8;color:var(--ti-light)}
+.appr .list li b{color:var(--ww);font-weight:600;display:block}
+.appr .list .bx{width:15px;height:15px;border:1.5px solid var(--yellow);margin-top:4px}
+.appr-foot{border-top:1px solid var(--graphite-3);margin-top:34px;padding-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--ti-light);direction:ltr}
+.appr-foot .y{color:var(--yellow)}
+/* principals, code, matrices */
+.prin{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:1px;background:var(--line-2);border:1px solid var(--line-2)}
+.prin>div{background:var(--paper);padding:16px 16px 18px;min-width:0}
+.prin .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:var(--ti-ink);display:flex;align-items:center;gap:6px;direction:ltr}
+.prin .k::before{content:"";width:6px;height:6px;background:var(--yellow);flex:none}
+.prin h3{font-family:var(--fa);font-weight:700;font-size:14px;margin:7px 0 4px;line-height:1.5}
+.prin p{font-family:var(--fa);font-size:12px;line-height:1.9;color:var(--ti-ink)}
+.code{background:var(--graphite);color:#D7DBDD;font-family:var(--mono);font-size:11px;line-height:1.9;padding:15px 17px;overflow-x:auto;direction:ltr;text-align:left;margin:16px 0 0;border:0}
+.code .c{color:#8B979E}
+.code b{color:var(--yellow);font-weight:400}
+.code .v{color:#E4E1D6}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.twocol > *{min-width:0}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.specs .cell{border:1px solid var(--line-2);background:var(--paper);min-width:0;overflow:hidden}
+.specs .cell .hd{font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--ti-ink);padding:5px 8px;border-bottom:1px solid var(--line);background:var(--ww-2);direction:ltr;display:flex;justify-content:space-between;gap:6px}
+.specs .cell .bd{padding:10px 8px;display:flex;align-items:center;justify-content:center;min-height:56px}
+.state-note{font-family:var(--fa);font-size:11.5px;line-height:1.85;color:var(--ti-ink);margin-top:8px}
+.state-note b{color:var(--graphite)}
+.focus-demo{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 16px;background:var(--paper);border:1px solid var(--line-2);font-family:var(--fa);font-size:12px;font-weight:600;outline:2px solid var(--graphite);outline-offset:3px}
+.focus-demo.dark{background:var(--graphite);color:var(--ww);border-color:var(--graphite);outline-color:var(--yellow)}
+.matrix td:first-child{font-weight:600;white-space:nowrap}
+.matrix td.s{font-family:var(--mono);font-size:9.5px;color:var(--ti-ink);direction:ltr;white-space:nowrap}
+.seg{display:inline-flex;border:1px solid var(--line-2);background:var(--paper)}
+.seg span{font-family:var(--fa);font-size:11.5px;padding:4px 10px;border-inline-start:1px solid var(--line);color:var(--ti-ink)}
+.seg span:first-child{border-inline-start:0}
+.seg .on{background:var(--graphite);color:var(--ww);font-weight:600}
+.seg .on2{background:var(--yellow);color:var(--graphite);font-weight:700}
+.badge-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sec--tight{padding-block:44px 48px}
+.twocol + .note{margin-top:14px}
+.nextstep{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:20px 22px;background:var(--yellow-wash);border:1px solid #E3CC7E;border-inline-start:3px solid var(--yellow);margin-top:26px}
+.nextstep p{font-family:var(--fa);font-size:13px;line-height:1.9;color:var(--graphite-4);min-width:0}
+.nextstep b{color:var(--graphite)}
+@media (max-width:700px){.nextstep{grid-template-columns:1fr}}
+/* small screens */
+@media (max-width:1000px){
+  .pal{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sw{min-height:230px}
+  .type-row{grid-template-columns:92px minmax(0,1fr);row-gap:4px}
+  .type-row .m{grid-column:2;text-align:start}
+  .appr .wrap{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .sec{padding-block:44px 48px}
+  .sec-head{grid-template-columns:1fr;gap:6px}
+  .sec-no{padding-top:0}
+  .twocol{grid-template-columns:1fr!important;gap:18px}
+  .mixbar div{font-size:7px;letter-spacing:0}
+  .doc-title{max-width:none}
+  .type-row{grid-template-columns:minmax(0,1fr);gap:3px}
+  .type-row .m{grid-column:1;text-align:start}
+  .statusbar div{border-inline-start:0;padding-inline:0;border-top:1px solid var(--line)}
+  .statusbar div:first-child{border-top:0}
+  .index a{flex:1 1 46%;border-bottom:1px solid var(--line)}
+  .pal{grid-template-columns:1fr}
+  .sw{min-height:auto}
+  .dos{grid-template-columns:1fr}
+  .wb-hero{grid-template-columns:1fr}
+  .wb-slate{grid-template-columns:1fr}
+  .wb-proof{grid-template-columns:1fr}
+  .wb-chk{grid-template-columns:1fr}
+  .wb-stat{grid-template-columns:1fr 1fr}
+  .wb-stat div:nth-child(3){border-inline-start:0;border-top:1px solid var(--line)}
+  .wb-stat div:nth-child(4){border-top:1px solid var(--line)}
+  .legend{grid-template-columns:1fr}
+  .appr-foot{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+
+<div class="doc" dir="rtl">
+<div class="topbar" aria-hidden="true"><span class="y"></span><span class="s"></span></div>
+
+<div class="wrap mast">
+  <div class="mast-row">
+    <div class="wordmark"><i></i><b>MARDIN</b></div>
+    <div class="docmeta">
+      <div>REVISION<b>02 — COLOR</b></div>
+      <div>DATE<b>1405.09.23</b></div>
+      <div>BRANCH<b>design / no-code</b></div>
+      <div>STATUS<b style="color:var(--signal-ink)">AWAITING APPROVAL</b></div>
+    </div>
+  </div>
+
+  <h1 class="doc-title">برگه‌ی کار، با <em>رنگ‌های رسمی</em> ماردین</h1>
+
+  <p class="lede fa">
+    مفهوم تأییدشده‌ی <b>«برگه‌ی کار»</b> دست‌نخورده می‌ماند: چیدمان صنعتی و تحریری، حاشیه‌های نازک، اطلاعات فنی، شبکه‌ی منظم و عدم‌تقارن هدفمند. چیزی که تغییر می‌کند فقط رنگ است — پالت رسمی برند جای پالت پیشنهادی قبلی (کاغذ، جوهر، قرمز اکسید) را می‌گیرد. زرد دیگر «سیگنال تزئینی» نیست؛ <b>معنای تعاملی</b> دارد و فقط جایی ظاهر می‌شود که کاربر باید کاری بکند یا چیزی را جدی بگیرد.
+  </p>
+
+  <div class="statusbar">
+    <div><span class="k">CONCEPT</span><span class="v">A — برگه‌ی کار</span></div>
+    <div><span class="k">PALETTE</span><span class="v">۵ رنگ رسمی</span></div>
+    <div><span class="k">TOKENS</span><span class="v">۱۷ توکن مشتق</span></div>
+    <div><span class="k">CODE CHANGES</span><span class="v">هیچ — تا تأیید</span></div>
+  </div>
+
+  <nav class="index" aria-label="فهرست">
+    <a href="#palette"><b>01</b> پالت</a>
+    <a href="#contrast"><b>02</b> کنتراست</a>
+    <a href="#states"><b>03</b> حالت‌ها</a>
+    <a href="#type"><b>04</b> تایپوگرافی</a>
+    <a href="#layout"><b>05</b> شبکه و فاصله</a>
+    <a href="#components"><b>06</b> قطعات</a>
+    <a href="#home"><b>07</b> صفحه‌ی اصلی</a>
+    <a href="#mobile"><b>08</b> موبایل</a>
+    <a href="#rules"><b>09</b> قواعد</a>
+  </nav>
+</div>
+
+<!-- ============ 01 PALETTE ============ -->
+<section class="sec" id="palette">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no"><span class="num">§01</span> PALETTE</div>
+      <div>
+        <h2>پنج رنگ رسمی، و سهمی که هر کدام در صفحه دارند</h2>
+        <p class="sec-sub">پالت برند <b>سیستمی</b> است، نه فهرستی از رنگ‌ها. هر رنگ یک نقش دارد و نقش‌ها با هم رقابت نمی‌کنند: گرافیت و سفید گرم بستر می‌سازند، تیتانیوم جزئیات را می‌گوید، آبی‌سنگ اطلاعات فنی را از بستر جدا می‌کند و زرد فقط <b>کنش</b> را علامت می‌زند.</p>
+      </div>
+    </div>
+
+    <div class="pal">
+      <article class="sw">
+        <div class="sw-chip" style="background:var(--yellow)"><span class="chip-note" style="color:var(--graphite);border:1px solid rgba(36,40,43,.25)">ACCENT / SIGNAL</span></div>
+        <div class="sw-body">
+          <div class="sw-t"><div><div class="sw-n">زرد ماردین</div><div class="sw-en">MARDIN YELLOW</div></div><span class="sw-hex">#FCCD0B</span></div>
+          <p class="sw-role">اکسنت اصلی. پس‌زمینه‌ی CTA اصلی، وضعیت فعال و انتخاب‌شده، علامت‌گذاری فنی، تیک تأیید، خط تأکید روی عدد کلید.</p>
+          <div class="sw-foot"><span>--p-yellow</span><span>8% area</span></div>
+        </div>
+      </article>
+
+      <article class="sw">
+        <div class="sw-chip" style="background:var(--graphite)"><span class="chip-note" style="color:var(--ww);border:1px solid var(--graphite-3)">DARK GROUND</span></div>
+        <div class="sw-body">
+          <div class="sw-t"><div><div class="sw-n">گرافیت عمیق</div><div class="sw-en">DEEP GRAPHITE</div></div><span class="sw-hex">#24282B</span></div>
+          <p class="sw-role">بستر تیره‌ی اصلی. هدر، بندهای باکنتراست بالا، لحظه‌های پریمیوم، تایپوگرافی سنگین در نوار بالا و پاصفحه.</p>
+          <div class="sw-foot"><span>--p-ink</span><span>22% area</span></div>
+        </div>
+      </article>
+
+      <article class="sw">
+        <div class="sw-chip" style="background:var(--ww);border-bottom:1px solid var(--line)"><span class="chip-note" style="color:var(--ti-ink);border:1px solid var(--line-2)">LIGHT GROUND</span></div>
+        <div class="sw-body">
+          <div class="sw-t"><div><div class="sw-n">سفید گرم</div><div class="sw-en">WARM WHITE</div></div><span class="sw-hex">#F1F0EB</span></div>
+          <p class="sw-role">بستر روشن اصلی. بخش‌های تحریری و باز، فاصله‌گذاری سخاوتمندانه. به‌جای سفید خالص که سرد و «داشبوردی» می‌شود.</p>
+          <div class="sw-foot"><span>--p-bg</span><span>52% area</span></div>
+        </div>
+      </article>
+
+      <article class="sw">
+        <div class="sw-chip" style="background:var(--titanium)"><span class="chip-note" style="color:var(--graphite);background:var(--paper);border:1px solid rgba(36,40,43,.28)">STRUCTURE</span></div>
+        <div class="sw-body">
+          <div class="sw-t"><div><div class="sw-n">خاکستری تیتانیوم</div><div class="sw-en">TITANIUM GRAY</div></div><span class="sw-hex">#858B90</span></div>
+          <p class="sw-role">متن ثانویه، اعداد فنی، مرزها و جداکننده‌ها، سطوح خنثی و عناصر صنعتی. هرگز برای متن بدنه روی بستر روشن.</p>
+          <div class="sw-foot"><span>--p-muted</span><span>12% area</span></div>
+        </div>
+      </article>
+
+      <article class="sw">
+        <div class="sw-chip" style="background:var(--slate)"><span class="chip-note" style="color:var(--ww);border:1px solid var(--slate-2)">TECHNICAL DARK</span></div>
+        <div class="sw-body">
+          <div class="sw-t"><div><div class="sw-n">آبی‌سنگ تیره</div><div class="sw-en">DARK SLATE BLUE</div></div><span class="sw-hex">#344653</span></div>
+          <p class="sw-role">بخش‌های تیره‌ی ثانویه. پنل اطلاعات فنی، جدول مشخصات، محاسبه‌گر استعلام، پانل‌های «چطور کار می‌کند».</p>
+          <div class="sw-foot"><span>--p-slate</span><span>6% area</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="mixbar" aria-label="نسبت سطح رنگ در یک صفحه">
+      <div style="flex:52;background:var(--ww);color:var(--ti-ink)">WARM WHITE 52%</div>
+      <div style="flex:22;background:var(--graphite);color:var(--ti-light)">GRAPHITE 22%</div>
+      <div style="flex:12;background:var(--titanium);color:var(--graphite)"><span style="background:var(--paper);padding:2px 6px">TITANIUM 12%</span></div>
+      <div style="flex:8;background:var(--yellow);color:var(--graphite)">YELLOW 8%</div>
+      <div style="flex:6;background:var(--slate);color:var(--ww)">SLATE 6%</div>
+    </div>
+    <p class="state-note">این نسبت برای <b>هر صفحه‌ی نمای عمومی</b> است. زرد از ۱۰٪ بیشتر نمی‌شود: در یک صفحه‌ی کامل شاید یک دکمه، یک نشانگر مرحله و یک خط تأکید. اگر چشم در نگاه اول «زرد» می‌بیند، نسبت خراب شده است.</p>
+
+    <h3 style="font-family:var(--fa);font-weight:700;font-size:16px;margin:30px 0 10px">توکن‌های مشتق — نسخه‌هایی که برای متن امن شده‌اند</h3>
+    <p class="sec-sub" style="margin-top:0;margin-bottom:12px">پنج رنگ رسمی برای همه‌ی کارها کافی نیستند. این‌ها مشتق‌های کنترل‌شده‌اند: هیچ‌کدام رنگ جدید برند نیست، فقط درجه‌ی روشنایی/تیرگی همان رنگ‌هاست تا کنتراست لازم را بدهد.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>توکن</th><th>مقدار</th><th>مشتق از</th><th>کاربرد</th><th>کنتراست (روی سطح روشن)</th></tr></thead>
+        <tbody>
+          <tr><td><span class="dot" style="background:var(--yellow)"></span><b>--p-yellow</b></td><td class="mono">#FCCD0B</td><td>رسمی</td><td>پس‌زمینه‌ی CTA، نشانگر، خط تأکید</td><td><span class="badge b-no">1.3 : 1</span> <span class="mono">fill only</span></td></tr>
+          <tr><td><span class="dot" style="background:var(--yellow-hover)"></span><b>--p-yellow-hover</b></td><td class="mono">#E7B900</td><td>زرد −۸٪ روشنایی</td><td>hover دکمه‌ی اصلی</td><td><span class="badge b-aa">8.0 : 1</span> <span class="mono">ink on it</span></td></tr>
+          <tr><td><span class="dot" style="background:var(--yellow-press)"></span><b>--p-yellow-press</b></td><td class="mono">#D4A900</td><td>زرد −۱۴٪</td><td>active / pressed</td><td><span class="badge b-aa">6.7 : 1</span> <span class="mono">ink on it</span></td></tr>
+          <tr><td><span class="dot" style="background:var(--signal-ink)"></span><b>--p-signal-ink</b></td><td class="mono">#6E5200</td><td>زرد، تیره‌شده برای متن</td><td>متن تکنیکی زردفام، برچسب روی سطح روشن</td><td><span class="badge b-aa">6.4 : 1</span> <span class="mono">on ww</span></td></tr>
+          <tr><td><span class="dot" style="background:var(--yellow-wash)"></span><b>--p-yellow-wash</b></td><td class="mono">#FBF1C8</td><td>زرد، رقیق‌شده روی کاغذ</td><td>سطح انتخاب‌شده، ردیف فعال، هشدار ملایم</td><td><span class="badge b-aa">6.5 : 1</span> <span class="mono">signal-ink on it</span></td></tr>
+          <tr><td><span class="dot" style="background:var(--titanium)"></span><b>--p-muted</b></td><td class="mono">#858B90</td><td>رسمی</td><td>خط فیلد، آیکن خنثی، جزئیات صنعتی</td><td><span class="badge b-lg">3.0 : 1</span> <span class="mono">UI / large only</span></td></tr>
+          <tr><td><span class="dot" style="background:var(--graphite)"></span><b>--p-ink</b></td><td class="mono">#24282B</td><td>رسمی</td><td>متن اصلی، بستر تیره، سرصفحه</td><td><span class="badge b-aaa">13.0 : 1</span></td></tr>
+          <tr><td><span class="dot" style="background:var(--graphite-2)"></span><b>--p-ink-2</b></td><td class="mono">#2C3135</td><td>گرافیت +۴</td><td>سطح دوم روی بستر تیره</td><td><span class="badge b-aaa">11.5 : 1</span> <span class="mono">ww on it</span></td></tr>
+          <tr><td><span class="dot" style="background:var(--graphite-4)"></span><b>--p-ink-3</b></td><td class="mono">#4A535A</td><td>گرافیت +۳۰</td><td>متن بدنه‌ی نرم‌تر روی بستر روشن</td><td><span class="badge b-aa">6.9 : 1</span></td></tr>
+          <tr><td><span class="dot" style="background:var(--ti-ink)"></span><b>--p-muted-ink</b></td><td class="mono">#5E6468</td><td>تیتانیوم تیره‌شده</td><td>متن ثانویه، برچسب فیلد، توضیح فنی</td><td><span class="badge b-aa">5.3 : 1</span></td></tr>
+          <tr><td><span class="dot" style="background:var(--ti-light)"></span><b>--p-muted-on-dark</b></td><td class="mono">#B9BEC2</td><td>تیتانیوم روشن‌شده</td><td>متن ثانویه روی گرافیت</td><td><span class="badge b-aaa">7.9 : 1</span> <span class="mono">on ink</span></td></tr>
+          <tr><td><span class="dot" style="background:var(--slate)"></span><b>--p-slate</b></td><td class="mono">#344653</td><td>رسمی</td><td>پنل فنی، بند ثانویه‌ی تیره</td><td><span class="badge b-aaa">8.6 : 1</span></td></tr>
+          <tr><td><span class="dot" style="background:var(--slate-press)"></span><b>--p-slate-deep</b></td><td class="mono">#22303C</td><td>آبی‌سنگ −۱۰٪</td><td>hover / pressed روی پنل فنی</td><td><span class="badge b-aaa">11.8 : 1</span> <span class="mono">ww on it</span></td></tr>
+          <tr><td><span class="dot" style="background:var(--line)"></span><b>--p-line</b></td><td class="mono">#D5D3CB</td><td>تیتانیوم @ ۲۲٪</td><td>خط مویی داخلی، جداکننده‌ی جدول</td><td><span class="badge b-no">1.3 : 1</span> <span class="mono">decorative</span></td></tr>
+          <tr><td><span class="dot" style="background:var(--graphite-3)"></span><b>--p-line-dark</b></td><td class="mono">#3A4248</td><td>گرافیت +۱۵</td><td>خط مویی روی بستر تیره</td><td><span class="mono">—</span></td></tr>
+          <tr><td><span class="dot" style="background:var(--good)"></span><b>--p-ok</b></td><td class="mono">#16703A</td><td>عملیاتی</td><td>ثبت موفق، «انجام شد»</td><td><span class="badge b-aa">5.4 : 1</span></td></tr>
+          <tr><td><span class="dot" style="background:var(--bad)"></span><b>--p-err</b></td><td class="mono">#B3261E</td><td>عملیاتی</td><td>خطای فیلد، پیام ناموفق</td><td><span class="badge b-aa">5.7 : 1</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note"><span class="mono">RULE</span><div><b>هرگز زرد را متن نکن.</b> زرد روی سفید گرم ۱.۳ : ۱ است — یعنی عملاً نامرئی. زرد همیشه <b>پرکننده</b> است و متن رویش گرافیت. اگر لازم شد متن زردفام روی بستر روشن داشته باشی، از <span class="mono">--p-signal-ink</span> استفاده کن، نه از خودِ زرد.</div></div>
+  </div>
+</section>
+
+<!-- ============ 02 CONTRAST ============ -->
+<section class="sec" id="contrast">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no"><span class="num">§02</span> CONTRAST</div>
+      <div>
+        <h2>جفت‌های مجاز — و جفت‌هایی که هرگز نباید ساخته شوند</h2>
+        <p class="sec-sub">نسبت‌ها از روی خودِ هگزها با فرمول روشنایی نسبی WCAG 2.x حساب شده‌اند؛ از صفحه‌ی رندرشده نمونه‌گیری نشده‌اند. حداقل‌ها: <b>۴.۵ : ۱</b> متن معمولی، <b>۳ : ۱</b> متن بزرگ و اجزای رابط. هر جفت زیر سقف خودش رفته و علامت‌گذاری شده است.</p>
+      </div>
+    </div>
+
+    <div class="twocol">
+      <div>
+        <p class="eyebrow" style="margin-bottom:9px">APPROVED PAIRS — سطح روشن</p>
+        <div class="scroll" style="border-color:var(--line-2)">
+          <table class="matrix">
+            <thead><tr><th>جفت</th><th>نمونه</th><th>نسبت</th><th>سطح</th></tr></thead>
+            <tbody>
+              <tr><td>گرافیت / سفید گرم<br><span class="mono">body &amp; headings</span></td><td><span class="spec" style="background:var(--ww);color:var(--graphite)">قرارداد</span></td><td class="s">13.0</td><td><span class="badge b-aaa">AAA</span></td></tr>
+              <tr><td>گرافیت / کاغذ<br><span class="mono">surface text</span></td><td><span class="spec" style="background:var(--paper);color:var(--graphite)">برگه کار</span></td><td class="s">14.2</td><td><span class="badge b-aaa">AAA</span></td></tr>
+              <tr><td>گرافیت +۳۰ / سفید گرم<br><span class="mono">secondary body</span></td><td><span class="spec" style="background:var(--ww);color:var(--graphite-4)">متن توضیحی</span></td><td class="s">6.9</td><td><span class="badge b-aa">AA</span></td></tr>
+              <tr><td>تیتانیوم تیره / سفید گرم<br><span class="mono">labels, meta</span></td><td><span class="spec" style="background:var(--ww);color:var(--ti-ink)">شماره‌ی برگه</span></td><td class="s">5.3</td><td><span class="badge b-aa">AA</span></td></tr>
+              <tr><td>آبی‌سنگ / سفید گرم<br><span class="mono">links, technical</span></td><td><span class="spec" style="background:var(--ww);color:var(--slate)">مشخصات فنی</span></td><td class="s">8.6</td><td><span class="badge b-aaa">AAA</span></td></tr>
+              <tr><td>زرد-جوهر / کاغذ<br><span class="mono">signal text</span></td><td><span class="spec" style="background:var(--paper);color:var(--signal-ink)">در حال انجام</span></td><td class="s">7.0</td><td><span class="badge b-aaa">AAA</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <p class="eyebrow" style="margin-bottom:9px">APPROVED PAIRS — سطح تیره</p>
+        <div class="scroll" style="border-color:var(--line-2)">
+          <table class="matrix">
+            <thead><tr><th>جفت</th><th>نمونه</th><th>نسبت</th><th>سطح</th></tr></thead>
+            <tbody>
+              <tr><td>سفید گرم / گرافیت<br><span class="mono">headlines</span></td><td><span class="spec" style="background:var(--graphite);color:var(--ww)">پشتیبانی فنی</span></td><td class="s">13.0</td><td><span class="badge b-aaa">AAA</span></td></tr>
+              <tr><td>تیتانیوم روشن / گرافیت<br><span class="mono">secondary</span></td><td><span class="spec" style="background:var(--graphite);color:var(--ti-light)">۲۴ ماه گارانتی</span></td><td class="s">7.9</td><td><span class="badge b-aaa">AAA</span></td></tr>
+              <tr><td>زرد / گرافیت<br><span class="mono">accent &amp; CTA ink</span></td><td><span class="spec" style="background:var(--graphite);color:var(--yellow)">ثبت درخواست</span></td><td class="s">9.8</td><td><span class="badge b-aaa">AAA</span></td></tr>
+              <tr><td>گرافیت / زرد<br><span class="mono">CTA label</span></td><td><span class="spec" style="background:var(--yellow);color:var(--graphite)">استعلام قیمت</span></td><td class="s">9.8</td><td><span class="badge b-aaa">AAA</span></td></tr>
+              <tr><td>سفید گرم / آبی‌سنگ<br><span class="mono">technical panel</span></td><td><span class="spec" style="background:var(--slate);color:var(--ww)">امداد ۲۴ ساعته</span></td><td class="s">8.6</td><td><span class="badge b-aaa">AAA</span></td></tr>
+              <tr><td>زرد / آبی‌سنگ<br><span class="mono">state marker</span></td><td><span class="spec" style="background:var(--slate);color:var(--yellow)">پیش‌بینی نصب</span></td><td class="s">6.5</td><td><span class="badge b-aa">AA</span></td></tr>
+              <tr><td>تیتانیوم روشن / آبی‌سنگ<br><span class="mono">panel meta</span></td><td><span class="spec" style="background:var(--slate);color:var(--ti-light)">کد: SL-440</span></td><td class="s">5.2</td><td><span class="badge b-aa">AA</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:26px">
+      <p class="eyebrow" style="margin-bottom:9px;color:var(--bad)">FORBIDDEN — این‌ها را نساز</p>
+      <div class="scroll">
+        <table class="matrix">
+          <thead><tr><th>جفت</th><th>نمونه</th><th>نسبت</th><th>حکم</th></tr></thead>
+          <tbody>
+            <tr><td>زرد / سفید گرم<br><span class="mono">yellow text</span></td><td><span class="spec" style="background:var(--ww);color:var(--yellow)">درخواست ثبت شد</span></td><td class="s">1.3</td><td><span class="badge b-no">حتی برای متن بزرگ نه</span></td></tr>
+            <tr><td>زرد / تیتانیوم<br><span class="mono">yellow on gray</span></td><td><span class="spec" style="background:var(--titanium);color:var(--yellow)">در حال بررسی</span></td><td class="s">2.3</td><td><span class="badge b-no">ممنوع</span></td></tr>
+            <tr><td>تیتانیوم / سفید گرم<br><span class="mono">body text</span></td><td><span class="spec" style="background:var(--ww);color:var(--titanium)">توضیحات محصول</span></td><td class="s">3.0</td><td><span class="badge b-no">فقط آیکن/خط</span></td></tr>
+            <tr><td>سفید گرم / زرد<br><span class="mono">white on yellow</span></td><td><span class="spec" style="background:var(--yellow);color:var(--ww)">ادامه</span></td><td class="s">1.3</td><td><span class="badge b-no">دکمه را خراب می‌کند</span></td></tr>
+            <tr><td>زرد / کاغذ<br><span class="mono">fine print</span></td><td><span class="spec" style="background:var(--paper);color:var(--yellow)">* شرایط گارانتی</span></td><td class="s">1.4</td><td><span class="badge b-no">متن ریزتر هم نه</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:22px"><span class="mono">WHY</span><div><b>تیتانیوم رنگ «حواشی» است، نه رنگ «متن».</b> روی سفید گرم ۳ : ۱ است — برای خط فیلد، آیکن و جداکننده کافی است، برای جمله‌ی توضیحی نه. هرجا نوشته‌ای لازم داری، <span class="mono">--p-muted-ink</span> (#5E6468) را بگذار: همان خاکستری است، فقط یک پله تیره‌تر.</div></div>
+
+    <div class="dos" style="margin-top:26px">
+      <div class="yes">
+        <div class="hd"><i>✓</i> درست</div>
+        <ul>
+          <li>زرد فقط به‌عنوان پرکننده: دکمه، نشانگر انتخاب، تیک، خط تأکید.</li>
+          <li>متن روی زرد همیشه گرافیت است، نه سفید.</li>
+          <li>متن روی بستر تیره با نوار روشن‌تر از تیتانیوم (B9BEC2).</li>
+          <li>پیوندها در متن با زیرخط زردِ تیره، نه با رنگ زرد.</li>
+        </ul>
+      </div>
+      <div class="no">
+        <div class="hd"><i>✕</i> غلط</div>
+        <ul>
+          <li>تیتر زرد روی سفید «برای اینکه برند دیده شود».</li>
+          <li>متن خاکستری روشن برای توضیحات، چون «مینیمال» به‌نظر می‌رسد.</li>
+          <li>بج زرد با متن سفید.</li>
+          <li>وضعیت موفق را زرد کردن — زرد یعنی «نیازمند اقدام»، نه «انجام شد».</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 STATES ============ -->
+<section class="sec" id="states">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no"><span class="num">§03</span> STATES</div>
+      <div>
+        <h2>حالت‌های تعاملی، برای هر نقشی که رنگ دارد</h2>
+        <p class="sec-sub">زرد فقط وقتی معنا دارد که <b>قابل تغییر</b> باشد: باید روشن‌تر یا تیره‌تر شود، نه اینکه سایه بگیرد. تمام حالت‌ها با تغییر رنگ و یک آفست ۱ پیکسلی هنگام فشار ساخته می‌شوند؛ حرکت فنری و سایه‌ی شناور نداریم.</p>
+      </div>
+    </div>
+
+    <div class="specs" style="margin-bottom:24px">
+      <div class="cell"><div class="hd"><span>PRIMARY — DEFAULT</span><span>9.8</span></div><div class="bd"><button class="btn btn-primary btn-sm">استعلام قیمت</button></div></div>
+      <div class="cell"><div class="hd"><span>HOVER</span><span>8.0</span></div><div class="bd"><button class="btn btn-primary btn-sm is-hover">استعلام قیمت</button></div></div>
+      <div class="cell"><div class="hd"><span>PRESSED</span><span>6.7</span></div><div class="bd"><button class="btn btn-primary btn-sm is-active">استعلام قیمت</button></div></div>
+      <div class="cell"><div class="hd"><span>FOCUS</span><span>ring 2px</span></div><div class="bd"><button class="btn btn-primary btn-sm is-focus">استعلام قیمت</button></div></div>
+      <div class="cell"><div class="hd"><span>DISABLED</span><span>3.3</span></div><div class="bd"><button class="btn btn-sm" disabled>استعلام قیمت</button></div></div>
+    </div>
+
+    <div class="on-dark">
+      <p class="eyebrow" style="color:var(--ti-light);margin-bottom:13px">ON GRAPHITE — THE SAME SYSTEM, INVERTED</p>
+      <div class="btns">
+        <button class="btn btn-primary">ثبت درخواست</button>
+        <button class="btn btn-primary is-focus">ثبت درخواست <span class="mono" style="opacity:.7;font-size:9px">focus</span></button>
+        <button class="btn btn-line">مشاهده‌ی نمونه‌کارها</button>
+        <button class="btn btn-line is-focus">مشاهده‌ی نمونه‌کارها <span class="mono" style="opacity:.7;font-size:9px">focus</span></button>
+        <a class="lnk" href="#states">راهنمای انتخاب موتور</a>
+      </div>
+      <p class="state-note" style="color:var(--ti-light);margin-top:12px">روی بستر تیره، حلقه‌ی فوکوس دکمه‌ی زرد <b>سفید گرم</b> می‌شود؛ زرد روی زرد دیده نمی‌شود. حلقه‌ی دکمه‌ی خط‌دار هم زرد است، چون خودِ دکمه زرد نیست. فوکوس همیشه با <span class="mono">:focus-visible</span> نوشته می‌شود، نه <span class="mono">:focus</span>.</p>
+    </div>
+
+    <div class="scroll" style="margin-top:24px">
+      <table>
+        <thead><tr><th>قطعه</th><th>Default</th><th>Hover</th><th>Active / Selected</th><th>Focus</th><th>Disabled</th></tr></thead>
+        <tbody>
+          <tr><td><b>دکمه‌ی اصلی</b><br><span class="mono">btn-primary</span></td><td><span class="badge b-aaa">زرد</span> + متن گرافیت</td><td>#E7B900</td><td>#D4A900 + ۱px پایین</td><td>حلقه‌ی ۲px گرافیت، آفست ۳</td><td>#E3E1DA + متن #747A7E</td></tr>
+          <tr><td><b>دکمه‌ی تیره</b><br><span class="mono">btn-dark</span></td><td>گرافیت + سفید گرم</td><td>#3A4248</td><td>#191C1E</td><td>حلقه‌ی ۲px سفید گرم</td><td>#E3E1DA + متن #747A7E</td></tr>
+          <tr><td><b>دکمه‌ی خط‌دار</b><br><span class="mono">btn-line</span></td><td>مرز تیتانیوم</td><td>مرز گرافیت + کاغذ</td><td>سطح #E7E5DE</td><td>حلقه‌ی ۲px گرافیت</td><td>مرز #E3E1DA</td></tr>
+          <tr><td><b>کارت</b><br><span class="mono">card</span></td><td>کاغذ + خط #D5D3CB</td><td>مرز گرافیت، بدون سایه</td><td>نوار زرد ۳px در لبه‌ی راست</td><td>—</td><td>بدون تعامل</td></tr>
+          <tr><td><b>فیلد</b><br><span class="mono">input</span></td><td>مرز تیتانیوم</td><td>مرز #5E6468</td><td>—</td><td>مرز گرافیت + هاله‌ی زرد ۳px</td><td>سطح #E3E1DA</td></tr>
+          <tr><td><b>پیوند متنی</b><br><span class="mono">inline link</span></td><td>گرافیت + زیرخط #D4A900</td><td>زیرخط #FCCD0B</td><td>زیرخط گرافیت</td><td>حلقه‌ی ۲px گرافیت</td><td>—</td></tr>
+          <tr><td><b>تب / سگمنت</b><br><span class="mono">segmented</span></td><td>سطح کاغذ</td><td>سطح #E7E5DE</td><td>گرافیت + سفید گرم</td><td>حلقه‌ی ۲px گرافیت</td><td>متن #747A7E</td></tr>
+          <tr><td><b>ردیف جدول</b><br><span class="mono">table row</span></td><td>خط جداکننده</td><td>زرد ۱۴٪</td><td>نوار زرد + سطح #FBF1C8</td><td>—</td><td>—</td></tr>
+          <tr><td><b>وضعیت درخواست</b><br><span class="mono">status</span></td><td>—</td><td>—</td><td>«در انتظار» = زرد-جوهر</td><td>—</td><td>«بسته» = تیتانیوم</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="twocol" style="margin-top:24px">
+      <div>
+        <p class="eyebrow" style="margin-bottom:9px">SELECTION &amp; VALIDATION</p>
+        <div class="btns" style="margin-bottom:12px">
+          <span class="seg"><span>کرکره</span><span class="on">سکشنال</span><span>ریل</span></span>
+          <span class="seg"><span class="on2">برقی</span><span>دستی</span></span>
+        </div>
+        <div class="field" style="max-width:280px">
+          <label class="lab" for="demo-ok">شماره تماس — معتبر</label>
+          <input class="inp" id="demo-ok" value="۰۹۱۲۳۴۵۶۷۸۹" readonly>
+          <span class="hint" style="color:var(--good)">✓ قابل پیگیری است</span>
+        </div>
+        <div class="field is-focus" style="max-width:280px;margin-top:12px">
+          <label class="lab" for="demo-f">آدرس نصب</label>
+          <input class="inp is-focus" id="demo-f" placeholder="خیابان، پلاک، واحد">
+        </div>
+        <div class="field" style="max-width:280px;margin-top:12px">
+          <label class="lab" for="demo-err">شماره تماس — نامعتبر</label>
+          <input class="inp err" id="demo-err" value="۰۹۱۲۳" readonly>
+          <span class="hint">شماره باید ۱۱ رقم باشد.</span>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow" style="margin-bottom:9px">STATUS VOCABULARY</p>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>وضعیت</th><th>رنگ</th><th>نمونه</th></tr></thead>
+            <tbody>
+              <tr><td>ثبت شد</td><td class="s">گرافیت</td><td><span class="badge" style="background:var(--graphite);color:var(--ww)">ثبت شد</span></td></tr>
+              <tr><td>در انتظار بازدید</td><td class="s">زرد-جوهر</td><td><span class="badge" style="background:var(--yellow-wash);color:var(--signal-ink);border-color:#E3CC7E">در انتظار بازدید</span></td></tr>
+              <tr><td>در حال انجام</td><td class="s">زرد / گرافیت</td><td><span class="badge" style="background:var(--yellow);color:var(--graphite)">در حال انجام</span></td></tr>
+              <tr><td>انجام شد</td><td class="s">سبز</td><td><span class="badge" style="background:var(--good-wash);color:var(--good);border-color:#BBD8C8">انجام شد</span></td></tr>
+              <tr><td>لغو شد</td><td class="s">قرمز</td><td><span class="badge" style="background:var(--bad-wash);color:var(--bad);border-color:#EEC4BF">لغو شد</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note"><span class="mono">NOTE</span><div>زرد در واژگان وضعیت فقط برای <b>«نیاز به اقدام»</b> است. «انجام شد» هرگز زرد نمی‌شود — وگرنه کاربر دیگر نمی‌تواند زرد را بخواند.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 TYPE ============ -->
+<section class="sec" id="type">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no"><span class="num">§04</span> TYPE</div>
+      <div>
+        <h2>تایپوگرافی: فنی، سنگین، خوانا</h2>
+        <p class="sec-sub">در وب‌فارسی، انتخاب فونت محدود است و همین محدودیت را به نفع هویت برند تمام می‌کنیم: <b>وزیرمتن</b> برای همه‌ی متن فارسی، و یک مونوی لاتین برای اعداد، کدها و برچسب‌ها. هیچ فونت تزئینی یا تحریری اضافه نمی‌شود; حال‌وهوای «برگه‌ی کار» از <b>وزن</b> و <b>شبکه</b> می‌آید، نه از فونت.</p>
+      </div>
+    </div>
+
+    <div class="type-list">
+      <div class="type-row">
+        <div class="k">DISPLAY / 900</div>
+        <div class="v t-display fa">کرکره‌ای که کار می‌کند،<br>نه فقط نصب می‌شود.</div>
+        <div class="m">vazirmatn 900<br>clamp 34–64 / 1.12</div>
+      </div>
+      <div class="type-row">
+        <div class="k">H2 / 800</div>
+        <div class="v t-h2 fa">خدمات ما، با زمان پاسخ مشخص</div>
+        <div class="m">vazirmatn 800<br>26 / 1.3</div>
+      </div>
+      <div class="type-row">
+        <div class="k">H3 / 700</div>
+        <div class="v t-h3 fa">تعمیر و تنظیم ریلی</div>
+        <div class="m">vazirmatn 700<br>19 / 1.5</div>
+      </div>
+      <div class="type-row">
+        <div class="k">LEAD / 400</div>
+        <div class="v t-lead fa">درخواستت را ثبت کن؛ کارشناس فنی در کمتر از یک روز کاری با تو تماس می‌گیرد.</div>
+        <div class="m">vazirmatn 400<br>17 / 1.9</div>
+      </div>
+      <div class="type-row">
+        <div class="k">BODY / 400</div>
+        <div class="v t-body fa">همه‌ی موتورها و قطعات با گارانتی رسمی و شناسنامه‌ی فنی تحویل داده می‌شوند. برای نصب، تیم فنی ماردین بازدید اولیه را رایگان انجام می‌دهد.</div>
+        <div class="m">vazirmatn 400<br>15–16 / 1.9</div>
+      </div>
+      <div class="type-row">
+        <div class="k">LABEL / MONO</div>
+        <div class="v"><span class="t-label">INSTALLATION WINDOW — 2 DAYS</span></div>
+        <div class="m">ibm plex mono 500<br>10 / .14em</div>
+      </div>
+      <div class="type-row">
+        <div class="k">CODE / MONO</div>
+        <div class="v"><span class="t-mono">MARDIN-SH-100 · ۲۴ ماه</span></div>
+        <div class="m">ibm plex mono 400<br>13 / 1.7</div>
+      </div>
+    </div>
+
+    <div class="note"><span class="mono">RULE</span><div><b>«وزیرمتن» برای فارسی، «IBM Plex Mono» برای لاتین و اعداد.</b> اعداد فارسی داخل متن با فونت فارسی می‌مانند؛ اما شماره‌ی برگه، کد محصول، کد رهگیری و تمام ارقام جدول با مونو و در جهت LTR نوشته می‌شوند تا با فارسی قاطی نشوند. اندازه‌ی پایه ۱۶px است، نه ۱۵؛ خط ۱.۸ تا ۱.۹ برای فارسی.</div></div>
+  </div>
+</section>
+
+<!-- ============ 05 LAYOUT ============ -->
+<section class="sec" id="layout">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no"><span class="num">§05</span> GRID</div>
+      <div>
+        <h2>شبکه، فاصله و گوشه — چیزی که «برگه» را از «کارت» جدا می‌کند</h2>
+        <p class="sec-sub">مشکل بزرگ نسخه‌ی فعلی این است که <b>خودش را انکار می‌کند</b>: هدر CSS مفهوم «گوشه‌ی تیز، خط نازک، بدون سایه» را اعلام می‌کند و بلافاصله دکمه‌های ۹۹۹px و کارت‌های ۲۰px با سایه‌ی نرم می‌سازد. در نسخه‌ی جدید هیچ‌یک از آن‌ها برنمی‌گردد.</p>
+      </div>
+    </div>
+
+    <div class="gridd" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <p class="state-note" style="margin-bottom:26px">۱۲ ستون در ۱۱۸۰px، گاتر ۲۴px، حاشیه‌ی جانبی ۳۲px در دسکتاپ. محتوا هرگز کل عرض را نمی‌گیرد؛ ستون ششم همیشه برای «حاشیه‌ی حاشیه‌نویسی» یا شماره‌ها آزاد می‌ماند.</p>
+
+    <div class="prin">
+      <div><div class="k">RADIUS</div><h3>گوشه ۰ تا ۲px</h3><p>کارت، دکمه، ورودی و تصویر همه با گوشه‌ی تیز. تنها استثنا آواتار کاربر است (دایره).</p></div>
+      <div><div class="k">SHADOW</div><h3>سایه: صفر</h3><p>عمق از مرز و کنتراست می‌آید، نه از <span class="mono">box-shadow</span>. هیچ عنصری شناور به‌نظر نمی‌رسد.</p></div>
+      <div><div class="k">BORDER</div><h3>خط مویی ۱px</h3><p>مرز بیرونی بخش‌ها #D5D3CB، مرز ساختاری #C4C2B9، خط سرستون گرافیت. هرگز ضخیم‌تر از ۱px، مگر نوار تأکید ۳px.</p></div>
+      <div><div class="k">SPACING</div><h3>مقیاس ۴ / ۸</h3><p>۴، ۸، ۱۲، ۱۶، ۲۴، ۳۲، ۴۸، ۶۴، ۹۶. بخش‌های دسکتاپ ۹۶px بالا/پایین، موبایل ۵۶px.</p></div>
+      <div><div class="k">ASYMMETRY</div><h3>ستون ۷ / ۵</h3><p>هر بخش یک نسبت نامتقارن دارد: متن ۷، تصویر یا فرم ۵. تقارن کامل فقط در جدول‌ها.</p></div>
+      <div><div class="k">ANNOTATION</div><h3>حاشیه‌نویسی</h3><p>شماره‌ی بخش، کد، برچسب مونو — بیرون از جریان متن، روی خط شبکه. این است چیزی که «برگه‌ی کار» را می‌سازد.</p></div>
+    </div>
+
+    <div class="twocol" style="margin-top:28px">
+      <div class="sheet">
+        <div class="sheet-top"><span class="code">FORM · MDN-114</span><span class="stamp">NO. 1405-114</span></div>
+        <div class="sheet-body">
+          <div class="sheet-row"><div class="lab">CUSTOMER</div><div class="val fa">سارا محمدی — تهران، سعادت‌آباد</div></div>
+          <div class="sheet-row"><div class="lab">DEVICE</div><div class="val fa">کرکره‌ی سکشنال / ۴٫۲ متر</div></div>
+          <div class="sheet-row"><div class="lab">ISSUE</div><div class="val fa">موتور بالا نمی‌آید، بوق ممتد</div></div>
+          <div class="sheet-row"><div class="lab">ETA</div><div class="val"><span class="mono">۲۴ ساعت · تیم ۳</span></div></div>
+          <div class="sheet-row" style="border-bottom:0"><div class="lab">STATUS</div><div class="val fa"><span class="chip-y">در انتظار تأیید</span></div></div>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow" style="margin-bottom:8px">THE FIELD SHEET</p>
+        <p class="sec-sub" style="margin-top:0">این «واحد اتمی» هویت است: یک برگه با خط سرصفحه، کد، چند ردیف برچسب/مقدار، و مهر. کارت خدمات، کارت محصول، بلوک گارانتی و حتی نتیجه‌ی ثبت درخواست همه از همین یک الگو ساخته می‌شوند. اگر بخشی را نمی‌توان به این شکل درآورد، احتمالاً نباید کارت باشد.</p>
+        <div class="code" style="margin-top:12px"><span class="c">/* sheet */</span>
+<b>.p-sheet</b> { background: <span class="v">var(--p-surface)</span>;
+  border: <span class="v">1px solid var(--p-line-2)</span>; }
+<b>.p-sheet__head</b> { border-block-end: <span class="v">1px solid var(--p-ink)</span>;
+  background: <span class="v">var(--p-soft)</span>; }
+<b>.p-sheet__code</b> { font: <span class="v">500 10px/1 var(--p-mono)</span>;
+  letter-spacing: <span class="v">.1em</span>; }</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 COMPONENTS ============ -->
+<section class="sec" id="components">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no"><span class="num">§06</span> PIECES</div>
+      <div>
+        <h2>قطعات پایه، با رنگ‌های جدید</h2>
+        <p class="sec-sub">همه‌ی موارد زیر کلاس‌های موجود <span class="mono">p-*</span> را نگه می‌دارند و فقط مقادیرشان عوض می‌شود. یعنی مهاجرت، بازنویسی کامپوننت نیست؛ ریمپ توکن است.</p>
+      </div>
+    </div>
+
+    <div class="prin" style="margin-bottom:24px">
+      <div style="padding:16px">
+        <div class="k" style="margin-bottom:12px">EYEBROW / SECTION TAG</div>
+        <p style="font-family:var(--fa);font-size:11px;color:var(--ti-ink);margin-bottom:6px"><span class="mono" style="color:var(--signal-ink)">■</span> SERVICES — ۰۲</p>
+        <p style="font-family:var(--fa);font-size:11px;color:var(--ti-ink)">مربع زرد ۶px + برچسب مونو. هیچ چیز دیگری.</p>
+      </div>
+      <div style="padding:16px">
+        <div class="k" style="margin-bottom:12px">BADGE</div>
+        <div class="badge-row">
+          <span class="badge" style="background:var(--yellow);color:var(--graphite)">فوری</span>
+          <span class="badge" style="background:var(--graphite);color:var(--ww)">پرفروش</span>
+          <span class="badge" style="border:1px solid var(--titanium);color:var(--ti-ink)">موجود</span>
+          <span class="badge" style="background:var(--slate);color:var(--ww)">گارانتی ۲۴</span>
+        </div>
+        <p style="font-family:var(--fa);font-size:11px;color:var(--ti-ink);margin-top:8px">حداکثر دو بج در یک کارت؛ بج زرد فقط برای «اقدام لازم».</p>
+      </div>
+      <div style="padding:16px">
+        <div class="k" style="margin-bottom:12px">STEPPER</div>
+        <div class="wb-steps" style="margin-bottom:8px"><i style="background:var(--yellow);height:4px"></i><i style="background:var(--yellow);height:4px;opacity:.45"></i><i style="height:4px"></i></div>
+        <p style="font-family:var(--fa);font-size:11px;color:var(--ti-ink)"><b style="color:var(--graphite)">۲ از ۳</b> — مرحله‌ی جاری با نوار زرد، مرحله‌ی بعدی با زرد محو، بقیه تیتانیوم.</p>
+      </div>
+      <div style="padding:16px">
+        <div class="k" style="margin-bottom:12px">QUOTE / PRICE</div>
+        <p style="font-family:var(--mono);font-size:24px;line-height:1.1;color:var(--graphite);direction:ltr;text-align:left">۱۲٬۴۰۰٬۰۰۰</p>
+        <p style="font-family:var(--fa);font-size:11px;color:var(--ti-ink);margin-top:4px">ارقام مونو، جهت LTR، واحد در خط بعد. عدد پریمیوم هیچ‌وقت زرد نیست.</p>
+      </div>
+    </div>
+
+    <div class="scroll">
+      <table>
+        <thead><tr><th>قطعه</th><th>قاعده‌ی رنگ</th><th>چیزی که حذف می‌شود</th></tr></thead>
+        <tbody>
+          <tr><td><b>سرصفحه</b> <span class="mono">p-header</span></td><td>سطح سفید گرم، خط پایین ۱px گرافیت؛ لوگو گرافیت؛ دکمه‌ی CTA زرد</td><td>سایه‌ی شناور، پیل تماس با پس‌زمینه‌ی زرد</td></tr>
+          <tr><td><b>نوار بالایی</b> <span class="mono">p-topbar</span></td><td>گرافیت، متن تیتانیوم روشن، تلفن زرد مونو</td><td>خطوط رنگی تزئینی</td></tr>
+          <tr><td><b>هیرو</b> <span class="mono">p-h</span></td><td>سفید گرم؛ عنوان گرافیت؛ یک کلمه با هایلایت زرد (زیرخط ضخیم، نه بلوک کامل)</td><td>عکس Unsplash تمام‌عرض با گرادیان تاریک</td></tr>
+          <tr><td><b>ویزارد</b> <span class="mono">p-wiz</span></td><td>کاغذ + مرز ۱px؛ دستگاه انتخاب‌شده با سطح #FBF1C8 و مرز زرد</td><td>سایه، گوشه‌ی ۲۰px، دکمه‌ی پیل</td></tr>
+          <tr><td><b>کارت خدمات</b> <span class="mono">p-svc-tile</span></td><td>ردیف جدولی: شماره مونو، عنوان، توضیح، فلش. مرز داخلی به‌جای کارت شناور</td><td>شبکه‌ی کارت‌های گرد با آیکن بزرگ</td></tr>
+          <tr><td><b>بند تیره</b> <span class="mono">p-section-dark</span></td><td>گرافیت؛ تیتر سفید گرم؛ تیک‌ها زرد؛ متن ثانویه #B9BEC2</td><td>خطوط افقی تکرارشونده‌ی پس‌زمینه به‌عنوان تزئین</td></tr>
+          <tr><td><b>پنل فنی</b> <span class="mono">p-technical</span></td><td>آبی‌سنگ؛ جدول مشخصات با خط #3D5160؛ مقادیر مونو</td><td>—</td></tr>
+          <tr><td><b>محاسبه‌گر</b> <span class="mono">p-calc</span></td><td>آبی‌سنگ + نتیجه در کادر با مرز زرد؛ دکمه‌ی زرد فقط در پایان</td><td>پس‌زمینه‌ی زرد کل بخش</td></tr>
+          <tr><td><b>نظر مشتری</b> <span class="mono">p-voice</span></td><td>کاغذ، خط عمودی زرد ۲px در ابتدای نقل‌قول</td><td>کارت گرد با آواتار بزرگ و سایه</td></tr>
+          <tr><td><b>پاصفحه</b> <span class="mono">p-footer</span></td><td>گرافیت؛ ستون‌ها با خط #3A4248؛ «MARDIN» توخالی بزرگ</td><td>آیکن‌های اجتماعی رنگی</td></tr>
+          <tr><td><b>نوار موبایل</b> <span class="mono">p-mnav</span></td><td>کاغذ + مرز بالا؛ مورد وسط (ثبت درخواست) با بلوک زرد</td><td>گوشه‌ی گرد قرصی</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 HOMEPAGE ============ -->
+<section class="sec" id="home">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no"><span class="num">§07</span> HOMEPAGE</div>
+      <div>
+        <h2>صفحه‌ی اصلی: یک برگه‌ی کار که با کاربر پر می‌شود</h2>
+        <p class="sec-sub">هیرو دیگر عکس تمام‌عرض با شعار نیست. صفحه با یک <b>سند</b> باز می‌شود: عنوان کوتاه، یک جمله، و همان ویزارد سه‌مرحله‌ای که هم‌اکنون کار می‌کند — حالا داخل یک برگه‌ی مرزدار با شماره و کد. بقیه‌ی صفحه، ردیف‌های همان سند است.</p>
+      </div>
+    </div>
+
+    <div class="twocol" style="grid-template-columns:1.25fr .75fr;align-items:start">
+      <div class="wire">
+        <!-- header -->
+        <div class="wb wb-head">
+          <div class="lg">MARDIN</div>
+          <div class="nv"><span>محصولات</span><span>خدمات</span><span>نمونه‌کارها</span><span>تماس</span></div>
+          <div class="cta">استعلام قیمت</div>
+        </div>
+        <!-- hero -->
+        <div class="wb wb-hero">
+          <div>
+            <div class="wb-h1"><small>MARDIN SERVICE DESK · ۰۲</small>مشکلی پیش آمده؟<br><em>ما در کنارتان هستیم.</em></div>
+            <p class="wb-lede">کرکره، درب برقی، ریل و سایبان — ثبت درخواست در سه مرحله، تماس کارشناس در کمتر از ۲۴ ساعت.</p>
+            <div class="wb-ctas"><i>ثبت درخواست</i><i>مشاهده محصولات</i></div>
+            <div style="display:flex;gap:10px;margin-top:14px;font-family:var(--mono);font-size:6.5px;letter-spacing:.06em;color:var(--ti-ink)">
+              <span>۲۴ ماه گارانتی</span><span>·</span><span>نصب تخصصی</span><span>·</span><span>پشتیبانی ۲۴/۷</span>
+            </div>
+          </div>
+          <div class="wb-card">
+            <div class="tp"><span>REQUEST · MDN-114</span><span>STEP 1 / 3</span></div>
+            <div class="wb-steps"><i></i><i></i><i></i></div>
+            <div class="wb-dev"><i>▤</i><i>▥</i><i>▦</i><i>▧</i></div>
+            <div class="wb-fld"></div>
+            <div class="wb-fld s"></div>
+            <div class="wb-btn">ادامه →</div>
+          </div>
+        </div>
+        <!-- stats strip -->
+        <div class="wb wb-stat">
+          <div><b>۱۴۰۵</b><span>سال شروع فعالیت</span></div>
+          <div><b>۴٬۲۰۰+</b><span>نصب انجام‌شده</span></div>
+          <div><b>۲۴</b><span>ساعت پاسخ‌دهی</span></div>
+          <div><b>۲۴ ماه</b><span>گارانتی موتور</span></div>
+        </div>
+        <!-- services ledger -->
+        <div class="wb" style="background:var(--ww)">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 14px 9px;border-bottom:1px solid var(--line)">
+            <span style="font-size:11px;font-weight:800">خدمات</span>
+            <span class="mono" style="font-size:6.5px;color:var(--signal-ink)">■ ۰۲ — SERVICES</span>
+          </div>
+          <div class="wb-sv"><b>۰۱</b><span>نصب کرکره‌ی برقی</span><em>←</em></div>
+          <div class="wb-sv hot"><b>۰۲</b><span>تعمیر و سرویس موتور</span><em>۲۴ ساعت</em></div>
+          <div class="wb-sv"><b>۰۳</b><span>راه‌اندازی درب پارکینگ</span><em>←</em></div>
+          <div class="wb-sv"><b>۰۴</b><span>سایبان و ریل صنعتی</span><em>←</em></div>
+        </div>
+        <!-- dark proof band -->
+        <div class="wb wb-dark">
+          <div class="ttl"><span style="color:var(--yellow)">■</span> چرا ماردین؟ <span style="font-family:var(--mono);font-size:6px;color:var(--ti-light);letter-spacing:.1em;margin-inline-start:auto">WHY / 03</span></div>
+          <div class="wb-chk">
+            <div><i>✓</i>قطعات اصلی با شناسنامه</div>
+            <div><i>✓</i>بازدید و مشاوره‌ی رایگان</div>
+            <div><i>✓</i>تیم نصب ثابت، نه پیمانکار</div>
+            <div><i>✓</i>گارانتی کتبی ۲۴ ماه</div>
+          </div>
+        </div>
+        <!-- slate technical / calculator -->
+        <div class="wb wb-slate">
+          <div class="q"><b>ESTIMATE · ONLINE</b>برآورد قیمت در ۳۰ ثانیه. بدون فرم، بدون تماس.</div>
+          <div class="calc"><i></i><i></i><i></i><div class="res"><span>برآورد</span><span>۱۲٬۴۰۰٬۰۰۰ تومان</span></div></div>
+        </div>
+        <!-- proof -->
+        <div class="wb wb-proof">
+          <div class="wb-quote">«موتور بعد از سه سال هنوز بی‌صدا کار می‌کند. تیم نصب سر وقت آمد و توضیح داد چه چیزی نصب می‌شود.»<div style="margin-top:5px;font-family:var(--mono);font-size:6px;letter-spacing:.08em;color:var(--ti-ink)">— نازنین ر. · تهران</div></div>
+          <div class="wb-guar"><b>GUARANTEE</b><span>۲۴ ماه روی موتور و ۱۲ ماه روی نصب. ثبت در سامانه.</span></div>
+        </div>
+        <!-- footer -->
+        <div class="wb wb-foot">
+          <div>
+            <div class="fm">MARDIN</div>
+            <div class="fc"><span>محصولات</span><span>خدمات</span><span>گارانتی</span><span>تماس</span></div>
+            <div class="fl"><span>MARDIN CO. — TEHRAN</span><span>۰۲۱-۱۲۳۴۵۶۷۸</span></div>
+          </div>
+          <div style="text-align:center"><div style="background:var(--yellow);color:var(--graphite);font-size:7.5px;font-weight:700;padding:4px 9px">ثبت درخواست</div></div>
+        </div>
+      </div>
+
+      <div>
+        <p class="eyebrow" style="margin-bottom:10px">READING THE WIREFRAME</p>
+        <div class="legend">
+          <div><span class="mk">۱</span><div><b>نوار بالایی</b> گرافیت. تلفن به‌صورت مونوی زرد. تنها نوار تمام‌عرض تیره در بالای صفحه.</div></div>
+          <div><span class="mk">۲</span><div><b>هیرو ۷/۵</b> متن در ستون پهن‌تر، ویزارد در ستون باریک‌تر. عنوان حداکثر دو خط، یک عبارت با هایلایت زرد.</div></div>
+          <div><span class="mk">۳</span><div><b>نوار اعداد</b> چهار خانه با خط جداکننده، نه کارت. اعداد با مونو، برچسب‌ها با متن ثانویه.</div></div>
+          <div><span class="mk">۴</span><div><b>دفتر خدمات</b> ردیف‌های جدولی شماره‌دار. ردیف پرتقاضا با سطح زرد رقیق و نوار کناری.</div></div>
+          <div><span class="mk">۵</span><div><b>بند گرافیت</b> لحظه‌ی پریمیوم: چهار تیک با مربع زرد. تنها جای صفحه که تیتر تیره روی روشن نیست.</div></div>
+          <div><span class="mk">۶</span><div><b>پنل آبی‌سنگ</b> محاسبه‌گر. تنها جای سومین رنگ تیره. نتیجه در کادر مرز زرد.</div></div>
+          <div><span class="mk">۷</span><div><b>اثبات</b> یک نقل‌قول با خط عمودی زرد + کادر گارانتی. بدون کاروسل، بدون آواتار.</div></div>
+          <div><span class="mk">۸</span><div><b>پاصفحه</b> گرافیت با نشانه‌ی توخالی MARDIN و CTA زرد در گوشه.</div></div>
+        </div>
+        <div class="note"><span class="mono">ORDER</span><div>ترتیب بخش‌ها همان مسیر ذهنی مشتری است: <b>مشکل → راه‌حل → اعتماد → قیمت → اثبات → اقدام.</b> هیچ بخشی برای «پر کردن صفحه» نیست؛ اگر بخشی حذف شود ترتیب نمی‌شکند.</div></div>
+      </div>
+    </div>
+
+    <div class="nextstep">
+      <p><b>نکته‌ی ساختاری:</b> هیرو از عکس Unsplash تمام‌عرض خالی می‌شود. جای تصویر، <b>خودِ ابزار</b> است. عکس فقط در بند «کارگاه» باقی می‌ماند — جایی که واقعاً چیزی برای نشان دادن هست. این تغییر به‌تنهایی بزرگ‌ترین فرق میان «قالب شرکت ساختمانی» و «سرویس تخصصی» است.</p>
+      <span class="chip-y">بازبینی هیرو</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 MOBILE ============ -->
+<section class="sec" id="mobile">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no"><span class="num">§08</span> MOBILE</div>
+      <div>
+        <h2>موبایل: همان سند، یک ستون</h2>
+        <p class="sec-sub">موبایل نسخه‌ی «فشرده» نیست؛ همان برگه است که باریک شده. قاعده‌ها ثابت می‌مانند، فقط تعداد ستون‌ها یکی می‌شود. تنها جایی که چیدمان واقعاً عوض می‌شود نوار پایین است: <b>ثبت درخواست</b> در مرکز، با بلوک زرد.</p>
+      </div>
+    </div>
+
+    <div class="phones">
+      <div class="phone" aria-hidden="true">
+        <div class="pm">
+          <div class="pm-top"><b style="direction:ltr">MARDIN</b><i></i></div>
+          <div class="pm-h">مشکلی پیش آمده؟<br><em>ما هستیم.</em></div>
+          <div class="pm-s">ثبت درخواست در ۳ مرحله — پاسخ تا ۲۴ ساعت.</div>
+          <div class="pm-card">
+            <div class="pm-lab">STEP 1 / 3</div>
+            <div class="pm-dev"><i>▤</i><i>▥</i><i>▦</i><i>▧</i></div>
+            <div class="pm-btn">ادامه</div>
+          </div>
+          <div class="pm-sec">
+            <div class="h">SERVICES / ۰۲</div>
+            <div class="pm-row"><span>نصب کرکره</span><b>۰۱</b></div>
+            <div class="pm-row" style="background:var(--yellow-wash);margin-inline:-11px;padding-inline:11px"><span>تعمیر موتور</span><b style="color:var(--signal-ink)">۰۲</b></div>
+          </div>
+          <div class="pm-band"><span>چرا ماردین؟</span><i>WHY / 03</i></div>
+          <div class="pm-nav">
+            <span>خانه</span><span>پیگیری</span><span class="c">درخواست</span><span>گارانتی</span><span>تماس</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone" aria-hidden="true" style="border-color:var(--slate)">
+        <div class="pm">
+          <div class="pm-top"><b style="direction:ltr">MARDIN</b><i></i></div>
+          <div class="pm-h" style="font-size:13px">محاسبه‌گر برآورد</div>
+          <div class="pm-s">سه انتخاب، یک عدد.</div>
+          <div style="margin-top:8px;border:1px solid #46596A;background:var(--slate);padding:8px">
+            <div style="font-family:var(--mono);font-size:6px;letter-spacing:.1em;color:var(--yellow);margin-bottom:5px">ESTIMATE · ONLINE</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+              <div style="height:14px;background:var(--slate-2);border:1px solid #46596A"></div>
+              <div style="height:14px;background:var(--slate-2);border:1px solid #46596A"></div>
+              <div style="height:14px;background:var(--slate-2);border:1px solid #46596A"></div>
+              <div style="height:14px;background:var(--slate-2);border:1px solid #46596A"></div>
+            </div>
+            <div style="margin-top:6px;border:1px solid var(--yellow);padding:4px 6px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:6px;color:var(--yellow)"><span>برآورد</span><span>۱۲٬۴۰۰٬۰۰۰</span></div>
+            <div class="pm-btn" style="margin-top:6px">دریافت استعلام دقیق</div>
+          </div>
+          <div class="pm-sec" style="margin-top:9px">
+            <div class="h">TRACK / MDN-114</div>
+            <div class="pm-row"><span>در انتظار بازدید</span><b style="color:var(--signal-ink)">۱۴۰۵/۰۹/۲۳</b></div>
+            <div class="pm-row"><span>ثبت شد</span><b>۱۴۰۵/۰۹/۲۲</b></div>
+          </div>
+          <div class="pm-nav">
+            <span>خانه</span><span>پیگیری</span><span class="c">درخواست</span><span>گارانتی</span><span>تماس</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="eyebrow" style="margin-bottom:10px">MOBILE RULES</p>
+        <div class="legend" style="grid-template-columns:1fr">
+          <div><span class="mk">A</span><div><b>یک ستون، بدون استثنا</b> حتی نوار اعداد هم ۲×۲ می‌شود، نه ۴ تایی. هیچ عنصری زیر ۴۴px لمس نمی‌شود.</div></div>
+          <div><span class="mk">B</span><div><b>حاشیه‌ی جانبی ۱۶px</b> یا بیشتر با <span class="mono">safe-area</span> برای گوشی‌های خمیده. هیچ چیز به لبه نمی‌چسبد.</div></div>
+          <div><span class="mk">C</span><div><b>ویزارد بالای صفحه</b> و پیش از هر محتوای دیگری؛ در موبایل کارت ویزارد مستقیماً زیر تیتر می‌آید، نه بعد از عکس.</div></div>
+          <div><span class="mk">D</span><div><b>نوار پایین ۵ موردی</b> با مورد مرکزی زرد. نوار بالایی موبایل فقط به لوگو و همبرگر کوتاه می‌شود.</div></div>
+          <div><span class="mk">E</span><div><b>پنل آبی‌سنگ</b> در موبایل تمام‌عرض و بدون گوشه می‌شود؛ اتلاف ۱۶px حاشیه برایش معنا ندارد.</div></div>
+        </div>
+        <div class="note"><span class="mono">TOUCH</span><div>زرد روی موبایل بیشتر در معرض لمس است. فاصله‌ی عمودی میان دو دکمه <b>حداقل ۸px</b> و میان ردیف‌های لمس‌شدنی <b>حداقل ۴px</b>.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 RULES ============ -->
+<section class="sec" id="rules">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no"><span class="num">§09</span> RULES</div>
+      <div>
+        <h2>شش قاعده‌ای که همه‌چیز را نگه می‌دارد</h2>
+        <p class="sec-sub">این‌ها جای سلیقه را می‌گیرند. اگر در آینده درباره‌ی یک بخش شک شد، پاسخ در یکی از این شش خط است.</p>
+      </div>
+    </div>
+
+    <div class="prin">
+      <div><div class="k">01 / SIGNAL</div><h3>زرد = اقدام، نه تزئین</h3><p>اگر عنصر زرد قابل کلیک نیست یا وضعیت «نیاز به اقدام» را نشان نمی‌دهد، زردش نکن. حداکثر ۸–۱۰٪ سطح صفحه.</p></div>
+      <div><div class="k">02 / GROUND</div><h3>روشن، مگر وقتی تیره لازم است</h3><p>سفید گرم بستر پیش‌فرض. گرافیت برای لحظه‌های پریمیوم و نوارهای باکنتراست. آبی‌سنگ فقط اطلاعات فنی. تیرگی سه‌بار در یک صفحه کافی است.</p></div>
+      <div><div class="k">03 / SHAPE</div><h3>گوشه‌ی تیز، خط نازک، بدون سایه</h3><p>radius ۰–۲، border ۱px، shadow صفر. عمق از کنتراست و شبکه می‌آید. اگر چیزی «کارت شناور» شد، از الگو خارج شده.</p></div>
+      <div><div class="k">04 / TYPE</div><h3>وزیرمتن + مونو</h3><p>هیچ فونت سوم. وزن ۹۰۰ برای نمایش، ۷۰۰ برای تیتر، ۴۰۰ برای بدنه. اعداد شناسه‌ای و کد همه مونو، LTR.</p></div>
+      <div><div class="k">05 / COMPOSE</div><h3>نامتقارن، نه وسط‌چین</h3><p>هیرو ۷/۵، جدول‌ها تمام‌عرض. تیتر وسط‌چین فقط در یک بخش در کل صفحه. حاشیه‌نویسی بیرون از جریان متن.</p></div>
+      <div><div class="k">06 / MOVE</div><h3>حرکت کوتاه و خطی</h3><p>۰.۱۸ ثانیه، ease-out ساده. فقط رنگ و مرز تغییر می‌کند. پارالاکس، ظاهرشدن پله‌ای و چرخش ممنوع.</p></div>
+    </div>
+
+    <div class="dos" style="margin-top:26px">
+      <div class="yes">
+        <div class="hd"><i>✓</i> شبیه ماردین</div>
+        <ul>
+          <li>سندی که خوانده می‌شود: کد، تاریخ، مرحله، مالک.</li>
+          <li>یک دکمه‌ی زرد در هر نما — و همیشه همان دکمه‌ی اصلی.</li>
+          <li>خطوط مویی که جدول می‌سازند، حتی وقتی جدول نمایشی است.</li>
+          <li>عکس فقط جایی که چیزی برای نشان دادن هست.</li>
+        </ul>
+      </div>
+      <div class="no">
+        <div class="hd"><i>✕</i> شبیه قالب</div>
+        <ul>
+          <li>هیرو عکس تمام‌عرض + شعار وسط‌چین + دو دکمه‌ی پیل.</li>
+          <li>سه کارت گرد با آیکن در دایره‌ی رنگی.</li>
+          <li>زرد روی هر چیز «مهم» تا جایی که معنا را از دست بدهد.</li>
+          <li>سایه‌ی نرم، گرادیان بنفش، بلور شیشه‌ای.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="appr">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow" style="color:var(--yellow)">NEXT — APPROVAL NEEDED</p>
+      <h2 style="margin-top:8px">برای تأیید، سه چیز لازم است</h2>
+      <p>هیچ فایل برنامه‌ای تغییر نکرده است. پالت فعلی <span class="mono" style="color:var(--yellow)">public.css</span> هنوز همان کاغذ/جوهر/قرمز اکسید است. با تأیید، مرحله‌ی بعد فقط <b>ریمپ توکن</b> است، نه بازنویسی.</p>
+    </div>
+    <ul class="list">
+      <li><span class="bx"></span><div><b>پالت و نقش‌ها</b>پنج رنگ رسمی + توکن‌های مشتق، با نسبت سطح ۵۲/۲۲/۱۲/۸/۶.</div></li>
+      <li><span class="bx"></span><div><b>جفت‌های دسترس‌پذیر</b>جدول‌های مجاز و ممنوع، بر اساس WCAG 2.x.</div></li>
+      <li><span class="bx"></span><div><b>مفهوم صفحه‌ی اصلی</b>هیرو سندمحور با ویزارد، دفتر خدمات، بند گرافیت، پنل آبی‌سنگ.</div></li>
+    </ul>
+    <div class="appr-foot"><span>MARDIN — <span class="y">REV 02</span></span><span>NO APPLICATION CODE MODIFIED</span><span>2026.12.14</span></div>
+  </div>
+</div>
+
+
+
+
+
+
+
+

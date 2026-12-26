@@ -1,0 +1,17 @@
+.pub.p-up .p-up-header{background:#25282B;border:0;color:#fff;box-shadow:0 14px 30px -20px rgba(37,40,43,.8);border-radius:0 0 26px 26px;backdrop-filter:none}
+.pub.p-up .p-up-header-wrap{min-height:76px;gap:14px}
+.pub.p-up .p-up-header .p-up-brand{gap:12px;min-width:0}
+.pub.p-up .p-up-header .p-up-brandmark{display:grid;place-items:center;flex:none;width:46px;height:46px;border:0;border-radius:15px;background:#FBCD0B;color:#25282B;font-weight:900;font-size:21px;box-shadow:none}
+.ph-title{min-width:0;line-height:1.5}
+.ph-title small{display:block;color:#aab1b6;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.pub .ph-title b{display:block;font-size:18px;font-weight:900;white-space:nowrap;color:#fff}
+.pub.p-up .p-up-header .p-up-nav{background:rgba(255,255,255,.08);min-width:0;overflow-x:auto}
+.pub.p-up .p-up-header .p-up-navlink{color:#d5d9dc;white-space:nowrap}
+.pub.p-up .p-up-header .p-up-navlink:hover{background:rgba(255,255,255,.12);color:#fff}
+.pub.p-up .p-up-header .p-up-navlink.is-active{background:#FBCD0B;color:#25282B}
+.pub.p-up .p-up-header .p-up-navlink.is-active svg{color:#25282B}
+.pub.p-up .p-up-header .p-up-actions{margin-inline-start:auto}
+.pub.p-up .p-up-header .p-up-call,.pub.p-up .p-up-header .p-up-logout{background:transparent;border-color:rgba(255,255,255,.22);color:#fff}
+.pub.p-up .p-up-header .p-up-iconbtn{width:46px;height:46px;border-radius:15px;border:0;background:rgba(255,255,255,.1);color:#FBCD0B}
+@media(max-width:1200px) and (min-width:901px){.pub.p-up .p-up-header .ph-title,.pub.p-up .p-up-header .p-up-call{display:none}.pub.p-up .p-up-header .p-up-navlink svg{display:none}}
+.pub.p-up .p-up-header .ph-title small{display:block;color:#c9ced2}

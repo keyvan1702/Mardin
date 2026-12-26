@@ -1668,97 +1668,200 @@ a {
   padding: 0 18px;
 }
 
-/* ───────── ۹) صفحه‌ی ورود: پنل برند + فرم ───────── */
+/* ───────── ۹) صفحه‌ی ورود: کرکره‌ی بسته با نور زرد پشتش ───────── */
+@property --mx { syntax: "<length-percentage>"; inherits: true; initial-value: 50%; }
+@property --my { syntax: "<length-percentage>"; inherits: true; initial-value: 42%; }
+
 .loginpage {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  min-height: 100vh;
-  background: var(--bg);
-}
-
-.loginaside {
+  /* روشن: کرکره‌ی آلومینیومی کرم‌رنگ */
+  --lp-base: #e9e6dd;
+  --lp-slat-a: #fbfaf6;
+  --lp-slat-b: #dedad0;
+  --lp-card: rgba(255, 255, 255, 0.74);
+  --lp-card-edge: rgba(37, 40, 43, 0.09);
+  --lp-cell: rgba(37, 40, 43, 0.04);
+  --lp-cell-edge: rgba(37, 40, 43, 0.16);
+  --lp-glow: 0.72;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 40px;
-  padding: 44px 52px;
-  background: var(--sidebar-bg);
-  color: #fff;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 28px 18px;
   overflow: hidden;
+  background: var(--lp-base);
+  isolation: isolate;
 }
 
-/* هلال زرد پایین پنل؛ همان زبان شکل منوی کناری */
-.loginaside::before,
-.loginaside::after {
+/* دارک: فولاد تیره و نور گرم‌تر که از شکاف‌ها بیرون می‌زند */
+:root[data-theme="dark"] .loginpage {
+  --lp-base: #0e0f11;
+  --lp-slat-a: #2a2d31;
+  --lp-slat-b: #17191c;
+  --lp-card: rgba(22, 24, 27, 0.7);
+  --lp-card-edge: rgba(255, 255, 255, 0.1);
+  --lp-cell: rgba(255, 255, 255, 0.05);
+  --lp-cell-edge: rgba(255, 255, 255, 0.14);
+  --lp-glow: 0.85;
+}
+
+/* فضای روشن پشت کرکره؛ با بالا رفتن کرکره دیده می‌شود */
+.loginpage::before {
   content: "";
   position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
+  inset: 0;
+  z-index: -4;
+  background: radial-gradient(circle at 50% 46%, #ffe45c, var(--primary) 55%, var(--primary-dark));
+  opacity: 0;
+  transition: opacity 0.9s ease-in;
 }
 
-.loginaside::before {
-  inset-inline-end: -150px;
-  bottom: -190px;
-  width: 460px;
-  height: 460px;
-  background: var(--primary);
+.loginpage[data-open="true"]::before {
+  opacity: 1;
 }
 
-.loginaside::after {
-  inset-inline-end: -90px;
-  bottom: -150px;
-  width: 400px;
-  height: 400px;
-  background: var(--sidebar-bg);
+/* ۱) نور: یک هاله‌ی ثابت پشت کارت + یک نقطه‌نور که دنبال ماوس می‌آید */
+.loginglow {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(260px 260px at var(--mx) var(--my), rgba(255, 224, 80, calc(var(--lp-glow) * 0.95)), transparent 70%),
+    radial-gradient(640px 460px at 50% 46%, rgba(251, 205, 11, calc(var(--lp-glow) * 0.85)), rgba(251, 205, 11, calc(var(--lp-glow) * 0.18)) 55%, transparent 78%);
+  transition: --mx 0.45s ease-out, --my 0.45s ease-out, opacity 0.6s, transform 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+  animation: loginglowin 1.4s ease-out both;
 }
 
-.loginasidebrand {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 22px;
-  font-weight: 800;
+/* ۲) تیغه‌های کرکره؛ فاصله‌ی بین تیغه‌ها شفاف است و نور از آن رد می‌شود */
+.loginslats {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: repeating-linear-gradient(180deg, var(--lp-slat-a) 0, var(--lp-slat-b) 31px, transparent 31px, transparent 35px);
+  transition: transform 0.95s cubic-bezier(0.7, 0, 0.2, 1);
 }
 
-.loginasidetext {
-  position: relative;
-  z-index: 1;
-  max-width: 440px;
+/* ریل پایین کرکره */
+.loginslats::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: 16px;
+  background: linear-gradient(180deg, var(--primary-hi), var(--primary) 45%, var(--primary-dark));
+  box-shadow: 0 -10px 30px rgba(251, 205, 11, 0.35);
 }
 
-.loginasidetext h2 {
-  font-size: 34px;
-  font-weight: 800;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
+/* ورود موفق: کرکره بالا می‌رود و نور پشتش کامل دیده می‌شود */
+.loginpage[data-open="true"] .loginslats {
+  transform: translateY(-104%);
 }
 
-.loginasidetext p {
-  margin-top: 12px;
-  color: var(--sidebar-text);
-  font-size: 16px;
-  text-wrap: pretty;
+.loginpage[data-open="true"] .loginglow {
+  opacity: 0;
 }
 
-.loginpanel {
+.loginpage[data-open="true"] .loginstage {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+@keyframes loginglowin {
+  from { opacity: 0; }
+}
+
+.logintheme {
+  position: absolute;
+  inset-block-start: 20px;
+  inset-inline-start: 20px;
+  z-index: 3;
   display: grid;
   place-items: center;
-  padding: 32px 24px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--lp-card-edge);
+  border-radius: 50%;
+  background: var(--lp-card);
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.2s, transform 0.2s;
 }
 
+.logintheme:hover {
+  border-color: var(--primary);
+}
+
+.logintheme:focus-visible {
+  outline: 0;
+  box-shadow: var(--ring);
+}
+
+.loginstage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 440px;
+  transition: opacity 0.45s, transform 0.6s;
+}
+
+/* کارت شیشه‌ای */
 .logincard {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 22px;
   width: 100%;
-  max-width: 400px;
+  padding: 32px 30px 26px;
+  border: 1px solid var(--lp-card-edge);
+  border-radius: 26px;
+  background: var(--lp-card);
+  backdrop-filter: blur(22px) saturate(1.3);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.loginhead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.loginlogo {
+  display: grid;
+  place-items: center;
+}
+
+.loginname {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+/* نوار دو‌قسمتی: مرحله‌ی ۱ شماره، مرحله‌ی ۲ کد */
+.loginsteps {
+  display: flex;
+  gap: 5px;
+  margin-inline-start: auto;
+}
+
+.loginsteps i {
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--lp-cell-edge);
+  transition: background 0.3s;
+}
+
+.loginsteps i[data-on="true"] {
+  background: var(--primary);
 }
 
 .loginbrand {
-  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .logintitle {
@@ -1768,8 +1871,167 @@ a {
 }
 
 .loginsub {
-  margin-top: 4px;
   color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.loginstep {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: loginstepin 0.25s ease-out;
+}
+
+@keyframes loginstepin {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+.logincard .fieldbox {
+  height: 58px;
+  border-color: var(--lp-cell-edge);
+  background: var(--lp-cell);
+}
+
+.logincard .fieldbox:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(251, 205, 11, 0.25), 0 0 26px -6px rgba(251, 205, 11, 0.5);
+}
+
+.logincard .fieldbox input {
+  font-size: 19px;
+  letter-spacing: 0.05em;
+}
+
+.logincard .btnblock {
+  min-height: 54px;
+  font-size: 16px;
+  box-shadow: 0 10px 28px -10px rgba(251, 205, 11, 0.7);
+}
+
+/* ───────── خانه‌های کد تأیید ───────── */
+.otprow {
+  display: flex;
+  direction: ltr;
+  gap: 9px;
+}
+
+.otpcell {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 68px;
+  padding: 0 0 4px;
+  text-align: center;
+  font: inherit;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text);
+  caret-color: var(--primary);
+  background-color: var(--lp-cell);
+  /* هر رقمی که وارد شود، یک تیغه‌ی زرد پایین خانه قفل می‌شود */
+  background-image: linear-gradient(var(--primary), var(--primary));
+  background-repeat: no-repeat;
+  background-position: 50% 100%;
+  background-size: 0% 3px;
+  border: 1px solid var(--lp-cell-edge);
+  border-radius: 16px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background-size 0.28s cubic-bezier(0.3, 1.5, 0.5, 1), background-color 0.2s, color 0.2s;
+}
+
+.otpcell:hover {
+  border-color: var(--text-muted);
+}
+
+.otpcell:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(251, 205, 11, 0.25), 0 0 28px -4px rgba(251, 205, 11, 0.55);
+}
+
+.otpcell[data-filled="true"] {
+  background-size: 62% 3px;
+  animation: otppop 0.24s ease-out;
+}
+
+@keyframes otppop {
+  0% { transform: scale(0.9); }
+  60% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+/* در حال بررسی: خانه‌ها یکی‌یکی روشن می‌شوند */
+.otprow[data-state="busy"] .otpcell {
+  animation: otpwave 0.9s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 90ms);
+}
+
+@keyframes otpwave {
+  0%, 100% { transform: none; }
+  40% { transform: translateY(-5px); border-color: var(--primary); background-color: rgba(251, 205, 11, 0.22); }
+}
+
+.otprow[data-state="error"] .otpcell {
+  border-color: var(--danger);
+  background-image: linear-gradient(var(--danger), var(--danger));
+  box-shadow: 0 0 0 3px rgba(220, 59, 64, 0.18);
+}
+
+.otprow[data-state="ok"] .otpcell {
+  border-color: var(--primary);
+  background-color: var(--primary);
+  background-image: none;
+  color: #25282b;
+  box-shadow: 0 0 30px -2px rgba(251, 205, 11, 0.8);
+}
+
+/* حلقه‌ی ارسال دوباره */
+.resendwait {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.resendring {
+  transform: rotate(-90deg);
+}
+
+.resendring circle {
+  fill: none;
+  stroke-width: 2.5;
+}
+
+.resendring-track {
+  stroke: var(--lp-cell-edge);
+}
+
+.resendring-bar {
+  stroke: var(--primary);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.loginfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+  border-top: 1px solid var(--lp-card-edge);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.loginfoot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logincaption {
+  color: var(--text-muted);
+  font-size: 13px;
 }
 
 .loginhint {
@@ -2014,7 +2276,16 @@ a {
   }
 
   .logincard {
-    padding: 30px 22px 26px;
+    padding: 26px 20px 22px;
+  }
+
+  .otprow {
+    gap: 6px;
+  }
+
+  .otpcell {
+    height: 60px;
+    font-size: 26px;
   }
 
   .toastlist {
@@ -2042,23 +2313,6 @@ a {
 @media (max-width: 1100px) {
   .quicklinks {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 900px) {
-  .loginpage {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
-  }
-
-  .loginaside {
-    padding: 20px 24px;
-  }
-
-  .loginaside::before,
-  .loginaside::after,
-  .loginasidetext {
-    display: none;
   }
 }
 

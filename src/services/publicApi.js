@@ -1,55 +1,39 @@
 import { db } from "./store";
-import { api, getSession, isPanelAdmin, specsToText, normalizeProduct, normalizeCategory } from "./apiService";
+import { specsToText } from "./apiService";
 import { request } from "./http";
 import { nowISO } from "../utils/format";
 import { warrantyInfo, nextService } from "../utils/warranty";
 import {
-  CATEGORIES, PRODUCTS, POSTS, PORTFOLIO, JOBS, COURSES, FAQS,
+  CATEGORIES, PRODUCTS, POSTS, PORTFOLIO, JOBS, COURSES, FAQS, DEFAULT_LOCATION,
 } from "../data/siteContent";
 
 /**
  * لایه‌ی داده‌ی سایت عمومی.
  *
  * وضعیت اتصال به API (طبق api.json):
- *  ✔ استان/شهر ........ GET /provinces (بدون توکن) ← services/geo.js
  *  ✔ ورود و ثبت‌نام ... /auth/otp/* و پروفایل ← services/apiService.js (api.auth / api.profile)
- *  ◐ محصولات و دسته‌ها .. فقط /admin/* (نیاز به توکن مدیر): وقتی مدیر وارد شده داده‌ی زنده‌ی API نشان داده می‌شود،
- *                          برای بازدیدکننده‌ی عادی نمونه‌ی ثابت تا زمانی که بک‌اند endpoint عمومی بسازد (VITE_PUBLIC_API=true)
+ *  ✔ محصولات و دسته‌ها .. /catalog/* (عمومی)؛ فقط اگر سرور پاسخ ندهد نمونه‌ی ثابت
  *  ✘ مقاله، نمونه‌کار، فرصت شغلی، دوره، پیام تماس، درخواست خدمات، استعلام گارانتی: endpoint ندارند
  *
  * هرجا endpoint نیست، همین‌جا یک جایگزین موقت (داده‌ی ثابت یا حافظه‌ی محلی پنل) است.
- * خروجی همه‌ی توابع async و هم‌شکل خروجی normalizeProduct / normalizeCategory است؛ پس بعد از آماده شدن
- * endpoint فقط بدنه‌ی این توابع عوض می‌شود و هیچ صفحه‌ای دست نمی‌خورد.
  */
 
 const later = (v) => Promise.resolve(v);
 const norm = (s = "") => String(s).replace(/[يى]/g, "ی").replace(/ك/g, "ک").toLowerCase();
 
-/* ───────── منبع داده ─────────
- * ۱) نشست مدیر با دسترسی محصولات ← GET /admin/products و /admin/categories/tree (داده‌ی زنده‌ی API)
- * ۲) endpoint عمومی بدون توکن (وقتی بک‌اند ساخت): VITE_PUBLIC_API=true ← GET /products و /categories
- * ۳) داده‌ی نمونه‌ی data/siteContent.js
- * source در خروجی می‌گوید داده از کجا آمده: "api" | "sample"
- */
-const PUBLIC_API = String(import.meta.env?.VITE_PUBLIC_API || "") === "true";
-const canUseAdminApi = () => {
-  const me = getSession();
-  return !!me?.token && isPanelAdmin(me.roles);
-};
-const fromAdmin = (p) => {
-  const plan = p.warrantyPlans.find((w) => w.plan?.type === "product")?.plan || p.warrantyPlans[0]?.plan;
+const fromCatalog = (p) => {
+  const images = (p.images || []).map((i) => i.original_url);
+  if (!images.length && p.thumbnail) images.push(p.thumbnail);
   return {
-    id: p.id, slug: p.slug || String(p.id), name: p.name, sub: p.categoryName, sku: p.sku, description: p.description,
-    categoryId: p.categoryId, categorySlug: p.category?.slug || String(p.categoryId || ""), categoryName: p.categoryName,
-    specs: typeof p.specs === "string" ? textToObject(specsToText(p.specs)) : (p.specs && !Array.isArray(p.specs) ? p.specs : {}),
-    images: p.images.length ? p.images.map((i) => i.url) : (p.firstImage ? [p.firstImage] : []),
-    firstImage: p.firstImage || p.images[0]?.url || "", features: [], price: p.price, stock: p.stock, unit: p.unit,
-    warrantyMonths: plan?.durationMonths || 0, isActive: p.isActive,
+    id: p.id, slug: p.slug, name: p.name, sub: p.category?.name || "", sku: "", description: p.description || "",
+    categoryId: p.category?.id ?? null, categorySlug: p.category?.slug || "", categoryName: p.category?.name || "",
+    specs: textToObject(specsToText(p.specs)), images, firstImage: p.thumbnail || images[0] || "", features: [], price: 0,
+    unit: p.unit, inStock: p.in_stock, warrantyMonths: p.warranty_plans?.[0]?.duration_months || 0, isActive: true,
   };
 };
+const flat = (tree) => tree.flatMap((c) => [c, ...flat(c.children || [])]);
+const catalogTree = () => request("GET", "/catalog/categories", { auth: false }).then((r) => r.data || []);
 const textToObject = (txt) => Object.fromEntries(String(txt || "").split("\n").filter(Boolean).map((l, i) => { const k = l.indexOf(":"); return k > 0 ? [l.slice(0, k).trim(), l.slice(k + 1).trim()] : [`مورد ${i + 1}`, l]; }));
-const adminCats = (tree) => tree.filter((c) => c.isActive).map((c) => ({ id: c.id, slug: c.slug, name: c.name, blurb: c.children?.length ? c.children.map((x) => x.name).slice(0, 3).join("، ") : "", image: "" }));
-
 const toProduct = (p) => {
   const cat = CATEGORIES.find((c) => c.slug === p.categorySlug);
   return {
@@ -62,27 +46,21 @@ const toProduct = (p) => {
 
 export const catalog = {
   async categories() {
-    if (PUBLIC_API) { try { const r = await request("GET", "/categories", { auth: false }); return { items: adminCats((r.data || []).map(normalizeCategory)), source: "api" }; } catch { /* نمونه */ } }
-    if (canUseAdminApi()) { try { return { items: adminCats(await api.categories.tree()), source: "api" }; } catch { /* به نمونه برمی‌گردیم */ } }
-    return { items: CATEGORIES, source: "sample" };
+    try {
+      const items = (await catalogTree()).map((c) => ({ id: c.id, slug: c.slug, name: c.name, blurb: (c.children || []).map((x) => x.name).slice(0, 3).join("، "), image: "" }));
+      return { items, source: "api" };
+    } catch {
+      return { items: CATEGORIES, source: "sample" };
+    }
   },
-  // params: { category (slug)، q، page، per_page }
   async products({ category = "", q = "", page = 1, per_page = 12 } = {}) {
-    if (PUBLIC_API) {
-      try {
-        const r = await request("GET", "/products", { auth: false, params: { search: q.trim(), category: category === "all" ? "" : category, page, per_page } });
-        const m = r.meta || {};
-        return { items: (r.data || []).map((x) => fromAdmin(normalizeProduct(x))), source: "api", meta: { total: m.total ?? 0, page: m.current_page ?? page, perPage: m.per_page ?? per_page, lastPage: m.last_page ?? 1 } };
-      } catch { /* نمونه */ }
-    }
-    if (canUseAdminApi()) {
-      try {
-        let category_id = "";
-        if (category && category !== "all") category_id = (await catalog.categories()).items.find((c) => c.slug === category)?.id || "";
-        const r = await api.products.list({ search: q.trim(), category_id, is_active: 1, page, per_page });
-        return { items: r.items.map(fromAdmin), meta: r.meta, source: "api" };
-      } catch { /* به نمونه برمی‌گردیم */ }
-    }
+    try {
+      let category_id = "";
+      if (category && category !== "all") category_id = flat(await catalogTree()).find((c) => c.slug === category)?.id || "";
+      const r = await request("GET", "/catalog/products", { auth: false, params: { search: q.trim(), category_id, page, per_page } });
+      const m = r.meta || {};
+      return { items: (r.data || []).map(fromCatalog), source: "api", meta: { total: m.total ?? 0, page: m.current_page ?? page, perPage: m.per_page ?? per_page, lastPage: m.last_page ?? 1 } };
+    } catch { /* سرور در دسترس نیست: نمونه */ }
     const query = norm(q.trim());
     const all = PRODUCTS.filter((p) => (!category || category === "all" || p.categorySlug === category) && (!query || norm(p.name).includes(query) || norm(p.sub).includes(query)));
     const start = (page - 1) * per_page;
@@ -91,10 +69,8 @@ export const catalog = {
       meta: { total: all.length, page, perPage: per_page, lastPage: Math.max(1, Math.ceil(all.length / per_page)) },
     };
   },
-  // id عددی یا slug
   async product(key) {
-    if (PUBLIC_API) { try { const r = await request("GET", `/products/${key}`, { auth: false }); return { ...fromAdmin(normalizeProduct(r.data)), source: "api" }; } catch { /* نمونه */ } }
-    if (canUseAdminApi() && /^\d+$/.test(String(key))) { try { return { ...fromAdmin(await api.products.show(key)), source: "api" }; } catch { /* نمونه */ } }
+    try { return { ...fromCatalog((await request("GET", `/catalog/products/${key}`, { auth: false })).data), source: "api" }; } catch { /* نمونه */ }
     const p = PRODUCTS.find((x) => String(x.id) === String(key) || x.slug === key);
     if (!p) throw new Error("محصول پیدا نشد.");
     return { ...toProduct(p), source: "sample" };
@@ -108,9 +84,6 @@ export const catalog = {
   },
 };
 
-/* ───────── محتوا ─────────
- * مقاله و خبر و ورکشاپ‌ها از همان داده‌ای می‌آیند که مدیر در پنل («محتوای وبسایت» و «ورکشاپ‌ها») ثبت می‌کند
- * (حافظه‌ی محلی پنل تا آماده شدن API)؛ بقیه از نمونه‌ی ثابت. */
 const dayFa = (iso) => { try { return new Date(iso).toLocaleDateString("fa-IR", { year: "numeric", month: "2-digit", day: "2-digit" }); } catch { return ""; } };
 const paragraphs = (t) => String(t || "").split(/\n+/).map((x) => x.trim()).filter(Boolean);
 const adminPosts = () => {
@@ -144,17 +117,63 @@ export const content = {
 };
 
 /* ───────── پیام‌ها و درخواست‌ها (جایگزین موقت: حافظه‌ی محلی پنل) ───────── */
-// kind: contact | service | quote | newsletter
+// kind: contact | service | quote | callback | newsletter
 export function submitInquiry(kind, data) {
-  const labels = { contact: "پیام تماس", service: "درخواست خدمات", quote: "استعلام قیمت" };
-  const name = String(data.name || "").trim();
+  const labels = { contact: "پیام تماس", service: "درخواست خدمات", quote: "استعلام قیمت", callback: "درخواست تماس" };
+  const name = String(data.name || "").trim() || (kind === "callback" ? "درخواست تماس" : "");
   const phone = String(data.phone || "").trim();
   if (!name) throw new Error("نام و نام خانوادگی را وارد کنید.");
   if (!/^09\d{9}$/.test(phone)) throw new Error("شماره موبایل را درست وارد کنید (مثلاً ۰۹۱۲۳۴۵۶۷۸۹).");
-  const ref = `${kind === "contact" ? "MSG" : kind === "quote" ? "QT" : "RQ"}-${String(Date.now()).slice(-6)}`;
-  const row = db.insert("inquiries", { ...data, name, phone, kind, ref, status: "new", createdAt: nowISO() });
+  const ref = `${kind === "contact" ? "MSG" : kind === "quote" ? "QT" : kind === "callback" ? "CB" : "RQ"}-${String(Date.now()).slice(-6)}`;
+  const row = db.insert("inquiries", {
+    ...data, name, phone, kind, ref, status: "new", createdAt: nowISO(),
+    // موقعیت ثابت پلتفرم (فعلاً یک شهر)
+    province_id: data.province_id ?? DEFAULT_LOCATION.province_id,
+    city_id: data.city_id ?? DEFAULT_LOCATION.city_id,
+    province: data.province ?? DEFAULT_LOCATION.province,
+    city: data.city ?? DEFAULT_LOCATION.city,
+  });
   db.insert("inbox", { title: labels[kind] || "پیام جدید", text: `${name} • ${phone}`, at: nowISO(), unread: true, to: "/dashboard" });
   return { ...row, ref };
+}
+
+// stage = تعداد مرحله‌های انجام‌شده (۱ = «ثبت» انجام شده و منتظر تماس کارشناس)
+const STAGES = { new: 1, contacted: 2, scheduled: 3, done: 4 };
+export function lookupInquiry(ref, phone) {
+  const r = String(ref || "").trim().toUpperCase();
+  const p = String(phone || "").trim();
+  if (!r) throw new Error("کد پیگیری را وارد کنید.");
+  if (!/^09\d{9}$/.test(p)) throw new Error("شماره موبایلی که با آن درخواست داده‌اید را درست وارد کنید.");
+  const row = (db.all("inquiries") || []).find((x) => String(x.ref).toUpperCase() === r && x.phone === p);
+  if (!row) throw new Error("درخواستی با این کد و شماره پیدا نشد. کد را دوباره بررسی کنید یا با پشتیبانی تماس بگیرید.");
+  return {
+    ref: row.ref, kind: row.kind, service: row.service || (row.kind === "callback" ? "درخواست تماس" : "درخواست خدمات"),
+    createdAt: row.createdAt, urgent: row.priority === "urgent",
+    stage: row.kind === "callback" ? Math.min(STAGES[row.status] ?? 1, 2) : (STAGES[row.status] ?? 1),
+  };
+}
+
+/* ───────── درخواست‌های من (پنل کاربر) ───────── */
+const STAGE_LABEL = { 1: "در انتظار تماس کارشناس", 2: "کارشناس تماس گرفت", 3: "زمان بازدید هماهنگ شد", 4: "انجام شد" };
+export function myInquiries(userId) {
+  if (!userId) return [];
+  return (db.all("inquiries") || [])
+    .filter((x) => x.userId === userId)
+    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
+    .map((row) => {
+      const stage = row.kind === "callback" ? Math.min(STAGES[row.status] ?? 1, 2) : (STAGES[row.status] ?? 1);
+      return {
+        ref: row.ref,
+        kind: row.kind,
+        service: row.service || (row.kind === "callback" ? "درخواست تماس" : row.kind === "quote" ? "استعلام قیمت" : row.kind === "contact" ? "پیام تماس" : "درخواست خدمات"),
+        createdAt: row.createdAt,
+        urgent: row.priority === "urgent",
+        status: row.status || "new",
+        stage,
+        stageLabel: STAGE_LABEL[stage] || STAGE_LABEL[1],
+        phone: row.phone,
+      };
+    });
 }
 
 /* ───────── استعلام گارانتی با کد QR (جایگزین موقت: داده‌ی QR پنل) ───────── */

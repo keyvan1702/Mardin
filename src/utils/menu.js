@@ -1,8 +1,8 @@
 import {
-  LuHouse, LuUsers, LuBriefcase, LuSend, LuPackage, LuFileText, LuGraduationCap, LuHeadphones,
-  LuSettings, LuList, LuTags, LuNewspaper, LuImage, LuSlidersHorizontal, LuUserCog, LuClipboardList,
+  LuHouse, LuUsers, LuBriefcase, LuSend, LuPackage, LuGraduationCap,
+  LuSettings, LuList, LuTags, LuUserCog, LuClipboardList,
   LuWrench, LuHistory, LuUserRound, LuQrCode, LuBadgeCheck, LuReceipt, LuFilePlus,
-  LuTrendingUp, LuScrollText, LuBell, LuShieldCheck, LuBookOpen, LuTriangleAlert, LuUserPlus, LuLayoutTemplate,
+  LuTrendingUp, LuScrollText, LuBell, LuShieldCheck, LuTriangleAlert, LuUserPlus,
 } from "react-icons/lu";
 import { canAccess, canEdit } from "./permissions";
 
@@ -50,23 +50,11 @@ export const MENU_ITEMS = [
     ],
   },
 
-  { key: "services", label: "مدیریت خدمات", icon: LuHeadphones, path: DASH + "/services", module: "services" },
-
   {
     key: "registrations", label: "دوره‌ها و ورکشاپ‌ها", icon: LuGraduationCap, path: DASH + "/registrations", module: "courses",
     children: [
       { key: "registrations-workshops", label: "ورکشاپ‌ها", path: DASH + "/registrations/workshops", end: true, icon: LuGraduationCap },
       { key: "registrations-learners", label: "هنرجوها", path: DASH + "/registrations/learners", icon: LuUsers },
-    ],
-  },
-
-  {
-    key: "site-content", label: "محتوای وبسایت", icon: LuFileText, path: DASH + "/site-content", module: "content", quick: true,
-    children: [
-      { key: "site-pages", label: "صفحات", path: DASH + "/site-content/pages", icon: LuLayoutTemplate },
-      { key: "site-articles", label: "مقالات", path: DASH + "/site-content/articles", icon: LuBookOpen },
-      { key: "site-news", label: "اخبار", path: DASH + "/site-content/news", icon: LuNewspaper },
-      { key: "site-slider", label: "اسلایدر", path: DASH + "/site-content/slider", icon: LuImage },
     ],
   },
 
@@ -90,7 +78,6 @@ export const MENU_ITEMS = [
   {
     key: "settings", label: "تنظیمات", icon: LuSettings, path: DASH + "/settings", bottom: true,
     children: [
-      { key: "settings-general", label: "عمومی", path: DASH + "/settings", end: true, icon: LuSlidersHorizontal, module: "settings" },
       { key: "settings-notifications", label: "اعلان‌ها و پیامک", path: DASH + "/settings/notifications", icon: LuBell, module: "notifications" },
       { key: "settings-profile", label: "پروفایل من", path: DASH + "/settings/profile", icon: LuUserCog, module: "profile" },
     ],

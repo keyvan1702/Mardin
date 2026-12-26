@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { Phone, MapPin, Calculator, Menu, X, Send, Mail, ArrowUp, UserRound, LogIn, Clock } from "lucide-react";
+import { Phone, MapPin, Calculator, Menu, X, Send, Mail, ArrowUp, UserRound, LogIn, Clock, ClipboardList, Home, ShieldCheck, Search } from "lucide-react";
 import useSessionUser from "../hooks/useSessionUser";
-import { isPanelAdmin } from "../services/apiService";
 import { SITE } from "../data/siteContent";
 import "../assets/style/public.css";
+import "../assets/style/mobile.css";
+import "../assets/style/responsive.css";
 
 // آیکن‌های برند در نسخه‌های جدید lucide نیستند؛ SVG داخلی
 const svg = (children) => ({ size = 18 }) => (
@@ -24,12 +25,21 @@ const FOOTER_LINKS = [
 ];
 const FOOTER_SERVICES = [
   ["/request?type=install", "نصب و راه‌اندازی"], ["/request?type=repair", "تعمیر و نگهداری"], ["/request?type=parts", "تامین قطعات"],
-  ["/request?type=consult", "مشاوره تخصصی"], ["/warranty", "استعلام گارانتی"], ["/calculator", "استعلام قیمت"],
+  ["/request?type=consult", "مشاوره تخصصی"], ["/warranty", "استعلام گارانتی"], ["/calculator", "استعلام قیمت"], ["/track", "پیگیری درخواست"],
 ];
+
+/* نشان «M» دو‌لایه‌ی ماردین (خطی، طلایی) */
+const LogoMark = () => (
+  <svg viewBox="0 0 52 44" width="46" height="40" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
+    <path d="M5 40V5l21 19L47 5v35" />
+    <path d="M13 40V17l13 12 13-12v23" opacity=".65" />
+    <path d="M5 5l21 19M47 5L26 24M26 24v16" opacity=".45" />
+  </svg>
+);
 
 const Brand = () => (
   <Link to="/" className="p-brand" aria-label="ماردین — صفحه اصلی">
-    <span className="p-brand-mark">M</span>
+    <span className="p-brand-mark" aria-hidden="true"><LogoMark /></span>
     <span><b>MARDIN</b><small>کرکره برقی و تجهیزات مرتبط</small></span>
   </Link>
 );
@@ -39,7 +49,8 @@ export default function Layout() {
   const [showTop, setShowTop] = useState(false);
   const { pathname } = useLocation();
   const me = useSessionUser();
-  const accountTo = me?.token ? (isPanelAdmin(me.roles) ? "/dashboard" : "/account") : "/join";
+  // سایت عمومی فقط به پنل «کاربر» (/my) راه دارد؛ مهمان → ورود کاربر
+  const accountTo = me?.token ? "/my" : "/join";
 
   useEffect(() => { setOpen(false); window.scrollTo(0, 0); }, [pathname]);
   useEffect(() => {
@@ -77,9 +88,10 @@ export default function Layout() {
           </nav>
           <div className="p-header-actions">
             <Link to={accountTo} className="p-btn p-btn-ghost p-btn-sm">
-              {me?.token ? <><UserRound size={16} /> حساب من</> : <><LogIn size={16} /> ورود / ثبت‌نام</>}
+              {me?.token ? <><UserRound size={16} /> پنل من</> : <><LogIn size={16} /> ورود / ثبت‌نام</>}
             </Link>
             <Link to="/calculator" className="p-btn p-btn-primary p-btn-sm"><Calculator size={16} /> استعلام قیمت</Link>
+            <a href={`tel:${SITE.phoneRaw}`} className="p-call-pill"><Phone size={16} /> تماس فوری</a>
             <button type="button" className="p-burger" onClick={() => setOpen(true)} aria-label="باز کردن منو" aria-expanded={open}><Menu size={22} /></button>
           </div>
         </div>
@@ -98,7 +110,7 @@ export default function Layout() {
             <NavLink to="/warranty" className={navClass}>استعلام گارانتی</NavLink>
           </nav>
           <div style={{ display: "grid", gap: 10, marginTop: "auto" }}>
-            <Link to={accountTo} className="p-btn p-btn-ghost">{me?.token ? "حساب من" : "ورود / ثبت‌نام"}</Link>
+            <Link to={accountTo} className="p-btn p-btn-ghost">{me?.token ? "پنل من" : "ورود / ثبت‌نام"}</Link>
             <Link to="/calculator" className="p-btn p-btn-primary"><Calculator size={16} /> استعلام قیمت</Link>
           </div>
         </aside>
@@ -107,10 +119,14 @@ export default function Layout() {
       <main id="main"><Outlet /></main>
 
       <footer className="p-footer">
+        <div className="p-wrap p-footer-top">
+          <Brand />
+          <span className="p-footer-tag">همیشه در کنار شما هستیم</span>
+          <a href={`tel:${SITE.phoneRaw}`} className="p-call-pill p-call-pill-on"><Phone size={16} /> تماس فوری</a>
+        </div>
         <div className="p-wrap p-footer-grid">
           <div>
-            <Brand />
-            <p style={{ marginTop: 16, fontSize: 14, lineHeight: 2.1, maxWidth: 320 }}>ارائه‌دهنده‌ی راهکارهای نوین کرکره برقی، درب جکی و ریلی و سایبان برقی با گارانتی معتبر و پشتیبانی در سراسر کشور.</p>
+            <p style={{ fontSize: 14, lineHeight: 2.1, maxWidth: 320 }}>ارائه‌دهنده‌ی راهکارهای نوین کرکره برقی، درب جکی و ریلی و سایبان برقی با گارانتی معتبر و پشتیبانی در سراسر کشور.</p>
             <div className="p-social">
               <a href={SITE.socials.instagram} aria-label="اینستاگرام"><Instagram size={18} /></a>
               <a href={SITE.socials.linkedin} aria-label="لینکدین"><Linkedin size={18} /></a>
@@ -130,8 +146,18 @@ export default function Layout() {
             </ul>
           </div>
         </div>
+        <div className="p-foot-mark" aria-hidden="true">MARDIN</div>
         <div className="p-footer-bottom"><div className="p-wrap"><span>© {new Date().toLocaleDateString("fa-IR", { year: "numeric" })} ماردین — تمامی حقوق محفوظ است.</span><span>طراحی و توسعه: گروه فناوری ماردین</span></div></div>
       </footer>
+
+      {/* موبایل: نوار پایین؛ ثبت درخواست و تماس همیشه یک لمس فاصله دارند */}
+      <nav className="p-mnav" aria-label="دسترسی سریع">
+        <NavLink to="/track" className={({ isActive }) => `p-mnav-item ${isActive ? "is-active" : ""}`}><Search size={22} /><span>پیگیری</span></NavLink>
+        <NavLink to="/request" className={({ isActive }) => `p-mnav-item ${isActive ? "is-active" : ""}`}><ClipboardList size={22} /><span>درخواست</span></NavLink>
+        <NavLink to="/" end className="p-mnav-main"><Home size={26} /><span>خانه</span></NavLink>
+        <NavLink to="/warranty" className={({ isActive }) => `p-mnav-item ${isActive ? "is-active" : ""}`}><ShieldCheck size={22} /><span>گارانتی</span></NavLink>
+        <a href={`tel:${SITE.phoneRaw}`} className="p-mnav-item"><Phone size={22} /><span>تماس</span></a>
+      </nav>
 
       <div className="p-fab">
         {showTop && <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="بازگشت به بالا"><ArrowUp size={20} /></button>}

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Clock, ArrowLeft, Check, Briefcase } from 'lucide-react';
+import { Clock, ArrowLeft, Check, Briefcase } from 'lucide-react';
 import PageHero from '../../component/public/PageHero';
 import CtaBand from '../../component/public/CtaBand';
 import usePublicData from '../../hooks/usePublicData';
@@ -20,7 +20,7 @@ export default function PublicCareers() {
   return (
     <>
       <PageHero crumbs={[{ label: 'فرصت‌های شغلی' }]} title="با" accent="ماردین" subtitle="همکاری با تیمی که امنیت و آرامش هزاران خانه و کسب‌وکار را می‌سازد." image={PHOTOS.team}
-        actions={<><Link to="/join?type=technician" className="p-btn p-btn-primary">ثبت‌نام نصاب <ArrowLeft size={16} /></Link><Link to="/join?type=learner" className="p-btn p-btn-light">ثبت‌نام هنرجو</Link></>} />
+        actions={<Link to="/contact" className="p-btn p-btn-primary">تماس برای همکاری <ArrowLeft size={16} /></Link>} />
       <section className="p-section">
         <div className="p-wrap">
           <div className="p-grid p-grid-4" style={{ marginBottom: 48 }}>
@@ -31,17 +31,15 @@ export default function PublicCareers() {
           </div>
           <div style={{ display: 'grid', gap: 16 }}>
             {shown.map((j) => (
-              <article key={j.id} className="p-card p-card-hover p-card-pad m-reveal" style={{ display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: 24, alignItems: 'center' }}>
+              <article key={j.id} className="p-card p-card-hover p-card-pad m-reveal p-job">
                 <div className="p-icon-box p-icon-box-dark"><Briefcase size={24} /></div>
                 <div style={{ display: 'grid', gap: 8 }}>
                   <h3>{j.title}</h3>
-                  <div className="p-meta"><span><MapPin size={14} /> {j.city}</span><span><Clock size={14} /> {j.type}</span><span className="p-badge">{ROLE_LABEL[j.role]}</span></div>
+                  <div className="p-meta"><span><Clock size={14} /> {j.type}</span><span className="p-badge">{ROLE_LABEL[j.role]}</span></div>
                   <p>{j.desc}</p>
                   <ul className="p-feature-row">{j.reqs.map((r) => <li key={r} style={{ fontSize: 11, fontWeight: 700, padding: '3px 10px', borderRadius: 999, background: 'var(--c-offwhite)', color: 'var(--c-slate)' }}>{r}</li>)}</ul>
                 </div>
-                {j.role === 'office'
-                  ? <Link to="/contact" className="p-btn p-btn-ghost">ارسال رزومه</Link>
-                  : <Link to={`/join?type=${j.role}`} className="p-btn p-btn-primary">ثبت درخواست <ArrowLeft size={16} /></Link>}
+                <Link to="/contact" className="p-btn p-btn-ghost">ارسال رزومه</Link>
               </article>
             ))}
           </div>

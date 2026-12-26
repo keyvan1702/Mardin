@@ -1,47 +1,27 @@
 import React, { useEffect, useState } from 'react';
-import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
-import { Smartphone, KeyRound, UserPlus, CheckCircle2, AlertCircle, ArrowRight, Upload, ShieldCheck } from 'lucide-react';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Smartphone, KeyRound, UserPlus, CheckCircle2, AlertCircle, ArrowRight } from 'lucide-react';
 import PageHero from '../../component/public/PageHero';
 import Field from '../../component/public/Field';
-import GeoSelect from '../../component/public/GeoSelect';
 import useSessionUser from '../../hooks/useSessionUser';
 import useAsyncAction from '../../hooks/useAsyncAction';
-import { api, apiErrorMessage, saveSession, primaryRole, isPanelAdmin } from '../../services/apiService';
+import { api, apiErrorMessage, saveSession, primaryRole } from '../../services/apiService';
 import { normalizePhone } from '../../component/Login';
 import { toLatinDigits } from '../../utils/format';
+import { DEFAULT_LOCATION } from '../../data/siteContent';
 
-const TYPES = [
-  { key: 'customer', label: 'مشتری', hint: 'ثبت درخواست خدمات و پیگیری' },
-  { key: 'technician', label: 'نصاب', hint: 'همکاری در نصب و تعمیر' },
-  { key: 'learner', label: 'هنرجو', hint: 'شرکت در دوره‌های آموزشی' },
-];
-const MB = 1024 * 1024;
 const device = () => `سایت ماردین - ${/Mobile|Android|iPhone/.test(navigator.userAgent) ? 'موبایل' : 'دسکتاپ'}`;
+const NOT_ALLOWED = 'ورود از این بخش فقط برای کاربران (مشتریان) امکان‌پذیر است.';
 
-function FilePick({ id, label, accept, file, onChange, hint, required, error }) {
-  return (
-    <Field label={label} htmlFor={id} required={required} hint={hint} error={error}>
-      <label className="p-file" htmlFor={id}>
-        <Upload size={18} />
-        <span>{file ? <strong>{file.name}</strong> : 'انتخاب فایل'}</span>
-        <input id={id} type="file" accept={accept} onChange={(e) => onChange(e.target.files?.[0] || null)} />
-      </label>
-    </Field>
-  );
-}
-
-/**
- * ورود/ثبت‌نام عمومی با موبایل (کاملاً روی API):
- * POST /auth/otp/send ← /auth/otp/verify ← (موبایل جدید) /auth/otp/register/{customer|learner|technician}
- */
+/** ورود و ثبت‌نام «کاربر» در سایت عمومی؛ نصاب، هنرجو و مدیریت از این مسیر وارد نمی‌شوند */
 export default function PublicJoin() {
   const me = useSessionUser();
   const navigate = useNavigate();
-  const [params] = useSearchParams();
+  const loc = useLocation();
+  const from = typeof loc.state?.from === 'string' && loc.state.from.startsWith('/my') ? loc.state.from : '/my';
   const { busy, run } = useAsyncAction();
 
   const [step, setStep] = useState('phone'); // phone | code | register
-  const [type, setType] = useState(TYPES.some((t) => t.key === params.get('type')) ? params.get('type') : 'customer');
   const [phone, setPhone] = useState('');
   const [code, setCode] = useState('');
   const [remember, setRemember] = useState(true);
@@ -49,10 +29,8 @@ export default function PublicJoin() {
   const [wait, setWait] = useState(0);
   const [error, setError] = useState('');
   const [errors, setErrors] = useState({});
-  const [reg, setReg] = useState({ name: '', email: '', birth_date: '', has_driving_license: false, province: '', city: '', address: '' });
-  const [cv, setCv] = useState(null);
-  const [photo, setPhoto] = useState(null);
-  const setR = (k) => (e) => { setReg((r) => ({ ...r, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value })); setErrors((x) => ({ ...x, [k]: '' })); };
+  const [reg, setReg] = useState({ name: '', address: '' });
+  const setR = (k) => (e) => { setReg((r) => ({ ...r, [k]: e.target.value })); setErrors((x) => ({ ...x, [k]: '' })); };
 
   useEffect(() => {
     if (wait <= 0) return undefined;
@@ -60,11 +38,12 @@ export default function PublicJoin() {
     return () => clearTimeout(t);
   }, [wait]);
 
-  if (me?.token) return <Navigate to={isPanelAdmin(me.roles) ? '/dashboard' : '/account'} replace />;
+  if (me?.token) return <Navigate to={from} replace />;
 
   const finish = (res) => {
+    if (!(res.user?.roles || []).includes('customer')) { setError(NOT_ALLOWED); setStep('phone'); setRegToken(''); return; }
     saveSession({ token: res.token, user: { ...res.user, role: primaryRole(res.user.roles) } }, remember);
-    navigate(isPanelAdmin(res.user.roles) ? '/dashboard' : '/account', { replace: true });
+    navigate(from, { replace: true });
   };
 
   const sendCode = () => run(async () => {
@@ -91,23 +70,15 @@ export default function PublicJoin() {
   const register = () => run(async () => {
     const er = {};
     if (!reg.name.trim()) er.name = 'نام و نام خانوادگی را وارد کنید.';
-    if (!reg.province) er.province = 'استان را انتخاب کنید.';
-    if (!reg.city) er.city = 'شهر را انتخاب کنید.';
     if (reg.address.trim().length < 8) er.address = 'آدرس را کامل‌تر بنویسید.';
-    if (type !== 'customer') {
-      if (!reg.birth_date) er.birth_date = 'تاریخ تولد را وارد کنید.';
-      if (!cv) er.cv = 'رزومه الزامی است.'; else if (cv.size > 10 * MB) er.cv = 'حجم رزومه نباید بیشتر از ۱۰ مگابایت باشد.';
-      if (!photo) er.photo = 'عکس پرسنلی الزامی است.'; else if (photo.size > 5 * MB) er.photo = 'حجم عکس نباید بیشتر از ۵ مگابایت باشد.';
-      if (reg.email && !/^\S+@\S+\.\S+$/.test(reg.email)) er.email = 'ایمیل معتبر نیست.';
-    }
     setErrors(er);
     if (Object.keys(er).length) return;
     setError('');
-    const base = { registration_token: regToken, name: reg.name.trim(), address: reg.address.trim(), province_id: Number(reg.province), city_id: Number(reg.city), device_name: device() };
     try {
-      const res = type === 'customer'
-        ? await api.auth.registerCustomer(base)
-        : await api.auth.registerWorkforce(type, { ...base, email: reg.email, birth_date: reg.birth_date, has_driving_license: reg.has_driving_license, cv, photo });
+      const res = await api.auth.registerCustomer({
+        registration_token: regToken, name: reg.name.trim(), address: reg.address.trim(),
+        province_id: DEFAULT_LOCATION.province_id, city_id: DEFAULT_LOCATION.city_id, device_name: device(),
+      });
       finish(res);
     } catch (e) {
       setError(apiErrorMessage(e, 'ثبت‌نام انجام نشد.'));
@@ -132,9 +103,6 @@ export default function PublicJoin() {
             {step === 'phone' && (
               <div className="p-form">
                 <div><h2>خوش آمدید</h2><p>شماره موبایل خود را وارد کنید تا کد تأیید برایتان پیامک شود.</p></div>
-                <Field label="می‌خواهم ثبت‌نام کنم به عنوان" hint="برای شماره‌های جدید استفاده می‌شود؛ اگر قبلاً ثبت‌نام کرده‌اید نیازی نیست.">
-                  <div className="p-segment" role="group">{TYPES.map((t) => <button key={t.key} type="button" aria-pressed={type === t.key} onClick={() => setType(t.key)}>{t.label}</button>)}</div>
-                </Field>
                 <Field label="شماره موبایل" htmlFor="j-phone" required><input id="j-phone" className="p-input" dir="ltr" inputMode="tel" autoFocus value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="۰۹۱۲۳۴۵۶۷۸۹" autoComplete="tel" /></Field>
                 <label className="p-check"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> مرا به خاطر بسپار</label>
               </div>
@@ -153,25 +121,9 @@ export default function PublicJoin() {
 
             {step === 'register' && (
               <div className="p-form">
-                <div><h2>تکمیل ثبت‌نام {TYPES.find((t) => t.key === type).label}</h2><p>این شماره هنوز ثبت نشده است. اطلاعات زیر را کامل کنید.</p></div>
-                <div className="p-segment" role="group" aria-label="نوع حساب">{TYPES.map((t) => <button key={t.key} type="button" aria-pressed={type === t.key} onClick={() => setType(t.key)}>{t.label}</button>)}</div>
+                <div><h2>تکمیل ثبت‌نام</h2><p>این شماره هنوز ثبت نشده است. اطلاعات زیر را کامل کنید.</p></div>
                 <Field label="نام و نام خانوادگی" htmlFor="j-name" required error={errors.name}><input id="j-name" className="p-input" value={reg.name} onChange={setR('name')} autoComplete="name" aria-invalid={!!errors.name} /></Field>
-                {type !== 'customer' && (
-                  <div className="p-form-row">
-                    <Field label="تاریخ تولد" htmlFor="j-birth" required error={errors.birth_date}><input id="j-birth" type="date" className="p-input" value={reg.birth_date} max={new Date().toISOString().slice(0, 10)} onChange={setR('birth_date')} /></Field>
-                    <Field label="ایمیل" htmlFor="j-email" error={errors.email}><input id="j-email" type="email" className="p-input" dir="ltr" value={reg.email} onChange={setR('email')} /></Field>
-                  </div>
-                )}
-                <GeoSelect province={reg.province} city={reg.city} onProvince={(v) => setReg((r) => ({ ...r, province: v }))} onCity={(v) => { setReg((r) => ({ ...r, city: v })); setErrors((x) => ({ ...x, city: '' })); }} errors={errors} />
-                <Field label="آدرس" htmlFor="j-addr" required error={errors.address}><input id="j-addr" className="p-input" value={reg.address} onChange={setR('address')} aria-invalid={!!errors.address} /></Field>
-                {type !== 'customer' && (
-                  <>
-                    <label className="p-check"><input type="checkbox" checked={reg.has_driving_license} onChange={setR('has_driving_license')} /> گواهینامه‌ی رانندگی دارم</label>
-                    <FilePick id="j-cv" label="رزومه" accept=".pdf,.doc,.docx" file={cv} onChange={setCv} required hint="PDF یا Word تا ۱۰ مگابایت" error={errors.cv} />
-                    <FilePick id="j-photo" label="عکس پرسنلی" accept="image/jpeg,image/png,image/webp" file={photo} onChange={setPhoto} required hint="JPEG، PNG یا WebP تا ۵ مگابایت" error={errors.photo} />
-                    <div className="p-alert p-alert-info"><ShieldCheck size={18} /> درخواست همکاری شما پس از بررسی ماردین تأیید می‌شود؛ وضعیت آن را در حساب کاربری می‌بینید.</div>
-                  </>
-                )}
+                <Field label="آدرس" htmlFor="j-addr" required error={errors.address}><input id="j-addr" className="p-input" value={reg.address} onChange={setR('address')} autoComplete="street-address" aria-invalid={!!errors.address} /></Field>
               </div>
             )}
 
@@ -179,7 +131,6 @@ export default function PublicJoin() {
             <button type="submit" className="p-btn p-btn-primary p-btn-lg p-btn-block" disabled={busy} style={{ marginTop: 20 }}>
               {busy ? 'لطفاً صبر کنید...' : step === 'phone' ? 'دریافت کد تأیید' : step === 'code' ? 'تأیید و ادامه' : <><CheckCircle2 size={18} /> ثبت‌نام و ورود</>}
             </button>
-            <p className="p-hint" style={{ textAlign: 'center', marginTop: 14 }}>مدیر سیستم هستید؟ <Link to="/login" className="p-link">ورود به پنل مدیریت</Link></p>
           </form>
         </div>
       </section>

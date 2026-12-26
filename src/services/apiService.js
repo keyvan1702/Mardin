@@ -37,7 +37,7 @@ export function clearSession() {
 setTokenGetter(() => getSession()?.token || null);
 // توکن منقضی یا باطل‌شده: خروج و بازگشت به صفحه‌ی ورود
 setUnauthorizedHandler(() => {
-  // مدیران به /login پنل می‌روند و مشتری/نصاب/هنرجو به /join سایت عمومی
+  // مدیران به /login پنل می‌روند و کاربران به /join سایت عمومی
   const toPanel = isPanelAdmin(getSession()?.roles);
   clearSession();
   const target = toPanel ? "/login" : "/join";
@@ -289,6 +289,10 @@ export function normalizeProduct(raw = {}) {
   };
 }
 
+const get = (path, params) => request("GET", path, { params }).then((r) => r.data);
+const post = (path, body) => request("POST", path, { body }).then((r) => r.data);
+const paged = (path, params) => request("GET", path, { params }).then((r) => ({ items: rows(r), meta: pageMeta(r, params?.per_page) }));
+
 /* ───────── API ───────── */
 export const api = {
   /* ورود با کد پیامکی (OTP) */
@@ -367,7 +371,8 @@ export const api = {
       request("POST", "/auth/email/change", { body: { email, password: password || null, current_phone_code } }),
     resendEmailVerification: () => request("POST", "/auth/email/resend"),
     sendCurrentPhoneCode: () => request("POST", "/auth/reauth/phone-code").then((r) => r.data || {}),
-    sendPhoneChange: ({ phone, current_phone_code }) => request("POST", "/auth/phone/send", { body: { phone, current_phone_code } }).then((r) => r.data || {}),
+    // طبق API: یکی از current_phone_code یا password کافی است
+    sendPhoneChange: ({ phone, current_phone_code, password }) => request("POST", "/auth/phone/send", { body: { phone, ...(current_phone_code ? { current_phone_code } : {}), ...(password ? { password } : {}) } }).then((r) => r.data || {}),
     verifyPhoneChange: ({ phone, code }) => request("POST", "/auth/phone/verify", { body: { phone, code } }).then((r) => normalizeUser(r.data)),
   },
 
@@ -461,6 +466,70 @@ export const api = {
   },
   // میان‌بر قدیمی: همان workforce.technicians
   get technicians() { return this.workforce.technicians; },
+
+  /* ─── بخش‌های جدید (پاسخ‌ها با همان نام فیلدهای API) ─── */
+  dashboard: () => get("/admin/dashboard"),
+  roles: () => get("/auth/roles"),
+  provinces: () => get("/provinces"),
+  cities: (provinceId) => get(`/provinces/${provinceId}/cities`),
+  activityLogs: (params) => paged("/admin/activity-logs", params),
+  qrCodes: {
+    list: (params) => paged("/admin/qr-codes", params),
+    show: (id) => get(`/admin/qr-codes/${id}`),
+    generate: (body) => post("/admin/qr-codes/generate", body),
+    deactivate: (id) => post(`/admin/qr-codes/${id}/deactivate`),
+    reactivate: (id) => post(`/admin/qr-codes/${id}/reactivate`),
+    lookup: (code) => get(`/qr/${encodeURIComponent(code)}`),
+  },
+  invoices: {
+    list: (params) => paged("/admin/invoices", params),
+    show: (id) => get(`/admin/invoices/${id}`),
+    create: (body) => post("/admin/invoices", body),
+    // action: submit | approve | reject
+    action: (id, action) => post(`/admin/invoices/${id}/${action}`),
+    pay: (id, body) => post(`/admin/invoices/${id}/payments/manual`, body),
+    // action: refund | cancel
+    payment: (paymentId, action) => post(`/admin/payments/${paymentId}/${action}`),
+  },
+  warehouses: {
+    list: () => get("/admin/warehouses"),
+    create: (body) => post("/admin/warehouses", body),
+    adjust: (id, body) => post(`/admin/warehouses/${id}/adjust`, body),
+  },
+  installationRequests: {
+    list: () => get("/admin/installation-requests"),
+    approve: (id, note) => post(`/admin/installation-requests/${id}/approve`, { note }),
+    reject: (id, note) => post(`/admin/installation-requests/${id}/reject`, { note }),
+    createPackage: (id, body) => post(`/admin/installation-requests/${id}/package`, body),
+    createMission: (packageId, body) => post(`/admin/installation-packages/${packageId}/missions`, body),
+  },
+  installations: {
+    list: (params) => paged("/admin/installations", params),
+    show: (id) => get(`/admin/installations/${id}`),
+    create: (body) => post("/admin/installations", body),
+    update: (id, body) => request("PATCH", `/admin/installations/${id}`, { body }).then((r) => r.data),
+    // action: complete | skip
+    checkup: (id, checkupId, action, notes) => post(`/admin/installations/${id}/checkups/${checkupId}/${action}`, { notes }),
+  },
+  customerArea: {
+    requests: () => get("/customer/installation-requests"),
+    createRequest: (body) => post("/customer/installation-requests", body),
+    installations: (params) => paged("/customer/installations", params),
+    installation: (code) => get(`/customer/installations/${encodeURIComponent(code)}`),
+    invoices: (params) => get("/customer/invoices", params),
+    invoice: (id) => get(`/customer/invoices/${id}`),
+    // هنوز در بک‌اند نیست (ثبت فاکتور توسط مشتری؛ قیمت را سرور حساب می‌کند)
+    createInvoice: (body) => post("/customer/invoices", body),
+    // کل پاسخ برمی‌گردد: { data: payment, gateway }
+    pay: (id, body) => request("POST", `/customer/invoices/${id}/payments`, { body }),
+  },
+  missions: {
+    list: () => get("/workforce/missions"),
+    // action: accept | reject | start | complete
+    action: (id, action, body) => post(`/workforce/missions/${id}/${action}`, body),
+    addPhoto: (id, body) => post(`/workforce/missions/${id}/photos`, body),
+    addPart: (id, body) => post(`/workforce/missions/${id}/parts`, body),
+  },
 
   /* ─── این دو تا هنوز از حافظه‌ی محلی می‌آیند (API ندارند) ─── */
   async getDashboardStats() {

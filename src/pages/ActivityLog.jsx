@@ -1,48 +1,42 @@
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import PageHeader from "../component/ui/PageHeader";
-import SearchBox from "../component/ui/SearchBox";
 import FilterTabs from "../component/ui/FilterTabs";
 import Person from "../component/ui/Person";
 import DataTable from "../component/table/DataTable";
 import Badge from "../component/table/Badge";
-import { useCollection } from "../services/store";
-import { fmtDateTime, norm, toFaDigits, tofa } from "../utils/format";
+import Pager from "../component/ui/Pager";
+import useApiList from "../hooks/useApiList";
+import { api } from "../services/apiService";
+import { fmtDateTime, toFaDigits, tofa } from "../utils/format";
 
-const TYPE = {
-  auth: { label: "ورود", tone: "slate" },
-  create: { label: "ثبت", tone: "success" },
-  update: { label: "ویرایش", tone: "info" },
-  delete: { label: "حذف", tone: "danger" },
-  assign: { label: "ارجاع", tone: "gold" },
+const EVENT = {
+  created: { label: "ثبت", tone: "success" },
+  updated: { label: "ویرایش", tone: "info" },
+  deleted: { label: "حذف", tone: "danger" },
 };
 
-// لاگ فعالیت‌ها: هر کار کاربران پنل خودکار اینجا ثبت می‌شود
+// لاگ فعالیت‌ها از GET /admin/activity-logs
 const ActivityLog = () => {
-  const activity = useCollection("activity");
   const [tab, setTab] = useState("all");
-  const [query, setQuery] = useState("");
-
-  const rows = useMemo(() => {
-    const q = norm(query.trim());
-    return activity.filter((a) => (tab === "all" || a.type === tab) && (!q || norm(a.user).includes(q) || norm(a.action).includes(q) || norm(a.target).includes(q)));
-  }, [activity, tab, query]);
+  const [page, setPage] = useState(1);
+  const { items, meta, loading, error } = useApiList(api.activityLogs, { event: tab === "all" ? "" : tab, page, per_page: 20 });
 
   const columns = [
-    { key: "at", header: "زمان", render: (r) => fmtDateTime(r.at) },
-    { key: "user", header: "کاربر", render: (r) => <Person name={r.user} /> },
-    { key: "type", header: "نوع", render: (r) => <Badge tone={TYPE[r.type].tone}>{TYPE[r.type].label}</Badge> },
-    { key: "action", header: "فعالیت", render: (r) => <strong>{r.action}</strong> },
-    { key: "target", header: "مورد", render: (r) => <span className="muted">{toFaDigits(r.target)}</span> },
+    { key: "created_at", header: "زمان", render: (r) => (r.created_at ? fmtDateTime(r.created_at) : "—") },
+    { key: "causer", header: "کاربر", render: (r) => <Person name={r.causer?.name || "سیستم"} /> },
+    { key: "event", header: "نوع", render: (r) => <Badge tone={EVENT[r.event]?.tone || "slate"}>{EVENT[r.event]?.label || r.event || "—"}</Badge> },
+    { key: "description", header: "فعالیت", render: (r) => <strong>{r.description}</strong> },
+    { key: "subject", header: "مورد", render: (r) => <span className="muted">{r.subject_type} {r.subject_id ? toFaDigits(String(r.subject_id)) : ""}</span> },
   ];
 
   return (
     <div className="modulepage">
-      <PageHeader title="لاگ فعالیت‌ها" subtitle="سابقه‌ی کارهایی که کاربران پنل انجام داده‌اند؛ خودکار ثبت می‌شود" />
+      <PageHeader title="لاگ فعالیت‌ها" subtitle="سابقه‌ی تغییرات ثبت‌شده در سرور" />
       <div className="toolbar">
-        <FilterTabs value={tab} onChange={setTab} options={[["all", "همه"], ["create", "ثبت"], ["update", "ویرایش"], ["assign", "ارجاع"], ["delete", "حذف"], ["auth", "ورود"]]} />
-        <SearchBox value={query} onChange={setQuery} placeholder="جستجوی کاربر یا فعالیت..." />
+        <FilterTabs value={tab} onChange={(v) => { setTab(v); setPage(1); }} options={[["all", "همه"], ["created", "ثبت"], ["updated", "ویرایش"], ["deleted", "حذف"]]} />
       </div>
-      <DataTable columns={columns} rows={rows} empty="فعالیتی پیدا نشد." footer={`${tofa(rows.length)} رویداد`} />
+      <DataTable columns={columns} rows={items} empty={loading ? "در حال دریافت..." : error || "فعالیتی پیدا نشد."} footer={meta?.total != null ? `${tofa(meta.total)} رویداد` : null} />
+      <Pager page={meta?.page || 1} lastPage={meta?.lastPage || 1} onChange={setPage} />
     </div>
   );
 };

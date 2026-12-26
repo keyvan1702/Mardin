@@ -33,7 +33,7 @@ export default function PublicBlog() {
           </div>
 
           {showFeatured && (
-            <article className="p-card p-card-hover m-reveal" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.2fr) minmax(0,1fr)', overflow: 'hidden', marginBottom: 32 }}>
+            <article className="p-card p-card-hover m-reveal p-feature" style={{ overflow: 'hidden', marginBottom: 32 }}>
               <Link to={`/blog/${featured.slug}`} className="p-media" style={{ minHeight: 300 }}><Media src={featured.image} alt={featured.title} /></Link>
               <div className="p-card-pad" style={{ padding: 36, display: 'grid', gap: 14, alignContent: 'center' }}>
                 <span className="p-badge" style={{ justifySelf: 'start' }}>مطلب ویژه • {featured.category}</span>

@@ -11,14 +11,11 @@ export const MODULES = [
   { key: "products", label: "محصولات و دسته‌بندی‌ها" },
   { key: "qr", label: "QR کد و پرونده محصول" },
   { key: "warranty", label: "گارانتی و سرویس دوره‌ای" },
-  { key: "services", label: "مدیریت خدمات" },
   { key: "courses", label: "دوره‌ها، ورکشاپ‌ها و ثبت‌نام‌ها" },
-  { key: "content", label: "محتوای وبسایت" },
   { key: "invoices", label: "فاکتور و پرداخت" },
   { key: "reports", label: "گزارش‌ها" },
   { key: "activity", label: "لاگ فعالیت‌ها" },
   { key: "notifications", label: "اعلان‌ها و پیامک" },
-  { key: "settings", label: "تنظیمات سایت" },
   { key: "profile", label: "پروفایل من" },
 ];
 
@@ -30,19 +27,19 @@ export const DEFAULT_ACCESS = {
   operator: {
     ...all("none"),
     dashboard: "full", customers: "full", staff: "view", installers: "full",
-    missions: "full", products: "view", qr: "full", warranty: "full", services: "view",
-    courses: "full", content: "full", invoices: "view", reports: "view",
+    missions: "full", products: "view", qr: "full", warranty: "full",
+    courses: "full", invoices: "view", reports: "view",
     notifications: "view", profile: "full",
   },
   accountant: {
     ...all("none"),
     dashboard: "view", customers: "view", missions: "view", products: "view",
-    warranty: "view", services: "view", invoices: "full", reports: "view", profile: "full",
+    warranty: "view", invoices: "full", reports: "view", profile: "full",
   },
   technician: {
     ...all("none"),
     dashboard: "view", missions: "view", products: "view", qr: "view",
-    warranty: "view", services: "view", profile: "full",
+    warranty: "view", profile: "full",
   },
 };
 

@@ -1,0 +1,136 @@
+/* ════════════════════════════════════════════════════════════════
+   لایه‌ی واکنش‌گرای نهایی — از ۱۲۰۰ تا ۲۸۰ پیکسل (Galaxy Fold) و حالت افقی
+   این فایل آخرین استایل بارگذاری‌شده است
+   ════════════════════════════════════════════════════════════════ */
+
+/* ───── شبکه‌ی ایمنی عمومی: هیچ‌وقت اسکرول افقی نداشته باش ───── */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { max-width: 100%; overflow-x: clip; }
+.pub { max-width: 100%; overflow-x: clip; }
+.pub :where(img, video, canvas) { max-width: 100%; height: auto; }
+.pub :where(svg, iframe) { max-width: 100%; }
+.pub :where(input, select, textarea, button) { max-width: 100%; }
+.pub :where(h1, h2, h3, h4, p, li, dd, dt, label, small, figcaption, td, th, a) { overflow-wrap: break-word; }
+.pub :where(pre, code) { max-width: 100%; overflow-x: auto; }
+.pub :where(.p-table, table) { max-width: 100%; }
+
+/* ───── گوشی (≤ ۶۸۰) ───── */
+@media (max-width: 680px) {
+  .pub { --gut: 16px; padding-bottom: 0; }
+  .pub .p-wrap, .pub.p-up .p-wrap {
+    padding-inline: 0;
+    padding-left: max(var(--gut), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--gut), env(safe-area-inset-right, 0px));
+  }
+  .pub .p-btn { max-width: 100%; }
+  .pub .p-btn-lg { font-size: 15.5px; }
+  .pub .p-form-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ───── گوشی‌های کوچک (≤ ۴۰۰: iPhone SE، Galaxy S کوچک) ───── */
+@media (max-width: 400px) {
+  .pub { --gut: 14px; }
+
+  /* هدر: دکمه‌ی تماس فقط آیکون */
+  .pub .p-brand b { font-size: 18px; letter-spacing: 1px; }
+  .pub .p-brand-mark svg { width: 32px; height: 30px; }
+  .pub .p-header .p-wrap { gap: 8px; }
+  .pub .p-call-pill { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; gap: 0; font-size: 0; border-radius: 50%; }
+  .pub .p-header-actions { gap: 8px; }
+
+  /* هیرو و ویزارد */
+  .pub .p-h-head { padding: 22px 18px 58px; border-radius: 24px; }
+  .pub .p-h h1 { font-size: 24px; }
+  .pub .p-h-card { margin-inline: 0; }
+  .pub .p-wiz { padding: 16px 10px 14px; border-radius: 24px; }
+  .pub .p-stp { font-size: 11px; }
+  .pub .p-wiz-step h2 { font-size: 17px; }
+  .pub .p-dev { min-height: 104px; padding: 14px 6px 10px; border-radius: 18px; }
+  .pub .p-dev-art { width: 52px; height: 52px; border-radius: 17px; }
+  .pub .p-dev-txt { font-size: 13px; }
+  .pub .p-opt { min-height: 88px; padding: 10px; }
+
+  /* فرم‌ها و کارت‌ها */
+  .pub .p-form-card, .pub .p-calc-main, .pub .p-calc-side, .pub .p-cta { padding: 18px 14px; }
+  .pub .p-callnow { padding: 12px 14px; gap: 10px; }
+  .pub .p-callnow-num { font-size: 18px; }
+  .pub .p-voice-card { padding: 22px 16px 18px; }
+  .pub .p-trust-bar > div { padding: 12px 10px; }
+  .pub .p-trust-bar b { font-size: 19px; }
+  .pub .p-otp-card { padding: 20px 14px 16px; border-radius: 18px; }
+
+  /* نوار پایین سایت */
+  .pub .p-mnav { inset-inline: 8px; border-radius: 22px; }
+  .pub .p-mnav-item { font-size: 10.5px; padding-inline: 0; }
+  .pub .p-mnav-main { margin-inline: 2px; font-size: 10px; }
+
+  /* پنل کاربر */
+  .pub .p-up-hero { padding: 22px 16px; }
+  .pub .p-up-hero h1 { font-size: 22px; }
+  .pub .p-up-stats { gap: 6px; }
+  .pub .p-up-stat { padding: 12px 10px; }
+  .pub .p-up-stat small { font-size: 11px; }
+  .pub .p-up-card, .pub .p-up-sec { padding: 16px 14px; }
+  .pub .p-up-req { padding: 14px; }
+  .pub .p-up-code { flex-wrap: wrap; justify-content: center; gap: 6px 10px; padding: 10px 12px; }
+  .pub .p-up-seg button { padding: 0 12px; font-size: 13px; }
+  .pub .p-up-tabbar { padding-inline: 4px; }
+  .pub .p-up-tab { font-size: 10.5px; }
+  .pub .p-up-tab-ico { width: 46px; }
+  .pub .p-up-tab-cta .p-up-tab-ico { width: 52px; height: 52px; margin-top: -24px; }
+  .pub .p-up-drawer-panel { width: min(320px, 92vw); padding-inline: 14px; }
+}
+
+/* ───── خیلی کوچک (≤ ۳۴۰: Galaxy Fold بسته، ۳۲۰ پیکسل) ───── */
+@media (max-width: 340px) {
+  .pub { --gut: 12px; }
+  .pub .p-brand b { font-size: 16px; letter-spacing: .6px; }
+  .pub .p-brand-mark svg { width: 28px; height: 26px; }
+  .pub .p-burger, .pub .p-up-iconbtn, .pub .p-call-pill { width: 40px; height: 40px; }
+
+  .pub .p-h h1 { font-size: 22px; }
+  .pub .p-h-head { padding: 20px 14px 54px; }
+  .pub .p-wiz { padding: 14px 8px 12px; }
+  .pub .p-stp:not([data-state="now"]) { font-size: 0; }       /* فقط برچسب مرحله‌ی فعال */
+  .pub .p-devs { gap: 8px; }
+  .pub .p-dev-txt { font-size: 12.5px; }
+  .pub .p-trust-bar { grid-template-columns: minmax(0, 1fr); }
+  .pub .p-trust-bar > div { border-inline-start: 0 !important; border-top: 1px solid var(--p-line); }
+  .pub .p-trust-bar > div:first-child { border-top: 0; }
+
+  .pub .p-mnav-item { font-size: 9.5px; gap: 2px; }
+  .pub .p-mnav-main { font-size: 9.5px; padding-inline: 2px; }
+
+  .pub .p-up-stats { grid-template-columns: minmax(0, 1fr); }
+  .pub .p-up-stat { flex-direction: row; align-items: center; }
+  .pub .p-up-quick-item { padding: 12px; gap: 10px; }
+  .pub .p-up-quick-item .p-icon-box { width: 42px; height: 42px; }
+  .pub .p-up-tab { font-size: 9.5px; }
+  .pub .p-up-tab-ico { width: 38px; height: 28px; }
+  .pub .p-up-tab-cta .p-up-tab-ico { width: 48px; height: 48px; margin-top: -22px; }
+  .pub .p-up-title { font-size: 21px; }
+  .pub .p-up-idcard { padding-inline: 14px; }
+  .pub .p-up-brandmark { width: 36px; height: 36px; }
+  .pub .p-up-brand b { font-size: 15px; }
+}
+
+@media (max-width: 300px) {
+  .pub .p-up-types { grid-template-columns: minmax(0, 1fr); }
+  .pub .p-up-hero h1 { font-size: 20px; }
+  .pub .p-wiz-step h2 { font-size: 16px; }
+  .pub .p-up-code b { font-size: 17px; letter-spacing: .5px; }
+}
+
+/* ───── حالت افقی گوشی (ارتفاع کم): نوارهای ثابت فشرده ───── */
+@media (max-height: 480px) and (orientation: landscape) {
+  .pub .p-mnav-item, .pub .p-mnav-main { font-size: 0; min-height: 44px; }
+  .pub .p-mnav-main { margin-top: -10px; }
+  .pub .p-up-tab { font-size: 0; min-height: 44px; }
+  .pub .p-up-tab-cta .p-up-tab-ico { width: 46px; height: 46px; margin-top: -14px; }
+  .pub .p-up-header-wrap, .pub .p-header .p-wrap { min-height: 52px; }
+  .pub .p-up-main { padding-block: 16px calc(84px + env(safe-area-inset-bottom, 0px)); }
+  .pub .p-up-drawer-panel { padding-top: 14px; }
+}
+
+/* ───── صفحه‌های بزرگ‌تر: محتوا بیش از حد کش نیاید ───── */
+@media (min-width: 1500px) { .pub .p-up .p-wrap { max-width: 1240px; } }

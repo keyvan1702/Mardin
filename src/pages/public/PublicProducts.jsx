@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Search, PackageSearch, ArrowLeft, Database } from "lucide-react";
+import { Search, PackageSearch, ArrowLeft, Database, LayoutGrid } from "lucide-react";
 import PageHero from "../../component/public/PageHero";
 import CtaBand from "../../component/public/CtaBand";
 import { ProductCard } from "../../component/public/Cards";
-import { Media } from "../../component/public/Img";
+import { DEVICE_ART, deviceKeyFor } from "../../component/public/DeviceArt";
 import usePublicData from "../../hooks/usePublicData";
 import useDebounced from "../../hooks/useDebounced";
 import useReveal from "../../hooks/useReveal";
@@ -40,24 +40,20 @@ export default function PublicProducts() {
         meta={<><span>{cats.data.items.length.toLocaleString("fa-IR")} دسته‌بندی</span><span>گارانتی ۱۲ تا ۲۴ ماهه</span><span>نصب در سراسر کشور</span></>}
       />
 
-      <section className="p-section" style={{ paddingTop: 48 }}>
-        <div className="p-wrap">
-          {cats.data.items.length > 0 && (
-            <div className="p-grid p-grid-4 p-cats" style={{ marginBottom: 48 }}>
-              {cats.data.items.map((c) => (
-                <button key={c.id} type="button" onClick={() => setCategory(category === c.slug ? "all" : c.slug)} aria-pressed={category === c.slug} className={`p-card p-card-hover p-cat ${category === c.slug ? "is-on" : ""}`}>
-                  <div className="p-media"><Media src={c.image} alt="" /></div>
-                  <div className="p-cat-body"><b>{c.name}</b><span>{c.blurb}</span></div>
-                </button>
-              ))}
-            </div>
-          )}
+      <div className="p-wrap p-tabbar-wrap">
+        <div className="p-tabbar" role="group" aria-label="دسته‌بندی محصولات">
+          <button type="button" className="p-tab-pill" aria-pressed={category === "all"} onClick={() => setCategory("all")}><LayoutGrid size={28} strokeWidth={1.5} aria-hidden="true" /><span>همه محصولات</span></button>
+          {cats.data.items.map((c) => (
+            <button key={c.id} type="button" className="p-tab-pill" aria-pressed={category === c.slug} onClick={() => setCategory(category === c.slug ? "all" : c.slug)}>
+              <span className="p-tab-art" aria-hidden="true">{DEVICE_ART[deviceKeyFor(c.name)]}</span><span>{c.name}</span>
+            </button>
+          ))}
+        </div>
+      </div>
 
-          <div className="p-toolbar">
-            <div className="p-chips" role="group" aria-label="فیلتر دسته‌بندی">
-              <button type="button" className="p-chip" aria-pressed={category === "all"} onClick={() => setCategory("all")}>همه محصولات</button>
-              {cats.data.items.map((c) => <button key={c.id} type="button" className="p-chip" aria-pressed={category === c.slug} onClick={() => setCategory(c.slug)}>{c.name}</button>)}
-            </div>
+      <section className="p-section" style={{ paddingTop: 40 }}>
+        <div className="p-wrap">
+          <div className="p-toolbar p-toolbar-end">
             <label className="p-search">
               <Search size={18} aria-hidden="true" />
               <input type="search" placeholder="جستجوی محصول..." value={q} onChange={(e) => setQ(e.target.value)} aria-label="جستجوی محصول" />

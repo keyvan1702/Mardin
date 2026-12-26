@@ -85,7 +85,10 @@ function messageFor(status, json, retryAfter) {
   const server = json?.message;
   const code = json?.code;
   if (code === "validation_failed") return firstError(json?.errors) || server || "اطلاعات واردشده معتبر نیست.";
-  if (code && CODE_MESSAGES[code]) return CODE_MESSAGES[code];
+  if (code && CODE_MESSAGES[code]) {
+    const wait = status === 429 && retryAfter && [ "otp_cooldown", "otp_locked", "too_many_requests" ].includes(code);
+    return wait ? `${CODE_MESSAGES[code]} (${retryAfter} ثانیه)` : CODE_MESSAGES[code];
+  }
   switch (status) {
     case 401: return server || "نشست شما منقضی شده است؛ دوباره وارد شوید.";
     case 403: return "دسترسی لازم برای این کار را ندارید.";
@@ -125,7 +128,7 @@ export async function request(method, path, { params, body, auth = true, signal 
 
   if (!res.ok || json?.success === false) {
     if (res.status === 401 && token) onUnauthorized();
-    throw new ApiError(messageFor(res.status, json, res.headers.get("Retry-After")), {
+    throw new ApiError(messageFor(res.status, json, res.headers.get("Retry-After") ?? json?.errors?.retry_after), {
       status: res.status, errors: json?.errors, data: json,
     });
   }

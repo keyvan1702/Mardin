@@ -17,7 +17,7 @@ export default function PublicCourses() {
   return (
     <>
       <PageHero crumbs={[{ label: 'دوره‌های آموزشی' }]} title="دوره‌های" accent="آموزشی" subtitle="مهارت نصب و تعمیر درب و کرکره برقی را از متخصصان ماردین، به‌صورت عملی و پروژه‌محور بیاموزید." image={PHOTOS.workshop}
-        actions={<Link to="/join?type=learner" className="p-btn p-btn-primary">ثبت‌نام هنرجو <ArrowLeft size={16} /></Link>} />
+        actions={<Link to="/contact" className="p-btn p-btn-primary">تماس برای ثبت‌نام <ArrowLeft size={16} /></Link>} />
       <section className="p-section">
         <div className="p-wrap">
           <div className="p-grid p-grid-3">
@@ -29,7 +29,7 @@ export default function PublicCourses() {
                   <h3>{c.title}</h3>
                   <ul className="p-checks">{c.topics.map((t) => <li key={t}><Check size={16} />{t}</li>)}</ul>
                   <div className="p-meta" style={{ marginTop: 'auto' }}><span><Clock size={14} /> {c.duration}</span><span><Users size={14} /> ظرفیت {c.capacity.toLocaleString('fa-IR')} نفر{c.live ? ` • ثبت‌نام‌شده ${c.enrolled.toLocaleString('fa-IR')}` : ''}</span></div>
-                  <div className="p-product-foot" style={{ width: '100%' }}><b>{c.price}</b>{c.full ? <span className="p-badge p-badge-red">تکمیل ظرفیت</span> : <Link to="/join?type=learner" className="p-link">ثبت‌نام <ArrowLeft size={14} /></Link>}</div>
+                  <div className="p-product-foot" style={{ width: '100%' }}><b>{c.price}</b>{c.full ? <span className="p-badge p-badge-red">تکمیل ظرفیت</span> : <Link to="/contact" className="p-link">ثبت‌نام <ArrowLeft size={14} /></Link>}</div>
                 </div>
               </article>
             ))}
@@ -40,7 +40,7 @@ export default function PublicCourses() {
         <div className="p-section-head p-center" style={{ display: 'block' }}><span className="p-eyebrow">مراحل ثبت‌نام</span><h2 className="p-title">چگونه هنرجو شوم؟</h2></div>
         <div className="p-steps">{STEPS.map((s, i) => <div key={s} className="p-step m-reveal" data-n={(i + 1).toLocaleString('fa-IR')}><h3>{s}</h3></div>)}</div>
       </div></section>
-      <CtaBand title="آماده‌ی شروع هستید؟" accent="همین حالا ثبت‌نام کنید" text="ظرفیت هر دوره محدود است." to="/join?type=learner" label="ثبت‌نام هنرجو" />
+      <CtaBand title="آماده‌ی شروع هستید؟" accent="همین حالا ثبت‌نام کنید" text="ظرفیت هر دوره محدود است." to="/contact" label="تماس برای ثبت‌نام" />
     </>
   );
 }

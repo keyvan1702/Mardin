@@ -14,7 +14,7 @@ import Login, { getStoredUser, clearUser } from "./Login";
 // ================= IMPORT PUBLIC PAGES =================
 import HomePage from "../pages/public/HomePage";
 import PublicProducts from "../pages/public/PublicProducts";
-import PublicSingleProduct from "../pages/public/PublicSingleProduct"; // <-- اضافه شد
+import PublicSingleProduct from "../pages/public/PublicSingleProduct";
 import PublicServices from "../pages/public/PublicServices";
 import PublicCalculator from "../pages/public/PublicCalculator";
 import PublicAbout from "../pages/public/PublicAbout";
@@ -26,10 +26,17 @@ import PublicCareers from "../pages/public/PublicCareers";
 import PublicCourses from "../pages/public/PublicCourses";
 import PublicFaq from "../pages/public/PublicFaq";
 import PublicWarranty from "../pages/public/PublicWarranty";
-import PublicRequest from "../pages/public/PublicRequest";
+import UserPanelRequest from "../pages/public/UserPanelRequest";
+import UserPanelTrack from "../pages/public/UserPanelTrack";
 import PublicJoin from "../pages/public/PublicJoin";
-import PublicAccount from "../pages/public/PublicAccount";
 import PublicNotFound from "../pages/public/PublicNotFound";
+
+// ================= IMPORT USER PANEL PAGES =================
+import UserPanelLayout from "../component/public/UserPanelLayout";
+import UserPanelHome from "../pages/public/UserPanelHome";
+import UserPanelRequests from "../pages/public/UserPanelRequests";
+import UserPanelProforma from "../pages/public/UserPanelProforma";
+import UserPanelProfile from "../pages/public/UserPanelProfile";
 
 // ================= IMPORT DASHBOARD PAGES =================
 import CustomersList from "../pages/CustomersList";
@@ -51,18 +58,11 @@ import WarrantyPlans from "../pages/WarrantyPlans";
 import QrList from "../pages/QrList";
 import QrDetail from "../pages/QrDetail";
 import WarrantiesList from "../pages/WarrantiesList";
-import ServicesList from "../pages/ServicesList";
-import PagesList from "../pages/PagesList";
-import ArticlesList from "../pages/ArticlesList";
-import SiteNews from "../pages/SiteNews";
-import SiteSlider from "../pages/SiteSlider";
-import ContentForm from "../pages/ContentForm";
 import InvoicesList from "../pages/InvoicesList";
 import InvoiceForm from "../pages/InvoiceForm";
 import ReportTechnicians from "../pages/ReportTechnicians";
 import ReportFaults from "../pages/ReportFaults";
 import ActivityLog from "../pages/ActivityLog";
-import SettingsGeneral from "../pages/SettingsGeneral";
 import NotificationsSettings from "../pages/NotificationsSettings";
 import SettingsProfile from "../pages/SettingsProfile";
 
@@ -70,7 +70,7 @@ import Layout from "../pages/Layout";
 
 import usePermissions from "../hooks/usePermissions";
 import { MENU_ITEMS, DASH, firstPath } from "../utils/menu";
-import { isPanelAdmin } from "../services/apiService";
+import { isPanelAdmin, getSession } from "../services/apiService";
 
 function hasValidSession() {
   const user = getStoredUser();
@@ -79,18 +79,31 @@ function hasValidSession() {
   return ok;
 }
 
+/** session را از کلید مشترک apiService می‌خواند (نه از Login.js) */
+function currentSession() {
+  return getSession();
+}
+
+function RedirectKeepSearch({ to }) {
+  const { search } = useLocation();
+  return <Navigate to={`${to}${search}`} replace />;
+}
+
 function RequireAuth({ children }) {
   const location = useLocation();
-  if (!hasValidSession()) {
+  const session = currentSession();
+  if (!session?.token) {
     return <Navigate to="/login" replace state={{ from: location }} />;
   }
-  // مشتری، نصاب و هنرجو توکن دارند ولی اجازه‌ی ورود به پنل ندارند
-  if (!isPanelAdmin(getStoredUser()?.roles)) return <Navigate to="/account" replace />;
+  if (!isPanelAdmin(session.roles)) return <Navigate to="/my" replace />;
   return children;
 }
 
 function PublicOnly({ children }) {
-  if (hasValidSession()) return <Navigate to={isPanelAdmin(getStoredUser()?.roles) ? "/dashboard" : "/account"} replace />;
+  const session = currentSession();
+  if (session?.token) {
+    return <Navigate to={isPanelAdmin(session.roles) ? "/dashboard" : "/my"} replace />;
+  }
   return children;
 }
 
@@ -132,23 +145,16 @@ const STATIC_ROUTES = [
   { path: "products/qr", element: <QrList />, module: "qr" },
   { path: "products/qr/:id", element: <QrDetail />, module: "qr" },
   { path: "products/warranties", element: <WarrantiesList />, module: "warranty" },
-  { path: "services", element: <ServicesList />, module: "services" },
   { path: "registrations/workshops", element: <WorkshopsList />, module: "courses" },
   { path: "registrations/learners", element: <LearnersList />, module: "courses" },
   { path: "registrations/workshops/registrations", element: <Navigate to="/dashboard/registrations/learners" replace />, module: "courses" },
   { path: "registrations/resumes", element: <Navigate to="/dashboard/registrations/learners" replace />, module: "courses" },
-  { path: "site-content/pages", element: <PagesList />, module: "content" },
-  { path: "site-content/articles", element: <ArticlesList />, module: "content" },
-  { path: "site-content/news", element: <SiteNews />, module: "content" },
-  { path: "site-content/slider", element: <SiteSlider />, module: "content" },
-  { path: "site-content/:type/:id", element: <ContentForm />, module: "content", edit: true },
   { path: "finance", element: <InvoicesList />, module: "invoices" },
   { path: "finance/new", element: <InvoiceForm />, module: "invoices", edit: true },
   { path: "finance/:id", element: <InvoiceForm />, module: "invoices", edit: true },
   { path: "reports", element: <ReportTechnicians />, module: "reports" },
   { path: "reports/faults", element: <ReportFaults />, module: "reports" },
   { path: "reports/activity", element: <ActivityLog />, module: "activity" },
-  { path: "settings", element: <SettingsGeneral />, module: "settings" },
   { path: "settings/notifications", element: <NotificationsSettings />, module: "notifications" },
   { path: "settings/profile", element: <SettingsProfile />, module: "profile" },
 ];
@@ -182,6 +188,20 @@ const Routers = createBrowserRouter([
     element: <PublicOnly><Login /></PublicOnly>,
   },
 
+  // ================= USER PANEL ROUTES (/my) — قبل از سایت عمومی =================
+  {
+    path: "/my",
+    element: <UserPanelLayout />,
+    children: [
+      { index: true, element: <UserPanelHome /> },
+      { path: "requests", element: <UserPanelRequests /> },
+      { path: "profile", element: <UserPanelProfile /> },
+      { path: "request", element: <UserPanelRequest /> },
+      { path: "track", element: <UserPanelTrack /> },
+      { path: "proforma", element: <UserPanelProforma /> },
+    ],
+  },
+
   // ================= PUBLIC SITE ROUTES =================
   {
     path: "/",
@@ -189,7 +209,7 @@ const Routers = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: "products", element: <PublicProducts /> },
-      { path: "products/:id", element: <PublicSingleProduct /> }, // <-- مسیر جدید
+      { path: "products/:id", element: <PublicSingleProduct /> },
       { path: "services", element: <PublicServices /> },
       { path: "calculator", element: <PublicCalculator /> },
       { path: "about", element: <PublicAbout /> },
@@ -202,9 +222,11 @@ const Routers = createBrowserRouter([
       { path: "faq", element: <PublicFaq /> },
       { path: "warranty", element: <PublicWarranty /> },
       { path: "warranty/:code", element: <PublicWarranty /> },
-      { path: "request", element: <PublicRequest /> },
+      // ثبت و پیگیری درخواست حالا داخل پنل کاربری است؛ لینک‌های قدیمی هدایت می‌شوند
+      { path: "request", element: <RedirectKeepSearch to="/my/request" /> },
+      { path: "track", element: <RedirectKeepSearch to="/my/track" /> },
       { path: "join", element: <PublicJoin /> },
-      { path: "account", element: <PublicAccount /> },
+      { path: "account", element: <Navigate to="/my/profile" replace /> },
       { path: "*", element: <PublicNotFound /> },
     ],
   },
@@ -228,7 +250,6 @@ const Routers = createBrowserRouter([
       },
     ],
   },
-
 ]);
 
 export default Routers;

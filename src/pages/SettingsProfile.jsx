@@ -20,18 +20,71 @@ const METHODS = { password: "رمز عبور", otp: "کد پیامکی", reset: 
 const STATUS = { success: ["موفق", "success"], failed: ["ناموفق", "danger"], locked: ["قفل‌شده", "gold"], suspended: ["حساب معلق", "danger"] };
 const digits6 = (v) => toLatinDigits(v).replace(/\D/g, "").slice(0, 6);
 
-// تغییر شماره: کد به شماره‌ی فعلی ← شماره‌ی جدید و کد به شماره‌ی جدید ← تأیید
+// شمارنده‌ی معکوس برای «ارسال مجدد» (resend_after پاسخ API بر حسب ثانیه)
+function useCountdown() {
+  const [left, setLeft] = useState(0);
+  useEffect(() => {
+    if (left <= 0) return undefined;
+    const t = setTimeout(() => setLeft((n) => n - 1), 1000);
+    return () => clearTimeout(t);
+  }, [left]);
+  return [left, setLeft];
+}
+
+const codeOf = (e) => e?.data?.code;
+
+// تغییر شماره (طبق API): POST /auth/reauth/phone-code ← POST /auth/phone/send ← POST /auth/phone/verify
+// کد شماره‌ی فعلی (current_phone_code) + شماره‌ی جدید ← کد پیامک‌شده به شماره‌ی جدید ← تأیید
 function PhoneDialog({ onDone, onClose }) {
   const [step, setStep] = useState(0); // 0 ارسال کد شماره‌ی فعلی | 1 شماره‌ی جدید | 2 کد شماره‌ی جدید
   const [current, setCurrent] = useState("");
+  const [password, setPassword] = useState("");
+  const [byPassword, setByPassword] = useState(false); // تأیید هویت با رمز عبور به‌جای کد شماره‌ی فعلی
   const [phone, setPhone] = useState("");
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [curLeft, setCurLeft] = useCountdown();
+  const [newLeft, setNewLeft] = useCountdown();
 
   const go = async (fn) => {
     setBusy(true); setError("");
-    try { await fn(); } catch (e) { setError(apiErrorMessage(e)); } finally { setBusy(false); }
+    try { await fn(); } catch (e) { setError(apiErrorMessage(e)); return e; } finally { setBusy(false); }
+    return null;
+  };
+
+  const sendCurrent = () => go(async () => {
+    const r = await api.profile.sendCurrentPhoneCode();
+    setCurLeft(Number(r.resend_after) || 0);
+    setByPassword(false); setCurrent(""); setStep(1);
+  }).then((e) => {
+    // reauth_code_unavailable: ارسال کد به شماره‌ی فعلی برای این حساب ممکن نیست ← با رمز عبور تأیید شود
+    if (e && codeOf(e) === "reauth_code_unavailable") { setError(""); setByPassword(true); setStep(1); }
+  });
+
+  const credentials = () => (byPassword ? { password } : { current_phone_code: current });
+
+  const sendNew = () => go(async () => {
+    const p = normalizePhone(phone);
+    if (!/^09\d{9}$/.test(p)) throw new Error("شماره‌ی جدید را درست وارد کنید (مثلاً ۰۹۱۲۳۴۵۶۷۸۹).");
+    if (byPassword ? !password : current.length !== 6) throw new Error(byPassword ? "رمز عبور فعلی را وارد کنید." : "کد ۶ رقمی شماره‌ی فعلی را وارد کنید.");
+    const r = await api.profile.sendPhoneChange({ phone: p, ...credentials() });
+    setPhone(p); setCode(""); setNewLeft(Number(r.resend_after) || 0); setStep(2);
+  }).then((e) => {
+    // کد شماره‌ی فعلی نامعتبر/منقضی: همین‌جا بماند تا کد را اصلاح یا دوباره درخواست کند
+    if (e && codeOf(e) === "otp_invalid") setCurrent("");
+    if (e && codeOf(e) === "password_incorrect") setPassword("");
+  });
+
+  const verify = async () => {
+    const e = await go(async () => {
+      if (code.length !== 6) throw new Error("کد ۶ رقمی را وارد کنید.");
+      onDone(await api.profile.verifyPhoneChange({ phone, code }));
+    });
+    if (!e) return;
+    const c = codeOf(e);
+    if (c === "phone_unavailable") setStep(1);                 // شماره‌ی دیگری انتخاب شود
+    else if (c === "otp_too_many_attempts") setCode("");       // باید کد جدید گرفت
   };
 
   const titles = ["ارسال کد به شماره‌ی فعلی", "شماره‌ی جدید", "تأیید شماره‌ی جدید"];
@@ -39,37 +92,49 @@ function PhoneDialog({ onDone, onClose }) {
     <Modal title={`تغییر شماره موبایل • ${tofa(step + 1)} از ۳`} onClose={onClose} size="sm">
       <div className="modalform">
         <h3 className="subhead">{titles[step]}</h3>
-        {step === 0 && <p className="muted">برای اطمینان، اول یک کد به شماره‌ی فعلی‌تان پیامک می‌شود.</p>}
+        {step === 0 && <p className="muted">برای اطمینان، اول یک کد ۶ رقمی به شماره‌ی فعلی‌تان پیامک می‌شود.</p>}
+        {step === 0 && <button type="button" className="btnsecondary btnxs" disabled={busy} onClick={() => { setByPassword(true); setStep(1); setError(""); }}>تأیید با رمز عبور</button>}
         {step === 1 && (
-          <FormFields
-            fields={[
-              { key: "current", label: "کد پیامک‌شده به شماره‌ی فعلی", type: "tel", required: true },
-              { key: "phone", label: "شماره‌ی جدید", type: "tel", required: true },
-            ]}
-            values={{ current, phone }}
-            onChange={(k, v) => (k === "current" ? setCurrent(digits6(v)) : setPhone(v))}
-          />
+          <>
+            {byPassword && <p className="muted">تأیید با کد پیامکی برای این حساب ممکن نیست؛ برای اطمینان رمز عبور فعلی‌تان را وارد کنید.</p>}
+            <FormFields
+              fields={[
+                byPassword
+                  ? { key: "password", label: "رمز عبور فعلی", type: "password", required: true }
+                  : { key: "current", label: "کد پیامک‌شده به شماره‌ی فعلی", type: "tel", required: true },
+                { key: "phone", label: "شماره‌ی جدید", type: "tel", required: true },
+              ]}
+              values={{ current, password, phone }}
+              onChange={(k, v) => (k === "current" ? setCurrent(digits6(v)) : k === "password" ? setPassword(v) : setPhone(v))}
+            />
+            {byPassword ? (
+              <button type="button" className="btnsecondary btnxs" disabled={busy} onClick={sendCurrent}>تلاش دوباره با کد پیامکی</button>
+            ) : (
+              <button type="button" className="btnsecondary btnxs" disabled={busy || curLeft > 0} onClick={sendCurrent}>
+                {curLeft > 0 ? `ارسال مجدد کد شماره‌ی فعلی (${tofa(curLeft)} ثانیه)` : "ارسال مجدد کد شماره‌ی فعلی"}
+              </button>
+            )}
+          </>
         )}
-        {step === 2 && <FormFields fields={[{ key: "code", label: "کد پیامک‌شده به شماره‌ی جدید", type: "tel", required: true }]} values={{ code }} onChange={(k, v) => setCode(digits6(v))} />}
+        {step === 2 && (
+          <>
+            <p className="muted">کد ۶ رقمی به شماره‌ی <bdi dir="ltr">{toFaDigits(phone)}</bdi> پیامک شد.</p>
+            <FormFields fields={[{ key: "code", label: "کد پیامک‌شده به شماره‌ی جدید", type: "tel", required: true }]} values={{ code }} onChange={(k, v) => setCode(digits6(v))} />
+            <button type="button" className="btnsecondary btnxs" disabled={busy || newLeft > 0} onClick={() => go(async () => {
+              const r = await api.profile.sendPhoneChange({ phone, ...credentials() });
+              setNewLeft(Number(r.resend_after) || 0); setCode("");
+            }).then((e) => { if (e && ["otp_invalid", "password_incorrect"].includes(codeOf(e))) { setStep(1); setCurrent(""); setPassword(""); } })}>
+              {newLeft > 0 ? `ارسال مجدد کد (${tofa(newLeft)} ثانیه)` : "ارسال مجدد کد"}
+            </button>
+          </>
+        )}
         {error && <p className="formerror" role="alert">{error}</p>}
         <footer className="modalfoot">
           <button type="button" className="btnsecondary" onClick={onClose}>انصراف</button>
-          {step === 0 && <button type="button" className="btnprimary" disabled={busy} onClick={() => go(async () => { await api.profile.sendCurrentPhoneCode(); setStep(1); })}>ارسال کد</button>}
-          {step === 1 && (
-            <button type="button" className="btnprimary" disabled={busy} onClick={() => go(async () => {
-              const p = normalizePhone(phone);
-              if (!/^09\d{9}$/.test(p) || current.length !== 6) throw new Error("کد ۶ رقمی و شماره‌ی جدید را درست وارد کنید.");
-              await api.profile.sendPhoneChange({ phone: p, current_phone_code: current });
-              setPhone(p); setStep(2);
-            })}>ارسال کد به شماره‌ی جدید</button>
-          )}
-          {step === 2 && (
-            <button type="button" className="btnprimary" disabled={busy} onClick={() => go(async () => {
-              if (code.length !== 6) throw new Error("کد ۶ رقمی را وارد کنید.");
-              const u = await api.profile.verifyPhoneChange({ phone, code });
-              onDone(u);
-            })}>تأیید و ذخیره</button>
-          )}
+          {step === 2 && <button type="button" className="btnsecondary" disabled={busy} onClick={() => { setStep(1); setError(""); }}>ویرایش شماره</button>}
+          {step === 0 && <button type="button" className="btnprimary" disabled={busy} onClick={sendCurrent}>ارسال کد</button>}
+          {step === 1 && <button type="button" className="btnprimary" disabled={busy} onClick={sendNew}>ارسال کد به شماره‌ی جدید</button>}
+          {step === 2 && <button type="button" className="btnprimary" disabled={busy} onClick={verify}>تأیید و ذخیره</button>}
         </footer>
       </div>
     </Modal>
@@ -233,7 +298,7 @@ const SettingsProfile = () => {
       {dialog === "phone" && (
         <PhoneDialog
           onClose={() => setDialog(null)}
-          onDone={(u) => { setUser(u); syncSession(u); setDialog(null); toast.success("شماره‌ی جدید تأیید شد؛ بقیه‌ی نشست‌ها بسته شدند"); logActivity("update", "تغییر شماره موبایل"); }}
+          onDone={(u) => { setUser(u); syncSession(u); setDialog(null); loadAll(); setHistPage(1); toast.success("شماره‌ی جدید تأیید شد؛ بقیه‌ی نشست‌ها بسته شدند"); logActivity("update", "تغییر شماره موبایل"); }}
         />
       )}
       {dialog === "delete" && (

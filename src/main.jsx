@@ -9,6 +9,7 @@ import { ToastProvider } from "./component/ToastContext";
 import { DataProvider } from "./component/Context";
 
 import "./assets/style/style.css";
+import "./assets/style/selects.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

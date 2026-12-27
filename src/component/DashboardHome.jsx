@@ -11,7 +11,8 @@ import usePermissions from "../hooks/usePermissions";
 import { useStore } from "../services/store";
 import { PRIORITY } from "../services/constants";
 import { dashboardStats, requestSeries } from "../services/stats";
-import { warrantyInfo } from "../utils/warranty";
+import useInstallations from "../hooks/useInstallations";
+import { productWarranties } from "../utils/warranty";
 import { todayFa, toFaDigits, tofa } from "../utils/format";
 
 // آمار درخواست‌ها، تکنسین‌ها و مشتریان (پیوست قرارداد، داشبورد آماری)
@@ -28,7 +29,7 @@ const DashboardHome = ({ stats: apiTotals, range, error, onRangeChange, onRetry 
   const { access, edit } = usePermissions();
   // همه‌ی آمار از داده‌ی زنده‌ی پنل محاسبه می‌شود؛ با هر تغییر خودکار به‌روز می‌شود
   const missions = useStore((s) => s.missions);
-  const qrs = useStore((s) => s.qr);
+  const { items: installations } = useInstallations({ enabled: access("warranty") });
   const live = dashboardStats({ missions });
   // مشتریان و تکنسین‌ها از API: در حال دریافت = اسکلت، خطا/نبود دسترسی = «—»
   const total = (k) => (apiTotals == null ? null : apiTotals[k] ?? "—");
@@ -41,8 +42,8 @@ const DashboardHome = ({ stats: apiTotals, range, error, onRangeChange, onRetry 
     .slice(0, 4);
 
   // گارانتی‌هایی که در ۳۰ روز آینده تمام می‌شوند
-  const expiring = qrs.map((q) => ({ ...q, w: warrantyInfo(q.installedAt, q.warrantyMonths) }))
-    .filter((q) => q.active && q.w.status === "expiring")
+  const expiring = productWarranties(installations)
+    .filter((x) => x.qrStatus !== "deactivated" && x.w.status === "expiring")
     .sort((a, b) => a.w.days - b.w.days)
     .slice(0, 4);
 
@@ -128,7 +129,7 @@ const DashboardHome = ({ stats: apiTotals, range, error, onRangeChange, onRetry 
                         <span className="muted">{q.customer}</span>
                       </div>
                       <Badge tone="gold">{tofa(q.w.days)} روز</Badge>
-                      <Link to={`/dashboard/products/qr/${q.id}`} className="btnicon" aria-label="پرونده محصول" title="پرونده محصول">
+                      <Link to={`/dashboard/products/installations/${q.installationId}`} className="btnicon" aria-label="پرونده نصب" title="پرونده نصب">
                         <LuArrowLeft />
                       </Link>
                     </li>

@@ -58,8 +58,14 @@ import WarrantyPlans from "../pages/WarrantyPlans";
 import QrList from "../pages/QrList";
 import QrDetail from "../pages/QrDetail";
 import WarrantiesList from "../pages/WarrantiesList";
+import PeriodicServices from "../pages/PeriodicServices";
 import InvoicesList from "../pages/InvoicesList";
 import InvoiceForm from "../pages/InvoiceForm";
+import InvoiceDetail from "../pages/InvoiceDetail";
+import InstallationsList from "../pages/InstallationsList";
+import InstallationForm from "../pages/InstallationForm";
+import InstallationDetail from "../pages/InstallationDetail";
+import InstallationRequests from "../pages/InstallationRequests";
 import ReportTechnicians from "../pages/ReportTechnicians";
 import ReportFaults from "../pages/ReportFaults";
 import ActivityLog from "../pages/ActivityLog";
@@ -144,6 +150,11 @@ const STATIC_ROUTES = [
   { path: "products/:id", element: <ProductDetail />, module: "products" },
   { path: "products/qr", element: <QrList />, module: "qr" },
   { path: "products/qr/:id", element: <QrDetail />, module: "qr" },
+  { path: "products/installations", element: <InstallationsList />, module: "qr" },
+  { path: "products/installations/new", element: <InstallationForm />, module: "qr", edit: true },
+  { path: "products/installations/:id", element: <InstallationDetail />, module: "qr" },
+  { path: "missions/installation-requests", element: <InstallationRequests />, module: "missions" },
+  { path: "products/services", element: <PeriodicServices />, module: "warranty" },
   { path: "products/warranties", element: <WarrantiesList />, module: "warranty" },
   { path: "registrations/workshops", element: <WorkshopsList />, module: "courses" },
   { path: "registrations/learners", element: <LearnersList />, module: "courses" },
@@ -151,7 +162,7 @@ const STATIC_ROUTES = [
   { path: "registrations/resumes", element: <Navigate to="/dashboard/registrations/learners" replace />, module: "courses" },
   { path: "finance", element: <InvoicesList />, module: "invoices" },
   { path: "finance/new", element: <InvoiceForm />, module: "invoices", edit: true },
-  { path: "finance/:id", element: <InvoiceForm />, module: "invoices", edit: true },
+  { path: "finance/:id", element: <InvoiceDetail />, module: "invoices" },
   { path: "reports", element: <ReportTechnicians />, module: "reports" },
   { path: "reports/faults", element: <ReportFaults />, module: "reports" },
   { path: "reports/activity", element: <ActivityLog />, module: "activity" },
@@ -222,6 +233,7 @@ const Routers = createBrowserRouter([
       { path: "faq", element: <PublicFaq /> },
       { path: "warranty", element: <PublicWarranty /> },
       { path: "warranty/:code", element: <PublicWarranty /> },
+      { path: "qr/:code", element: <PublicWarranty /> },
       // ثبت و پیگیری درخواست حالا داخل پنل کاربری است؛ لینک‌های قدیمی هدایت می‌شوند
       { path: "request", element: <RedirectKeepSearch to="/my/request" /> },
       { path: "track", element: <RedirectKeepSearch to="/my/track" /> },

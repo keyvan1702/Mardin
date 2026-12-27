@@ -35,6 +35,7 @@ export const MENU_ITEMS = [
       { key: "missions-active", label: "فهرست درخواست‌ها", path: DASH + "/missions", end: true, icon: LuClipboardList },
       { key: "missions-new", label: "ثبت درخواست", path: DASH + "/missions/new", icon: LuFilePlus, needsEdit: true },
       { key: "missions-assign", label: "تخصیص به تکنسین", path: DASH + "/missions/assign", icon: LuUserRound, needsEdit: true },
+      { key: "missions-installations", label: "درخواست‌های نصب", path: DASH + "/missions/installation-requests", icon: LuWrench },
       { key: "missions-history", label: "تاریخچه", path: DASH + "/missions/history", icon: LuHistory },
     ],
   },
@@ -44,9 +45,11 @@ export const MENU_ITEMS = [
     children: [
       { key: "products-list", label: "فهرست محصولات", path: DASH + "/products", end: true, icon: LuList, module: "products" },
       { key: "products-categories", label: "دسته‌بندی‌ها", path: DASH + "/products/categories", icon: LuTags, module: "products" },
-      { key: "products-qr", label: "QR کد و پرونده محصول", path: DASH + "/products/qr", icon: LuQrCode, module: "qr" },
+      { key: "products-qr", label: "کدهای QR", path: DASH + "/products/qr", icon: LuQrCode, module: "qr" },
+      { key: "products-installations", label: "پرونده‌های نصب", path: DASH + "/products/installations", icon: LuClipboardList, module: "qr" },
       { key: "products-warranty-plans", label: "پلن‌های گارانتی", path: DASH + "/products/warranty-plans", icon: LuShieldCheck, module: "warranty" },
-      { key: "products-warranties", label: "گارانتی و سرویس", path: DASH + "/products/warranties", icon: LuBadgeCheck, module: "warranty" },
+      { key: "products-warranties", label: "گارانتی محصولات", path: DASH + "/products/warranties", icon: LuBadgeCheck, module: "warranty" },
+      { key: "products-services", label: "سرویس دوره‌ای", path: DASH + "/products/services", icon: LuWrench, module: "warranty" },
     ],
   },
 

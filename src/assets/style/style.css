@@ -4111,3 +4111,49 @@ button.personlink {
 .imagemain { position: absolute; top: 8px; inset-inline-start: 8px; padding: 2px 8px; border-radius: 999px; background: var(--gold-bg); color: var(--gold-fg); font-size: 0.75rem; }
 .imagebar { display: flex; justify-content: center; gap: 4px; padding: 6px; border-top: 1px solid var(--border); }
 .imgempty { display: flex; align-items: center; gap: 8px; }
+
+/* چاپ برچسب QR */
+.qrprint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+@media print {
+  body:has(.qrprint) .qrprint,
+  body:has(.qrprint) .qrprint * {
+    visibility: visible;
+  }
+  body:has(.qrprint) * {
+    visibility: hidden;
+  }
+  body:has(.qrprint) .qrprint {
+    position: fixed;
+    inset: 0 0 auto;
+    padding: 16px;
+    background: #fff;
+    color: #000;
+  }
+}
+
+.itemrow-install {
+  grid-template-columns: minmax(0, 1.6fr) 110px minmax(0, 1.4fr) 40px;
+}
+
+.detailactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 720px) {
+  .itemrow-install {
+    grid-template-columns: 1fr;
+  }
+}
+
+.picklist {
+  max-height: 46vh;
+  overflow-y: auto;
+}

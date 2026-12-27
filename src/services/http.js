@@ -77,6 +77,8 @@ const CODE_MESSAGES = {
   product_image_limit: "هر محصول حداکثر ۸ تصویر دارد.",
   product_image_delete_failed: "حذف فایل تصویر انجام نشد؛ دوباره تلاش کنید.",
   too_many_requests: "تعداد درخواست‌ها زیاد است؛ کمی بعد دوباره تلاش کنید.",
+  invoice_status_transition_invalid: "در وضعیت فعلی فاکتور این کار ممکن نیست.",
+  qr_code_not_available: "این کد QR آزاد نیست؛ کد دیگری انتخاب کنید.",
   forbidden: "دسترسی لازم برای این کار را ندارید.",
   not_found: "مورد پیدا نشد.",
 };

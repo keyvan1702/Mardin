@@ -1,7 +1,6 @@
 import { db, getState } from "./store";
 import { getSession } from "./apiService";
 import { jalaliYear, nowISO } from "../utils/format";
-import { daysFromNow } from "../utils/warranty";
 
 /**
  * منطق کسب‌وکار پنل: هر تابع داده را تغییر می‌دهد، لاگ فعالیت می‌نویسد و در صورت نیاز اعلان می‌فرستد.
@@ -183,71 +182,6 @@ export const missionsApi = {
     const m = db.get("missions", id);
     db.remove("missions", id);
     logActivity("delete", "حذف درخواست", m.tracking);
-  },
-};
-
-/* ───────── QR کد و پرونده محصول ───────── */
-const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-const part = () => Array.from({ length: 4 }, () => ALPHABET[Math.floor(Math.random() * ALPHABET.length)]).join("");
-
-export const qrApi = {
-  create(data) {
-    let code = `MR-${part()}-${part()}`;
-    while (db.all("qr").some((q) => q.code === code)) code = `MR-${part()}-${part()}`;
-    const row = db.insert("qr", { ...data, code, active: true, repairs: [] });
-    logActivity("create", "تولید QR جدید", code);
-    return row;
-  },
-  toggle(id) {
-    const q = db.get("qr", id);
-    db.update("qr", id, { active: !q.active });
-    logActivity("update", q.active ? "غیرفعال‌سازی QR" : "فعال‌سازی QR", q.code);
-  },
-  addRepair(id, repair) {
-    const q = db.get("qr", id);
-    db.update("qr", id, { repairs: [...q.repairs, repair] });
-    logActivity("update", "ثبت سابقه‌ی تعمیر", `${q.code} • ${repair.title}`);
-  },
-  remove(id) {
-    const q = db.get("qr", id);
-    db.remove("qr", id);
-    logActivity("delete", "حذف QR", q.code);
-  },
-};
-
-/* ───────── فاکتور و پرداخت ───────── */
-const nextInvoiceNumber = (type) => {
-  const prefix = type === "invoice" ? "INV" : "PRO";
-  const max = db.all("invoices").filter((i) => i.number.startsWith(prefix)).reduce((m, i) => Math.max(m, Number(i.number.match(/(\d+)$/)?.[1] || 0)), 0);
-  return `${prefix}-${jalaliYear()}-${String(max + 1).padStart(4, "0")}`;
-};
-
-export const invoicesApi = {
-  create(data) {
-    const row = db.insert("invoices", { ...data, number: nextInvoiceNumber(data.type), date: daysFromNow(0), linkSent: false });
-    logActivity("create", "ثبت فاکتور", row.number);
-    return row;
-  },
-  update(id, data) {
-    const old = db.get("invoices", id);
-    const row = db.update("invoices", id, { ...data, number: old.type === data.type ? old.number : nextInvoiceNumber(data.type) });
-    logActivity("update", "ویرایش فاکتور", row.number);
-    return row;
-  },
-  setPayment(id, payment) {
-    const inv = db.get("invoices", id);
-    db.update("invoices", id, { payment });
-    logActivity("update", "تغییر وضعیت پرداخت", `${inv.number} ← ${payment === "paid" ? "پرداخت‌شده" : payment === "cancelled" ? "لغوشده" : "در انتظار"}`);
-  },
-  sendLink(id) {
-    const inv = db.get("invoices", id);
-    db.update("invoices", id, { linkSent: true });
-    logActivity("update", "ارسال لینک فاکتور", inv.number);
-  },
-  remove(id) {
-    const inv = db.get("invoices", id);
-    db.remove("invoices", id);
-    logActivity("delete", "حذف فاکتور", inv.number);
   },
 };
 

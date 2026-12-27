@@ -1,8 +1,7 @@
 import { db } from "./store";
-import { specsToText } from "./apiService";
+import { specsToText, api, getSession } from "./apiService";
 import { request } from "./http";
 import { nowISO } from "../utils/format";
-import { warrantyInfo, nextService } from "../utils/warranty";
 import {
   CATEGORIES, PRODUCTS, POSTS, PORTFOLIO, JOBS, COURSES, FAQS, DEFAULT_LOCATION,
 } from "../data/siteContent";
@@ -13,7 +12,8 @@ import {
  * وضعیت اتصال به API (طبق api.json):
  *  ✔ ورود و ثبت‌نام ... /auth/otp/* و پروفایل ← services/apiService.js (api.auth / api.profile)
  *  ✔ محصولات و دسته‌ها .. /catalog/* (عمومی)؛ فقط اگر سرور پاسخ ندهد نمونه‌ی ثابت
- *  ✘ مقاله، نمونه‌کار، فرصت شغلی، دوره، پیام تماس، درخواست خدمات، استعلام گارانتی: endpoint ندارند
+ *  ✘ مقاله، نمونه‌کار، فرصت شغلی، دوره، پیام تماس، درخواست خدمات: endpoint ندارند
+ *  ✔ استعلام گارانتی با QR ← /qr/{code} و /customer/installations/{code}
  *
  * هرجا endpoint نیست، همین‌جا یک جایگزین موقت (داده‌ی ثابت یا حافظه‌ی محلی پنل) است.
  */
@@ -176,18 +176,19 @@ export function myInquiries(userId) {
     });
 }
 
-/* ───────── استعلام گارانتی با کد QR (جایگزین موقت: داده‌ی QR پنل) ───────── */
-const maskName = (n = "") => { const [first = "", ...rest] = n.trim().split(/\s+/); return rest.length ? `${first} ${rest.map((r) => `${r[0]}.`).join(" ")}` : first; };
-export function lookupWarranty(code) {
-  const c = String(code || "").trim().toUpperCase();
+/* ───────── استعلام گارانتی با کد QR (GET /qr/{code} و پرونده‌ی مشتری) ───────── */
+// → { code, state: registered, file } ؛ file = null یعنی باید وارد شد یا پرونده مال این حساب نیست
+export async function lookupWarranty(code) {
+  const c = String(code || "").trim();
   if (!c) throw new Error("کد محصول را وارد کنید.");
-  const q = db.all("qr").find((x) => x.code.toUpperCase() === c);
-  if (!q) throw new Error("محصولی با این کد پیدا نشد؛ کد روی برچسب محصول را دوباره بررسی کنید.");
-  const w = warrantyInfo(q.installedAt, q.warrantyMonths);
-  return {
-    code: q.code, product: q.product, category: q.category, installedAt: q.installedAt, customer: maskName(q.customer),
-    warrantyMonths: q.warrantyMonths, serviceEvery: q.serviceEvery, active: q.active,
-    end: w.end, daysLeft: w.days, status: w.status, nextService: nextService(q.installedAt, q.serviceEvery),
-    repairs: (q.repairs || []).length,
-  };
+  const scan = await api.qrCodes.lookup(c);
+  if (scan?.state !== "registered") throw new Error("پرونده‌ای برای این کد ثبت نشده است؛ کد روی برچسب محصول را دوباره بررسی کنید.");
+  const session = getSession();
+  if (!session?.token) return { code: c, file: null, loggedIn: false };
+  try {
+    return { code: c, file: await api.customerArea.installation(c), loggedIn: true };
+  } catch (e) {
+    if ([403, 404].includes(e.status)) return { code: c, file: null, loggedIn: true };
+    throw e;
+  }
 }

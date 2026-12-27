@@ -5,7 +5,8 @@ import { requestSeries } from "./stats";
 /**
  * لایه‌ی سرویس: ارتباط با Mardin API (ورود با OTP، پروفایل، کاربران، مشتریان، نیروی کار،
  * دسته‌بندی‌ها، محصولات و پلن‌های گارانتی).
- * بخش‌های دیگر پنل (درخواست‌ها، QR، فاکتور و…) هنوز endpoint ندارند و از services/store.js می‌آیند.
+ * فاکتور، QR، پرونده نصب و گارانتی هم به API وصل‌اند؛ درخواست‌های خدمات، ورکشاپ‌ها و اعلان‌ها
+ * هنوز endpoint ندارند و از services/store.js می‌آیند.
  */
 export { ApiError };
 export const AUTH_KEY = "mardin_auth";
@@ -205,7 +206,7 @@ function sessionFrom(d) {
 
 /* ───────── دسته‌بندی، پلن گارانتی و محصول ───────── */
 export const PRODUCT_UNITS = { piece: "عدد", square_meter: "متر مربع", meter: "متر" };
-export const WARRANTY_TYPES = { product: "گارانتی محصول", installation: "گارانتی نصب" };
+export const WARRANTY_TYPES = { product: "گارانتی محصول", installation: "سرویس دوره‌ای" }; // نوع installation در API همان پلن سرویس دوره‌ای است
 export const PRICE_TYPES = { fixed: "مبلغ ثابت (تومان)", percent: "درصد قیمت محصول" };
 
 export function normalizeCategory(raw = {}) {
@@ -292,6 +293,10 @@ export function normalizeProduct(raw = {}) {
 const get = (path, params) => request("GET", path, { params }).then((r) => r.data);
 const post = (path, body) => request("POST", path, { body }).then((r) => r.data);
 const paged = (path, params) => request("GET", path, { params }).then((r) => ({ items: rows(r), meta: pageMeta(r, params?.per_page) }));
+
+// خبر دادن به کش‌ها وقتی پلن‌های یک محصول عوض می‌شود
+const planListeners = new Set();
+export const onProductPlansChange = (fn) => planListeners.add(fn);
 
 /* ───────── API ───────── */
 export const api = {
@@ -456,7 +461,10 @@ export const api = {
     reorderImages: (id, imageIds) => request("PATCH", `/admin/products/${id}/images/reorder`, { body: { image_ids: imageIds } }).then((r) => rows(r).map(normalizeProductImage)),
     deleteImage: (id, imageId) => request("DELETE", `/admin/products/${id}/images/${imageId}`),
     // جایگزینی کامل پلن‌ها؛ items: [{ warranty_plan_id, price_type: fixed|percent, price_value }]
-    setWarrantyPlans: (id, items) => request("PUT", `/admin/products/${id}/warranty-plans`, { body: { items } }).then((r) => normalizeProduct(r.data)),
+    setWarrantyPlans: (id, items) => request("PUT", `/admin/products/${id}/warranty-plans`, { body: { items } }).then((r) => {
+      planListeners.forEach((fn) => fn(Number(id)));
+      return normalizeProduct(r.data);
+    }),
   },
 
   /* نیروی کار (workforce): نصاب‌ها و هنرجوها یک مدل‌اند و فقط مسیر فرق دارد */
@@ -531,7 +539,7 @@ export const api = {
     addPart: (id, body) => post(`/workforce/missions/${id}/parts`, body),
   },
 
-  /* ─── این دو تا هنوز از حافظه‌ی محلی می‌آیند (API ندارند) ─── */
+  /* ─── آمار داشبورد؛ سری درخواست‌ها هنوز محلی است ─── */
   async getDashboardStats() {
     // تعداد مشتریان و نصابان از API؛ اگر دسترسی نبود null
     const safe = (p) => p.catch(() => null);

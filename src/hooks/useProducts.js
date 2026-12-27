@@ -9,7 +9,7 @@ import { api } from "../services/apiService";
 export default function useProducts() {
   const { items, loading, error } = useApiList(api.products.list, { is_active: 1, per_page: 100 });
   const products = useMemo(
-    () => items.map((p) => ({ id: p.id, name: p.name, category: p.categoryName, price: p.price, stock: p.stock })),
+    () => items.map((p) => ({ id: p.id, name: p.name, category: p.categoryName, price: p.price, stock: p.stock, unit: p.unit })),
     [items],
   );
   return { products, loading, error };

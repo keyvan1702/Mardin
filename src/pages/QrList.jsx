@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import PageHeader from "../component/ui/PageHeader";
 import SearchBox from "../component/ui/SearchBox";
 import FilterTabs from "../component/ui/FilterTabs";
@@ -12,13 +13,9 @@ import { useToast } from "../component/ToastContext";
 import useApiList from "../hooks/useApiList";
 import useDebounced from "../hooks/useDebounced";
 import { api, apiErrorMessage } from "../services/apiService";
+import { QR_STATUS as STATUS } from "../services/labels";
 import { fmtDate, tofa } from "../utils/format";
 
-const STATUS = {
-  unused: { label: "استفاده‌نشده", tone: "info" },
-  assigned: { label: "تخصیص‌یافته", tone: "success" },
-  deactivated: { label: "غیرفعال", tone: "slate" },
-};
 const fields = [
   { key: "count", label: "تعداد", type: "number", required: true, default: "1", min: 1 },
   { key: "batch_label", label: "برچسب دسته", type: "text" },
@@ -45,7 +42,7 @@ const QrList = () => {
   };
 
   const columns = [
-    { key: "code", header: "کد", render: (r) => <div className="qrcell"><QrPreview code={r.code} size={44} inactive={r.status === "deactivated"} /><span dir="ltr">{r.code}</span></div> },
+    { key: "code", header: "کد", render: (r) => <div className="qrcell"><QrPreview code={r.code} url={r.url} size={44} inactive={r.status === "deactivated"} /><Link to={`/dashboard/products/qr/${r.id}`} className="textlink" dir="ltr">{r.code}</Link></div> },
     { key: "batch_label", header: "دسته", render: (r) => r.batch_label || "—" },
     { key: "created_at", header: "تاریخ تولید", render: (r) => (r.created_at ? fmtDate(r.created_at) : "—") },
     { key: "status", header: "وضعیت", render: (r) => <Badge tone={STATUS[r.status]?.tone}>{STATUS[r.status]?.label || r.status}</Badge> },

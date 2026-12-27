@@ -15,6 +15,8 @@ import usePermissions from "../hooks/usePermissions";
 import useApiList from "../hooks/useApiList";
 import useDebounced from "../hooks/useDebounced";
 import useCategories from "../hooks/useCategories";
+import useProductWarranties from "../hooks/useProductWarranties";
+import PlanChips from "../component/ui/PlanChips";
 import { api, PRODUCT_UNITS } from "../services/apiService";
 import { logActivity } from "../services/actions";
 import { productFields, productToRow, productPayload, stockState, STOCK_STATE } from "./productForm";
@@ -46,6 +48,7 @@ const ProductsList = () => {
   };
   const { items: rows, meta, loading, error, reload } = useApiList(api.products.list, params);
 
+  const { plans } = useProductWarranties(rows.map((p) => p.id));
   const categoryOptions = useMemo(() => cats.filter((c) => c.isActive).map((c) => ({ value: String(c.id), label: c.path })), [cats]);
   const fields = useMemo(() => productFields(categoryOptions), [categoryOptions]);
   const change = (fn) => (v) => { fn(v); setPage(1); };
@@ -67,6 +70,7 @@ const ProductsList = () => {
     },
     { key: "category", header: "دسته", render: (p) => p.categoryName || <span className="muted">—</span> },
     { key: "price", header: "قیمت", render: (p) => `${tofa(p.price)} تومان` },
+    { key: "warranty", header: "گارانتی", render: (p) => <PlanChips plans={plans[p.id]} /> },
     { key: "stock", header: "موجودی", render: (p) => `${tofa(p.stock)} ${PRODUCT_UNITS[p.unit] || ""}` },
     {
       key: "status", header: "وضعیت",

@@ -1,0 +1,90 @@
+/*
+ * ظاهر همه‌ی selectها و فهرست بازشونده‌شان (پنل و سایت).
+ * با appearance: base-select (کروم و اج ۱۳۵ به بالا)؛ مرورگرهای دیگر همان select قبلی را نشان می‌دهند.
+ */
+@supports (appearance: base-select) {
+  select,
+  select::picker(select) {
+    appearance: base-select !important;
+  }
+
+  select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    background-image: none !important; /* فلش‌های قبلی؛ فلش جدید ::picker-icon است */
+    cursor: pointer;
+  }
+
+  select:disabled { cursor: not-allowed; }
+  .fieldbox select { align-self: stretch; padding: 0; min-height: 0; }
+  select:focus-visible { outline: 2px solid var(--primary, #fbcd0b); outline-offset: 2px; }
+  .fieldbox select:focus-visible { outline: 0; } /* حلقه‌ی فوکوس را خود fieldbox دارد */
+
+  select::picker-icon {
+    content: "";
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-inline-start: auto;
+    background: currentColor;
+    opacity: 0.55;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: rotate 0.2s ease;
+  }
+  select:open::picker-icon { rotate: 180deg; opacity: 1; }
+
+  select::picker(select) {
+    min-width: max(anchor-size(width), 180px);
+    max-height: min(320px, 60vh);
+    margin-block: 6px;
+    padding: 6px;
+    overflow-y: auto;
+    border: 1px solid var(--border, #e4e1d9);
+    border-radius: 16px;
+    background: var(--surface, #fff);
+    color: var(--text, #25282b);
+    box-shadow: 0 18px 40px -12px rgba(16, 18, 20, 0.28), 0 4px 12px rgba(16, 18, 20, 0.08);
+    scrollbar-width: thin;
+    opacity: 0;
+    translate: 0 -6px;
+    transition: opacity 0.16s ease, translate 0.16s ease, overlay 0.16s allow-discrete, display 0.16s allow-discrete;
+  }
+  select:open::picker(select) { opacity: 1; translate: 0 0; }
+  @starting-style {
+    select:open::picker(select) { opacity: 0; translate: 0 -6px; }
+  }
+
+  select option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text, #25282b);
+    font-size: 14px;
+    cursor: pointer;
+    outline: 0;
+  }
+  select option + option { margin-top: 2px; }
+  select option:hover,
+  select option:focus-visible { background: var(--surface-3, #f2f0ea); }
+  select option:checked {
+    background: var(--primary-soft, #fef3c4);
+    color: var(--primary-ink, #6b5600);
+    font-weight: 700;
+  }
+  select option::checkmark { content: "✓"; order: 1; font-weight: 800; }
+  select option:disabled { opacity: 0.45; cursor: default; }
+  select option[value=""] { color: var(--text-muted, #858993); }
+
+  @media (prefers-reduced-motion: reduce) {
+    select::picker(select),
+    select::picker-icon { transition: none; }
+  }
+}

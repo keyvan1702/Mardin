@@ -1,131 +1,81 @@
 import React, { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
-import { LuArrowRight, LuPrinter, LuPower, LuShieldCheck, LuWrench, LuLock, LuPlus, LuTrash2 } from "react-icons/lu";
+import { Link, useParams } from "react-router-dom";
+import { LuArrowRight, LuPower, LuFilePlus } from "react-icons/lu";
 import PageHeader from "../component/ui/PageHeader";
 import Panel from "../component/ui/Panel";
 import InfoGrid from "../component/ui/InfoGrid";
-import QrPreview from "../component/ui/QrPreview";
-import Badge from "../component/table/Badge";
-import FormDialog from "../component/crud/FormDialog";
+import QrCard from "../component/ui/QrCard";
 import ConfirmDialog from "../component/crud/ConfirmDialog";
+import AttachQrDialog from "../component/AttachQrDialog";
 import { useToast } from "../component/ToastContext";
 import usePermissions from "../hooks/usePermissions";
-import { useCollection } from "../services/store";
-import useInstallers from "../hooks/useInstallers";
-import { qrApi } from "../services/actions";
-import { WARRANTY_EXCLUSIONS } from "../services/constants";
-import { WARRANTY_STATUS, nextService, warrantyInfo } from "../utils/warranty";
-import { fmtDate, tofa } from "../utils/format";
+import useApiItem from "../hooks/useApiItem";
+import { api } from "../services/apiService";
+import { fmtDate } from "../utils/format";
 
-// پرونده‌ی یک محصول + QR اختصاصی آن
+// کد QR و پرونده‌ی نصبی که به آن وصل است
+const fetchQr = async (id) => {
+  const qr = await api.qrCodes.show(id);
+  const { items } = await api.installations.list({ search: qr.code, per_page: 20 }).catch(() => ({ items: [] }));
+  return { ...qr, installation: items.find((x) => x.qr?.code === qr.code) || null };
+};
+
 const QrDetail = () => {
   const { id } = useParams();
-  const navigate = useNavigate();
   const toast = useToast();
   const { edit } = usePermissions();
-  const qrs = useCollection("qr");
-  const { installers } = useInstallers();
-  const item = qrs.find((q) => String(q.id) === id);
-  const [dialog, setDialog] = useState(null);
+  const { item, loading, error, reload } = useApiItem(fetchQr, id);
+  const [confirm, setConfirm] = useState(false);
+  const [attach, setAttach] = useState(false);
 
+  const back = <Link to="/dashboard/products/qr" className="btnsecondary"><LuArrowRight /> بازگشت</Link>;
   if (!item) {
     return (
       <div className="modulepage">
-        <PageHeader title="پرونده پیدا نشد" subtitle="این QR وجود ندارد یا حذف شده است" />
-        <Link to="/dashboard/products/qr" className="btnsecondary"><LuArrowRight /> بازگشت به فهرست</Link>
+        <PageHeader title={loading ? "در حال دریافت..." : "QR پیدا نشد"} subtitle={error} actions={back} />
       </div>
     );
   }
 
-  const w = warrantyInfo(item.installedAt, item.warrantyMonths);
-  const st = WARRANTY_STATUS[w.status];
-  const canEdit = edit("qr");
-  const repairs = [...item.repairs].sort((a, b) => b.date.localeCompare(a.date));
+  const off = item.status === "deactivated";
+  const x = item.installation;
 
   return (
     <div className="modulepage">
-      <PageHeader
-        title={item.product}
-        subtitle={`پرونده‌ی محصول${item.category ? ` • ${item.category}` : ""}`}
-        actions={<button type="button" className="btnsecondary" onClick={() => navigate("/dashboard/products/qr")}><LuArrowRight /> بازگشت</button>}
-      />
-
+      <PageHeader title="کد QR" subtitle={item.batch_label} actions={back} />
       <div className="detailgrid">
-        <aside className="qrcard">
-          <QrPreview code={item.code} size={180} inactive={!item.active} />
-          <strong className="qrcode" dir="ltr">{item.code}</strong>
-          <Badge tone={item.active ? "success" : "slate"}>{item.active ? "QR فعال" : "QR غیرفعال"}</Badge>
-          <div className="qractions">
-            <button type="button" className="btnsecondary" onClick={() => window.print()}><LuPrinter /> چاپ QR</button>
-            {canEdit && (
-              <>
-                <button type="button" className="btnsecondary" onClick={() => { qrApi.toggle(item.id); toast.info(item.active ? "QR غیرفعال شد" : "QR فعال شد"); }}>
-                  <LuPower /> {item.active ? "غیرفعال‌سازی" : "فعال‌سازی"}
-                </button>
-                <button type="button" className="btnsecondary" onClick={() => setDialog("delete")}><LuTrash2 /> حذف QR</button>
-              </>
-            )}
-          </div>
-          <p className="qrnote"><LuLock /> اطلاعات خصوصی فقط پس از تأیید شماره موبایل مشتری نمایش داده می‌شود.</p>
-        </aside>
-
+        <QrCard code={item.code} url={item.url} status={item.status}>
+          {edit("qr") && (
+            <button type="button" className="btnsecondary" onClick={() => setConfirm(true)}>
+              <LuPower /> {off ? "فعال‌سازی" : "غیرفعال‌سازی"}
+            </button>
+          )}
+        </QrCard>
         <div className="detailmain">
-          <Panel title="مشخصات محصول">
-            <InfoGrid items={[["مدل", item.product], ["دسته‌بندی", item.category], ["موتور", item.motor], ["مشتری", item.customer], ["تاریخ نصب", fmtDate(item.installedAt)], ["تکنسین نصاب", item.installer]]} />
-          </Panel>
-
-          <Panel title="گارانتی و سرویس دوره‌ای" hint="وضعیت از روی تاریخ نصب و مدت گارانتی به‌صورت خودکار محاسبه می‌شود" actions={<Badge tone={st.tone}>{st.label}</Badge>}>
-            <InfoGrid
-              items={[
-                ["مدت گارانتی", `${tofa(item.warrantyMonths)} ماه`],
-                ["پایان گارانتی", fmtDate(w.end)],
-                ["زمان باقی‌مانده", w.days >= 0 ? `${tofa(w.days)} روز` : `${tofa(-w.days)} روز از پایان گذشته`],
-                ["سرویس دوره‌ای", `هر ${tofa(item.serviceEvery)} ماه`],
-                ["سرویس بعدی", fmtDate(nextService(item.installedAt, item.serviceEvery))],
-              ]}
-            />
-            <div className="exclusions">
-              <h3><LuShieldCheck /> موارد خارج از پوشش گارانتی</h3>
-              <ul>{WARRANTY_EXCLUSIONS.map((e) => <li key={e}>{e}</li>)}</ul>
-            </div>
-          </Panel>
-
-          <Panel
-            title="سوابق تعمیر و سرویس"
-            actions={canEdit && <button type="button" className="btnsecondary btnxs" onClick={() => setDialog("repair")}><LuPlus /> ثبت سابقه</button>}
-          >
-            {repairs.length === 0 ? (
-              <p className="muted">هنوز تعمیر یا سرویسی ثبت نشده است.</p>
+          <Panel title="پرونده نصب">
+            {x ? (
+              <>
+                <InfoGrid items={[["مشتری", x.customer?.name], ["نصاب", x.technician?.name], ["محصولات", (x.items || []).map((i) => i.product_name).join("، ")], ["تاریخ نصب", fmtDate(x.installed_at?.slice(0, 10))]]} />
+                <Link to={`/dashboard/products/installations/${x.id}`} className="btnprimary">مشاهده‌ی پرونده</Link>
+              </>
+            ) : item.status === "unused" && edit("qr") ? (
+              <button type="button" className="btnprimary" onClick={() => setAttach(true)}><LuFilePlus /> اتصال به پرونده نصب</button>
             ) : (
-              <ol className="timeline">
-                {repairs.map((r, i) => (
-                  <li key={r.date + r.title + i}>
-                    <span className="timelinedot"><LuWrench /></span>
-                    <div><strong>{r.title}</strong><span className="muted">{fmtDate(r.date)} • {r.tech}</span></div>
-                  </li>
-                ))}
-              </ol>
+              <p className="muted">پرونده‌ای برای این کد در دسترس نیست.</p>
             )}
           </Panel>
         </div>
       </div>
-
-      {dialog === "repair" && (
-        <FormDialog
-          title="ثبت سابقه‌ی تعمیر یا سرویس"
-          fields={[
-            { key: "title", label: "شرح کار", type: "text", required: true, span: 2 },
-            { key: "date", label: "تاریخ", type: "date", required: true, default: "today" },
-            { key: "tech", label: "تکنسین", type: "select", required: true, options: installers.map((i) => i.name) },
-          ]}
-          row={null}
-          onSubmit={(v) => { qrApi.addRepair(item.id, v); toast.success("سابقه ثبت شد"); setDialog(null); }}
-          onClose={() => setDialog(null)}
-          size="md"
+      {attach && <AttachQrDialog code={item.code} onClose={() => setAttach(false)} />}
+      {confirm && (
+        <ConfirmDialog
+          title={off ? "فعال‌سازی QR" : "غیرفعال‌سازی QR"}
+          message={`${off ? "فعال‌سازی" : "غیرفعال‌سازی"} کد ${item.code}؟`}
+          confirmLabel="تأیید"
+          tone={off ? "primary" : "danger"}
+          onConfirm={async () => { await api.qrCodes[off ? "reactivate" : "deactivate"](item.id); toast.success("انجام شد"); reload(); }}
+          onClose={() => setConfirm(false)}
         />
-      )}
-      {dialog === "delete" && (
-        <ConfirmDialog title="حذف QR" message={`QR ${item.code} و پرونده‌ی آن حذف شود؟`} onConfirm={() => { qrApi.remove(item.id); toast.success("QR حذف شد"); navigate("/dashboard/products/qr"); }} onClose={() => setDialog(null)} />
       )}
     </div>
   );

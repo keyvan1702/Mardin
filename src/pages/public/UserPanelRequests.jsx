@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ClipboardList, ArrowLeft, Plus, CalendarDays, Search, Phone, Zap } from "lucide-react";
 import useSessionUser from "../../hooks/useSessionUser";
+import CustomerInstallRequests from "../../component/public/CustomerInstallRequests";
 import { myInquiries } from "../../services/publicApi";
 import { SITE } from "../../data/siteContent";
 import { fmtDate } from "../../utils/format";
@@ -36,6 +37,8 @@ export default function UserPanelRequests() {
         </div>
         <Link to="/my/request" className="p-btn p-btn-primary"><Plus size={16} /> ثبت درخواست جدید</Link>
       </header>
+
+      {me?.roles?.includes("customer") && <CustomerInstallRequests />}
 
       {list.length > 0 && (
         <div className="p-up-toolbar">

@@ -16,14 +16,18 @@ export const suggest = (w, h) => ({ blade: w > 4 ? "steel" : "aluminum", rail: "
 export function buildQuote(w, h, pick, installer) {
   const area = Math.max(w * h, 3);
   const qty = { blade: area, rail: w + 0.4, motor: 1 };
+  const units = { blade: "متر مربع", rail: "متر", motor: "عدد" };
   const company = installer === "company";
   const lines = Object.entries(OPTIONS).map(([k, o]) => {
     const [name, price, months] = o.items[pick[k]];
-    return { label: `${o.title} ${name}`, value: price * qty[k], months: company ? months : 0 };
+    return { label: `${o.title} ${name}`, qty: qty[k], unit: units[k], unitPrice: price, value: price * qty[k], months: company ? months : 0 };
   });
-  Object.entries(EXTRAS).forEach(([k, [name, price, months]]) => pick[k] && lines.push({ label: name, value: price, months: company ? months : 0 }));
+  Object.entries(EXTRAS).forEach(([k, [name, price, months]]) => pick[k] && lines.push({ label: name, qty: 1, unit: "عدد", unitPrice: price, value: price, months: company ? months : 0 }));
   return { width: w, height: h, installer, pick, lines, total: lines.reduce((s, l) => s + l.value, 0) };
 }
+
+// برآورد سریع صفحه‌ی اصلی: ترکیب پیشنهادی، بدون نصب، گرد تا صد هزار تومان
+export const quickEstimate = (w, h) => Math.round(buildQuote(w, h, suggest(w, h), "own").total / 100000) * 100000;
 
 const key = (userId) => `mardin_proforma_${userId}`;
 export const loadDrafts = (userId) => { try { return JSON.parse(localStorage.getItem(key(userId))) || []; } catch { return []; } };

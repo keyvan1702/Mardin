@@ -11,7 +11,7 @@ import { toLatinDigits } from '../../utils/format';
 import { DEFAULT_LOCATION } from '../../data/siteContent';
 
 const device = () => `سایت ماردین - ${/Mobile|Android|iPhone/.test(navigator.userAgent) ? 'موبایل' : 'دسکتاپ'}`;
-const NOT_ALLOWED = 'ورود از این بخش فقط برای کاربران (مشتریان) امکان‌پذیر است.';
+const NOT_ALLOWED = 'ورود از این بخش فقط برای مشتریان و نصاب‌ها امکان‌پذیر است.';
 
 /** ورود و ثبت‌نام «کاربر» در سایت عمومی؛ نصاب، هنرجو و مدیریت از این مسیر وارد نمی‌شوند */
 export default function PublicJoin() {
@@ -38,12 +38,15 @@ export default function PublicJoin() {
     return () => clearTimeout(t);
   }, [wait]);
 
-  if (me?.token) return <Navigate to={from} replace />;
+  // نصابی که مشتری نیست، به‌جای خانه‌ی پنل به مأموریت‌هایش می‌رود
+  const destFor = (roles = []) => (from === '/my' && roles.includes('technician') && !roles.includes('customer') ? '/my/missions' : from);
+
+  if (me?.token) return <Navigate to={destFor(me.roles)} replace />;
 
   const finish = (res) => {
-    if (!(res.user?.roles || []).includes('customer')) { setError(NOT_ALLOWED); setStep('phone'); setRegToken(''); return; }
+    if (!(res.user?.roles || []).some((r) => r === 'customer' || r === 'technician')) { setError(NOT_ALLOWED); setStep('phone'); setRegToken(''); return; }
     saveSession({ token: res.token, user: { ...res.user, role: primaryRole(res.user.roles) } }, remember);
-    navigate(from, { replace: true });
+    navigate(destFor(res.user.roles), { replace: true });
   };
 
   const sendCode = () => run(async () => {

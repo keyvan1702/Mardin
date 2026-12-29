@@ -14,7 +14,14 @@ import useApiItem from "../hooks/useApiItem";
 import { api, PRODUCT_UNITS } from "../services/apiService";
 import { INVOICE_STATUS, INVOICE_TYPES, ITEM_TYPES, PAYMENT_METHODS } from "../services/labels";
 import { toInt } from "../utils/number";
+import { paymentStore } from "../services/localIds";
 import { fmtDate, fmtDateTime, toFaDigits, tofa } from "../utils/format";
+
+const PAYMENT_STATUS = { pending: ["در انتظار", "gold"], success: ["موفق", "success"], failed: ["ناموفق", "danger"], refunded: ["برگشت‌خورده", "slate"], cancelled: ["لغوشده", "slate"] };
+const PAYMENT_ACTIONS = {
+  refund: { label: "برگشت وجه", done: "برگشت وجه ثبت شد" },
+  cancel: { label: "لغو پرداخت", done: "پرداخت لغو شد" },
+};
 
 const ACTIONS = {
   submit: { label: "ارسال برای بررسی", done: "فاکتور ارسال شد" },
@@ -29,6 +36,19 @@ const InvoiceDetail = () => {
   const { edit, has } = usePermissions();
   const { item: inv, loading, error, reload } = useApiItem(api.invoices.show, id);
   const [dialog, setDialog] = useState(null); // submit | approve | reject | pay
+
+  const [payAction, setPayAction] = useState(null); // { action, payment }
+  const [, setPayTick] = useState(0);
+
+  // فاکتور فهرست پرداخت ندارد؛ پرداخت‌های ثبت‌شده در این مرورگر + آنچه سرور احتمالاً بفرستد
+  const payments = [...(inv?.payments || [])];
+  (paymentStore.get(id) || []).forEach((p) => { if (!payments.some((x) => x.id === p.id)) payments.push(p); });
+  const savePayment = (p) => {
+    if (!p?.id) return;
+    const list = paymentStore.get(id) || [];
+    paymentStore.set(id, [...list.filter((x) => x.id !== p.id), p]);
+    setPayTick((t) => t + 1);
+  };
 
   const back = <Link to="/dashboard/finance" className="btnsecondary"><LuArrowRight /> بازگشت</Link>;
   if (!inv) {
@@ -95,6 +115,29 @@ const InvoiceDetail = () => {
         ]}
       />
 
+      {payments.length > 0 && (
+        <Panel title="پرداخت‌ها" hint="پرداخت‌های ثبت‌شده از همین مرورگر" className="panel-flush">
+          <DataTable
+            rows={payments}
+            columns={[
+              { key: "amount", header: "مبلغ", render: (p) => `${tofa(p.amount)} تومان` },
+              { key: "method", header: "روش", render: (p) => PAYMENT_METHODS[p.method] || (p.method === "online" ? "آنلاین" : p.method) },
+              { key: "ref", header: "مرجع", render: (p) => (p.reference_id ? toFaDigits(p.reference_id) : "—") },
+              { key: "status", header: "وضعیت", render: (p) => <Badge tone={PAYMENT_STATUS[p.status]?.[1]}>{PAYMENT_STATUS[p.status]?.[0] || p.status}</Badge> },
+              {
+                key: "act", header: "", className: "colactions",
+                render: (p) => canApprove && (
+                  <div className="table-actions">
+                    {p.status === "success" && <button type="button" className="btnsecondary btnxs" onClick={() => setPayAction({ action: "refund", payment: p })}>برگشت وجه</button>}
+                    {p.status === "pending" && <button type="button" className="btnsecondary btnxs" onClick={() => setPayAction({ action: "cancel", payment: p })}>لغو</button>}
+                  </div>
+                ),
+              },
+            ]}
+          />
+        </Panel>
+      )}
+
       {inv.status_history?.length > 0 && (
         <Panel title="تاریخچه‌ی وضعیت">
           <ol className="timeline">
@@ -118,6 +161,20 @@ const InvoiceDetail = () => {
           onClose={() => setDialog(null)}
         />
       )}
+      {payAction && (
+        <ConfirmDialog
+          title={PAYMENT_ACTIONS[payAction.action].label}
+          message={`${PAYMENT_ACTIONS[payAction.action].label} به مبلغ ${tofa(payAction.payment.amount)} تومان؟`}
+          confirmLabel={PAYMENT_ACTIONS[payAction.action].label}
+          tone="danger"
+          onConfirm={async () => {
+            savePayment(await api.invoices.payment(payAction.payment.id, payAction.action));
+            toast.success(PAYMENT_ACTIONS[payAction.action].done);
+            reload();
+          }}
+          onClose={() => setPayAction(null)}
+        />
+      )}
       {dialog === "pay" && (
         <FormDialog
           title="ثبت پرداخت دستی"
@@ -132,7 +189,7 @@ const InvoiceDetail = () => {
           onSubmit={async (v) => {
             const amount = toInt(v.amount);
             if (!amount || amount > due) throw new Error("مبلغ باید بیشتر از صفر و حداکثر برابر مانده باشد.");
-            await api.invoices.pay(inv.id, { amount, method: v.method, reference_id: v.reference_id || null, note: v.note || null });
+            savePayment(await api.invoices.pay(inv.id, { amount, method: v.method, reference_id: v.reference_id || null, note: v.note || null }));
             toast.success("پرداخت ثبت شد");
             setDialog(null);
             reload();

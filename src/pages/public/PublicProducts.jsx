@@ -60,7 +60,6 @@ export default function PublicProducts() {
             </label>
           </div>
 
-          {source === "api" && <div className="p-alert p-alert-ok" style={{ marginBottom: 24 }}><Database size={18} /> نمایش داده‌ی زنده‌ی محصولات از API (به‌عنوان مدیر وارد شده‌اید).</div>}
           {active?.blurb && <p className="p-sub" style={{ marginBottom: 24, marginTop: -8 }}>{active.name}: {active.blurb}</p>}
           {list.error && <div className="p-alert p-alert-error" role="alert">{list.error}</div>}
 

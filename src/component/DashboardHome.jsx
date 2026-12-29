@@ -4,6 +4,7 @@ import { LuInbox, LuClipboardList, LuUsers, LuWrench, LuArrowLeft } from "react-
 import StatCard from "./StatCard";
 import SiteStatsChart from "./SiteStatsChart";
 import QuickLinks from "./QuickLinks";
+import ServerStats from "./ServerStats";
 import PageHeader from "./ui/PageHeader";
 import Panel from "./ui/Panel";
 import Badge from "./table/Badge";
@@ -140,6 +141,8 @@ const DashboardHome = ({ stats: apiTotals, range, error, onRangeChange, onRetry 
           )}
         </div>
       )}
+
+      <ServerStats />
 
       <QuickLinks />
     </div>

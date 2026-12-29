@@ -325,6 +325,8 @@ export const api = {
     me: () => request("GET", "/auth/me").then((r) => normalizeUser(r.data)),
     // فقط توکن همین نشست باطل می‌شود
     logout: () => request("POST", "/auth/logout"),
+    // همه‌ی نشست‌ها (همه‌ی دستگاه‌ها)
+    logoutAll: () => request("POST", "/auth/logout-all"),
 
     // ─── فعلاً در UI پنل استفاده نمی‌شود (برای بعد): ورود با ایمیل/رمز، بازیابی رمز با پیامک ───
     // ورود با ایمیل و رمز عبور (remember: توکن ۳۰ روزه به‌جای ۱ روزه)
@@ -355,7 +357,7 @@ export const api = {
     },
     // درخواست همکاری من (هنرجو یا نصاب)
     workforce: {
-      get: () => request("GET", "/profile/workforce").then((r) => normalizeWorkforce(r.data)),
+      get: () => request("GET", "/profile/workforce").then((r) => (r.data ? normalizeWorkforce(r.data) : null)),
       // requested_role: learner | technician ؛ birth_date، address، province_id، city_id اجباری؛ cv و photo اختیاری‌اند
       apply: (data) => request("POST", "/profile/workforce/applications", { body: toFormData(data) }).then((r) => normalizeWorkforce(r.data)),
       // ویرایش با PATCH؛ فایل روی PATCH خوانده نمی‌شود، پس با _method از POST
@@ -478,6 +480,7 @@ export const api = {
   /* ─── بخش‌های جدید (پاسخ‌ها با همان نام فیلدهای API) ─── */
   dashboard: () => get("/admin/dashboard"),
   roles: () => get("/auth/roles"),
+  catalogProducts: (params) => paged("/catalog/products", params),
   provinces: () => get("/provinces"),
   cities: (provinceId) => get(`/provinces/${provinceId}/cities`),
   activityLogs: (params) => paged("/admin/activity-logs", params),

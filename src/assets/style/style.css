@@ -4157,3 +4157,9 @@ button.personlink {
   max-height: 46vh;
   overflow-y: auto;
 }
+
+.serverstats{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.serverstats h4{margin:0 0 8px}
+.serverstats dl{margin:0;display:grid;gap:6px}
+.serverstats dl div{display:flex;justify-content:space-between;gap:12px}
+.serverstats dd{margin:0;font-weight:700}

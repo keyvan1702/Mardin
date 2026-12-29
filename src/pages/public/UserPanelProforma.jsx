@@ -56,7 +56,7 @@ export default function UserPanelProforma() {
   return (
     <div className="p-form">
       <h2>خرید و پرداخت</h2>
-      {!drafts.length && <p>پیش‌فاکتوری ندارید. <Link className="p-link" to="/calculator">استعلام قیمت</Link></p>}
+      {!drafts.length && <p>پیش‌فاکتوری ندارید. <Link className="p-link" to="/my/quote">استعلام قیمت</Link></p>}
       {drafts.map((d) => (
         <div key={d.id} className="inv">
           <article className="inv-paper">

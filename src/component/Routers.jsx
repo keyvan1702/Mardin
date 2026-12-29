@@ -37,6 +37,9 @@ import UserPanelHome from "../pages/public/UserPanelHome";
 import UserPanelRequests from "../pages/public/UserPanelRequests";
 import UserPanelProforma from "../pages/public/UserPanelProforma";
 import UserPanelProfile from "../pages/public/UserPanelProfile";
+import UserPanelInstallations from "../pages/public/UserPanelInstallations";
+import UserPanelMissions from "../pages/public/UserPanelMissions";
+import UserPanelQuote from "../pages/public/UserPanelQuote";
 
 // ================= IMPORT DASHBOARD PAGES =================
 import CustomersList from "../pages/CustomersList";
@@ -210,6 +213,9 @@ const Routers = createBrowserRouter([
       { path: "request", element: <UserPanelRequest /> },
       { path: "track", element: <UserPanelTrack /> },
       { path: "proforma", element: <UserPanelProforma /> },
+      { path: "quote", element: <UserPanelQuote /> },
+      { path: "installations", element: <UserPanelInstallations /> },
+      { path: "missions", element: <UserPanelMissions /> },
     ],
   },
 

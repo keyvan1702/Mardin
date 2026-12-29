@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { LuSave, LuLock, LuUndo2 } from "react-icons/lu";
 import PageHeader from "../component/ui/PageHeader";
 import Panel from "../component/ui/Panel";
@@ -16,7 +16,11 @@ const ROLE_DESC = {
 };
 
 // ماتریس سطح دسترسی؛ با «ذخیره» فوراً روی منو و صفحه‌ها اثر می‌کند
+import Badge from "../component/table/Badge";
+import { api } from "../services/apiService";
 const RolesAccess = () => {
+  const [serverRoles, setServerRoles] = useState([]);
+  useEffect(() => { api.roles().then((r) => setServerRoles(Array.isArray(r) ? r : [])).catch(() => {}); }, []);
   const toast = useToast();
   const { edit } = usePermissions();
   const canEditMatrix = edit("roles");
@@ -52,6 +56,12 @@ const RolesAccess = () => {
           <div key={r} className="rolecard"><strong>{ROLE_LABELS[r]}</strong><span>{ROLE_DESC[r]}</span></div>
         ))}
       </section>
+
+      {serverRoles.length > 0 && (
+        <Panel title="نقش‌های تعریف‌شده در سرور">
+          <p className="rolechips">{serverRoles.map((r) => <Badge key={r.name} tone="slate">{r.label}</Badge>)}</p>
+        </Panel>
+      )}
 
       <Panel className="panel-flush">
         <div className="tablewrap">

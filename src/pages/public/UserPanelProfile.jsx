@@ -8,6 +8,7 @@ import useSessionUser from "../../hooks/useSessionUser";
 import useAsyncAction from "../../hooks/useAsyncAction";
 import { AUTH_KEY, api, apiErrorMessage, clearSession, saveSession, getSession } from "../../services/apiService";
 import AddressBook from "../../component/public/AddressBook";
+import WorkforceSection from "../../component/public/WorkforceSection";
 
 const ROLE_FA = { customer: "مشتری", technician: "نصاب", learner: "هنرجو", operator: "اپراتور", accountant: "حسابدار", admin: "ادمین", "super-admin": "مدیر کل" };
 
@@ -103,13 +104,17 @@ export default function UserPanelProfile() {
             </div>
           </section>
 
-          {isCustomer && (
-            <section className="p-up-sec">
-              <div className="p-up-sec-head"><span className="p-up-stat-ico"><MapPin size={20} /></span><h3>آدرس‌ها</h3></div>
-              {!customer.loaded ? <p className="p-hint">در حال دریافت...</p> : <AddressBook userId={me.id} profile={customer.data} onSaved={(c) => setCustomer({ loaded: true, data: c })} flash={flash} />}
-            </section>
-          )}
+          <section className="p-up-sec" id="addresses">
+            <div className="p-up-sec-head"><span className="p-up-stat-ico"><MapPin size={20} /></span><h3>آدرس‌ها</h3></div>
+            {!isCustomer ? (
+              <div className="p-alert p-alert-info">
+                <AlertCircle size={18} />
+                ثبت آدرس فقط برای حساب مشتری است. نقش این حساب: {roles.map((r) => ROLE_FA[r] || r).join("، ") || "نامشخص"}. برای ثبت آدرس خارج شوید و با شماره‌ی یک مشتری وارد شوید.
+              </div>
+            ) : !customer.loaded ? <p className="p-hint">در حال دریافت...</p> : <AddressBook userId={me.id} profile={customer.data} onSaved={(c) => setCustomer({ loaded: true, data: c })} flash={flash} />}
+          </section>
 
+          <WorkforceSection flash={flash} />
         </div>
       </div>
     </div>

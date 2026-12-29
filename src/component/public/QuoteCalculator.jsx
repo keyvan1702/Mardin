@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, RefreshCw, ShoppingBag, Minus, Plus } from "lucide-react";
 import OtpModal from "./OtpModal";
 import useSessionUser from "../../hooks/useSessionUser";
@@ -35,11 +35,13 @@ const Opt = ({ type = "radio", name, checked, onChange, title, note, swatch }) =
 const num = (v) => parseFloat(toLatinDigits(v).replace(/[٫,]/, ".")) || 0;
 const STEPS = ["ابعاد", "محصول و قیمت", "نصب", "ثبت و پرداخت"];
 
+/** استعلام دقیق (پنل کاربر)؛ عرض و ارتفاع می‌تواند از استعلام سریع بیاید. */
 export default function QuoteCalculator() {
   const me = useSessionUser();
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
-  const [size, setSize] = useState({ width: "", height: "" });
+  const [params] = useSearchParams();
+  const [size, setSize] = useState(() => ({ width: params.get("width") || "", height: params.get("height") || "" }));
   const [pick, setPick] = useState(null);
   const [installer, setInstaller] = useState("");
   const [priced, setPriced] = useState(null); // انتخابی که قیمتش نمایش داده شده
@@ -86,6 +88,7 @@ export default function QuoteCalculator() {
       <div className="q-grid">
         <form className="q-main" onSubmit={next} noValidate>
           <h3>{titles[step]}</h3>
+          {step === 0 && params.get("width") && <p className="q-carried">عرض و ارتفاع از استعلام سریع شما وارد شده است؛ بقیه‌ی جزئیات را کامل کنید.</p>}
 
           {step === 0 && (
             <>
@@ -126,7 +129,7 @@ export default function QuoteCalculator() {
             </div>
           )}
 
-          {step === 3 && <p>در پنل خود ریز قیمت را می‌بینید، خرید را ثبت می‌کنید و پس از صدور فاکتور آن را آنلاین پرداخت می‌کنید.</p>}
+          {step === 3 && <p>با ثبت پیش‌فاکتور، به «خرید و پرداخت» می‌روید تا آدرس را انتخاب و سفارش را نهایی کنید.</p>}
 
           {error && <div className="q-error" role="alert">{error}</div>}
           <div className="q-bar">
@@ -135,7 +138,7 @@ export default function QuoteCalculator() {
             {step > 0 && <button type="button" className="q-btn ghost" onClick={back}><ArrowRight size={18} />قبلی</button>}
             {step === 1 && stale && <button key="requote" type="button" className="q-btn main" onClick={() => setPriced(pick)}><RefreshCw size={18} />استعلام دوباره‌ی قیمت</button>}
             {step < 3 && !(step === 1 && stale) && <button key="next" type="submit" className="q-btn main">{step === 0 ? "دیدن قیمت" : "تأیید و ادامه"}<ArrowLeft size={18} /></button>}
-            {step === 3 && <button key="panel" type="button" className="q-btn main" onClick={() => (me?.token ? goPanel(me) : setOtpOpen(true))}><ShoppingBag size={18} />ورود به پنل و ثبت خرید</button>}
+            {step === 3 && <button key="panel" type="button" className="q-btn main" onClick={() => (me?.token ? goPanel(me) : setOtpOpen(true))}><ShoppingBag size={18} />ثبت پیش‌فاکتور</button>}
           </div>
           </div>
         </form>
@@ -152,6 +155,29 @@ export default function QuoteCalculator() {
           ) : <p>ابعاد را وارد کنید تا طرح و قیمت کرکره‌ی خود را ببینید.</p>}
         </aside>
       </div>
+      {step > 0 && quote && !stale && (
+        <div className="q-detail">
+          <h4>ریز محاسبه</h4>
+          <p>ابعاد دهانه: {w.toLocaleString("fa-IR")} × {h.toLocaleString("fa-IR")} متر • مساحت محاسباتی: {Math.max(w * h, 3).toLocaleString("fa-IR", { maximumFractionDigits: 2 })} متر مربع</p>
+          <div className="q-tablewrap">
+            <table>
+              <thead><tr><th>قلم</th><th>مقدار</th><th>قیمت واحد (تومان)</th><th>جمع (تومان)</th><th>گارانتی</th></tr></thead>
+              <tbody>
+                {quote.lines.map((l) => (
+                  <tr key={l.label}>
+                    <td>{l.label}</td>
+                    <td>{l.qty.toLocaleString("fa-IR", { maximumFractionDigits: 2 })} {l.unit}</td>
+                    <td>{toman(l.unitPrice)}</td>
+                    <td>{toman(l.value)}</td>
+                    <td>{step < 2 || !installer ? "بسته به روش نصب" : l.months ? `${l.months.toLocaleString("fa-IR")} ماه` : "ندارد"}</td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot><tr><th colSpan={3}>جمع محصولات (بدون نصب)</th><th colSpan={2}>{toman(quote.total)} تومان</th></tr></tfoot>
+            </table>
+          </div>
+        </div>
+      )}
       <OtpModal open={otpOpen} onClose={() => setOtpOpen(false)} onDone={goPanel} />
     </div>
   );

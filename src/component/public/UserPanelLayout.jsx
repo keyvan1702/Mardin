@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { CreditCard, Home, ClipboardList, UserRound, LogOut, Phone, ArrowRight, Menu, X, Plus, LayoutDashboard, Search } from "lucide-react";
+import { CreditCard, Home, ClipboardList, UserRound, LogOut, Phone, ArrowRight, Menu, X, Plus, LayoutDashboard, Search, ShieldCheck, Wrench, Calculator } from "lucide-react";
 import useAsyncAction from "../../hooks/useAsyncAction";
 import useSessionUser from "../../hooks/useSessionUser";
 import { api, clearSession, isPanelAdmin } from "../../services/apiService";
@@ -13,9 +13,12 @@ import "../../assets/style/responsive.css";
 const NAV = [
   { to: "/my", end: true, label: "خانه", icon: Home },
   { to: "/my/requests", label: "درخواست‌های من", short: "درخواست‌ها", icon: ClipboardList },
+  { to: "/my/quote", label: "استعلام قیمت", short: "استعلام", icon: Calculator },
   { to: "/my/proforma", label: "خرید و پرداخت", icon: ClipboardList },
   { to: "/my/track", label: "پیگیری", icon: Search },
   { to: "/my/request", label: "ثبت درخواست", icon: Plus },
+  { to: "/my/installations", label: "نصب‌های من", icon: ShieldCheck, role: "customer" },
+  { to: "/my/missions", label: "مأموریت‌ها", icon: Wrench, role: "technician" },
   { to: "/my/profile", label: "پروفایل", icon: UserRound },
 ];
 
@@ -44,6 +47,7 @@ export default function UserPanelLayout() {
   if (!me?.token) return <Navigate to="/join" replace state={{ from: `${pathname}${search}` }} />;
 
   const isAdmin = isPanelAdmin(me.roles);
+  const nav = NAV.filter((n) => !n.role || me.roles?.includes(n.role));
   const logout = () => run(async () => {
     try { await api.auth.logout(); } catch { /* حتی اگر توکن باطل شده بود خارج می‌شویم */ }
     clearSession();
@@ -65,7 +69,7 @@ export default function UserPanelLayout() {
             </div>
           </div>
           <nav className="p-up-nav" aria-label="منوی پنل کاربر">
-            {NAV.map(({ to, end, label, icon: I }) => (
+            {nav.map(({ to, end, label, icon: I }) => (
               <NavLink key={to} to={to} end={end} className={navClass}><I size={17} /> <span>{label}</span></NavLink>
             ))}
           </nav>
@@ -90,7 +94,7 @@ export default function UserPanelLayout() {
             <div><b>{me.name || "کاربر ماردین"}</b><small dir="ltr" style={{ textAlign: "right" }}>{me.phone}</small></div>
           </div>
           <nav aria-label="پیمایش پنل">
-            {NAV.map(({ to, end, label, icon: I }) => (
+            {nav.map(({ to, end, label, icon: I }) => (
               <NavLink key={to} to={to} end={end} className={navClass}><I size={18} /> <span>{label}</span></NavLink>
             ))}
             {isAdmin && <NavLink to="/dashboard" className={navClass}><LayoutDashboard size={18} /> <span>ورود به پنل مدیریت</span></NavLink>}

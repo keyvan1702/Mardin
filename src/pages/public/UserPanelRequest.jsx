@@ -2,8 +2,10 @@ import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Send, CheckCircle2, AlertCircle, Phone, Clock, Search, ClipboardList, Zap, Copy, Check } from "lucide-react";
 import Field from "../../component/public/Field";
+import GeoSelect from "../../component/public/GeoSelect";
+import { sendInstallRequest } from "../../services/installRequest";
 import useSessionUser from "../../hooks/useSessionUser";
-import { api } from "../../services/apiService";
+import { api, apiErrorMessage } from "../../services/apiService";
 import { submitInquiry } from "../../services/publicApi";
 import { normalizePhone } from "../../component/Login";
 import { SERVICE_TYPES, SITE, PROCESS_STEPS, REQUEST_OPTIONS } from "../../data/siteContent";
@@ -23,12 +25,20 @@ export default function UserPanelRequest() {
   const [errors, setErrors] = useState({});
   const [state, setState] = useState({ ref: "", error: "" });
   const [copied, setCopied] = useState(false);
+  const [place, setPlace] = useState({ province: "", city: "", date: "" });
+  const [sending, setSending] = useState(false);
+  // درخواست نصبِ مشتری روی سرور ثبت می‌شود؛ بقیه‌ی انواع هنوز API ندارند
+  const toServer = form.type === "install" && !!me?.roles?.includes("customer");
 
   // آدرس ذخیره‌شده در پروفایل، فرم را سریع‌تر پر می‌کند
   useEffect(() => {
     let alive = true;
     if (!me?.roles?.includes("customer")) return undefined;
-    api.profile.customer.get().then((c) => { if (alive && c?.address) setForm((f) => (f.address ? f : { ...f, address: c.address })); }).catch(() => {});
+    api.profile.customer.get().then((c) => {
+      if (!alive) return;
+      if (c?.address) setForm((f) => (f.address ? f : { ...f, address: c.address }));
+      if (c?.provinceId) setPlace((p) => (p.province ? p : { ...p, province: String(c.provinceId), city: String(c.cityId || "") }));
+    }).catch(() => {});
     return () => { alive = false; };
   }, [me?.roles]);
 
@@ -43,13 +53,25 @@ export default function UserPanelRequest() {
     if (!form.name.trim()) er.name = "نام را وارد کنید.";
     if (!/^09\d{9}$/.test(normalizePhone(form.phone))) er.phone = "شماره موبایل معتبر نیست.";
     if (form.address.trim().length < 8) er.address = "آدرس را کامل‌تر بنویسید.";
+    if (toServer && !place.province) er.province = "استان را انتخاب کنید.";
+    if (toServer && !place.city) er.city = "شهر را انتخاب کنید.";
     setErrors(er);
     return !Object.keys(er).length;
   };
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (!validate() || sending) return;
+    if (toServer) {
+      setSending(true);
+      try {
+        await sendInstallRequest({ ...place, preferredDate: place.date, address: form.address, description: [form.description.trim(), form.urgent ? "فوری" : ""].filter(Boolean).join(" • ") });
+        setState({ ref: "server", error: "" });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) { setState({ ref: "", error: apiErrorMessage(err) }); }
+      finally { setSending(false); }
+      return;
+    }
     try {
       const row = submitInquiry("service", {
         ...form,
@@ -68,6 +90,22 @@ export default function UserPanelRequest() {
     try { await navigator.clipboard.writeText(state.ref); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* ignore */ }
   };
   const again = () => { setState({ ref: "", error: "" }); setForm((f) => ({ ...f, description: "", urgent: false })); };
+
+  if (state.ref === "server") {
+    return (
+      <div className="p-up-newreq">
+        <section className="p-up-empty p-up-success">
+          <span className="p-up-empty-ico p-up-ok"><CheckCircle2 size={36} /></span>
+          <h2>درخواست نصب شما ثبت شد</h2>
+          <p>وضعیت آن را در «درخواست‌های من» ببینید.</p>
+          <div className="p-up-empty-actions">
+            <Link to="/my/requests" className="p-btn p-btn-primary"><ClipboardList size={16} /> درخواست‌های من</Link>
+          </div>
+          <button type="button" className="p-link" onClick={again}>ثبت درخواست دیگر</button>
+        </section>
+      </div>
+    );
+  }
 
   if (state.ref) {
     return (
@@ -121,6 +159,14 @@ export default function UserPanelRequest() {
             <textarea id="r-addr" className="p-textarea" rows={2} value={form.address} onChange={set("address")} autoComplete="street-address" aria-invalid={!!errors.address} />
           </Field>
 
+          {toServer && (
+            <>
+              <GeoSelect province={place.province} city={place.city} errors={errors}
+                onProvince={(v) => setPlace((p) => ({ ...p, province: v }))} onCity={(v) => setPlace((p) => ({ ...p, city: v }))} />
+              <Field label="تاریخ دلخواه (اختیاری)" htmlFor="r-date"><input id="r-date" type="date" className="p-input" value={place.date} onChange={(e) => setPlace((p) => ({ ...p, date: e.target.value }))} /></Field>
+            </>
+          )}
+
           {(form.type === "repair" || form.type === "service") && (
             <Field label="کد محصول (اختیاری)" htmlFor="r-code" hint="کد روی برچسب QR محصول؛ مسیر تکنسین را سریع‌تر می‌کند.">
               <input id="r-code" className="p-input" dir="ltr" value={form.code} onChange={set("code")} placeholder="MR-XXXX-XXXX" />
@@ -138,7 +184,7 @@ export default function UserPanelRequest() {
           </label>
 
           {state.error && <div className="p-alert p-alert-error" role="alert"><AlertCircle size={18} />{state.error}</div>}
-          <button type="submit" className="p-btn p-btn-primary p-btn-lg p-btn-block"><Send size={18} /> ثبت درخواست</button>
+          <button type="submit" disabled={sending} className="p-btn p-btn-primary p-btn-lg p-btn-block"><Send size={18} /> ثبت درخواست</button>
         </form>
 
         <aside className="p-up-stack">

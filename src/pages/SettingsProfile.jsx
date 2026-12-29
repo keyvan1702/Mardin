@@ -5,6 +5,7 @@ import PageHeader from "../component/ui/PageHeader";
 import FormSection from "../component/ui/FormSection";
 import Panel from "../component/ui/Panel";
 import Modal from "../component/crud/Modal";
+import AccountSecurity from "../component/AccountSecurity";
 import ConfirmDialog from "../component/crud/ConfirmDialog";
 import { FormFields } from "../component/crud/FormFields";
 import DataTable from "../component/table/DataTable";
@@ -290,6 +291,8 @@ const SettingsProfile = () => {
           </nav>
         )}
       </Panel>
+
+      <AccountSecurity user={user} onLoggedOutAll={() => { clearUser(); navigate("/login", { replace: true }); }} />
 
       <Panel title="حذف حساب" hint="این کار حساب شما را غیرفعال می‌کند و از همه‌ی دستگاه‌ها خارج می‌شوید">
         <button type="button" className="btnsecondary" onClick={() => setDialog("delete")}><LuTrash2 /> حذف حساب من</button>

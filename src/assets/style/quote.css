@@ -95,3 +95,52 @@ button.q-btn:hover:not(:disabled){filter:brightness(1.08)}button.q-btn:disabled{
 
 .inv-address{display:flex;flex-direction:column;gap:10px}.inv-address>div{display:flex;flex-direction:column;gap:8px}
 .inv-address .q-opt{flex:none;overflow-wrap:anywhere}
+
+/* استعلام سریع صفحه‌ی اصلی */
+.qk-wrap{position:relative;max-width:1080px;margin:0 auto;padding-top:22px}
+.qk-badge{position:absolute;top:0;inset-inline-start:40px;z-index:2;display:inline-flex;align-items:center;gap:8px;background:#FFC800;color:#25282B;border-radius:999px;padding:10px 24px;font-weight:900;box-shadow:0 10px 20px -10px rgba(214,165,0,.8)}
+.qk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch;background:#FCFAF9;color:#25282B;border-radius:48px;overflow:hidden;text-align:start;box-shadow:0 40px 80px -45px rgba(150,120,30,.45),0 0 0 1px #F0ECE4}
+.qk *{box-sizing:border-box}
+.qk-body{display:flex;flex-direction:column;justify-content:center;gap:20px;padding:52px 52px 48px}
+.pub .qk h3{margin:0;font-size:clamp(28px,3.6vw,46px);font-weight:900;line-height:1.45;color:#25282B}
+.qk h3 em{display:block;font-style:normal;color:#F7BE00}
+.pub .qk .qk-lead{margin:0;padding-bottom:22px;border-bottom:2px solid #EBE8E2;color:#6B7075;font-size:17px;line-height:2}
+.qk-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.qk-fields label{display:flex;flex-direction:column;gap:10px;font-weight:800;min-width:0}
+.qk-fields label>span{display:flex;align-items:center;gap:8px}
+.pub .qk .qk-fields input{width:100%;min-width:0;height:64px;padding:0 18px;border:2px solid #E2E0DB;border-radius:18px;outline:0;background:#fff;color:#25282B;font:inherit;font-size:20px;font-weight:800;text-align:start}
+.pub .qk .qk-fields input:focus{border-color:#F7BE00;box-shadow:0 0 0 4px rgba(255,200,0,.22)}
+.qk-fields input::placeholder{color:#A8ABAE;font-size:16px;font-weight:400}
+.pub .qk .qk-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:72px;padding:0 24px;border:0;border-radius:999px;background:#FFC800;color:#25282B;font:inherit;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 18px 30px -18px rgba(214,165,0,.9);transition:transform .15s,filter .15s}
+.pub .qk .qk-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.pub .qk button:focus-visible{outline:3px solid #25282B;outline-offset:2px}
+.qk-result{display:flex;flex-direction:column;gap:6px;text-align:center;animation:qk-in .35s ease-out}
+.qk-result small{color:#6B7075}.qk-result b{font-size:clamp(30px,4vw,44px);font-weight:900;line-height:1.5}.qk-result b span{font-size:16px}
+.qk-art{display:flex;align-items:flex-end;min-width:0}
+.qk-art img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to right,#000 96%,transparent);mask-image:linear-gradient(to right,#000 96%,transparent)}
+@keyframes qk-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.qk-result{animation:none}.pub .qk .qk-btn{transition:none}}
+@media(max-width:860px){
+.qk-wrap{max-width:520px;padding-top:0}
+.qk{grid-template-columns:minmax(0,1fr);border-radius:24px}
+.qk-badge{top:12px;inset-inline-start:12px;gap:6px;font-size:12px;padding:6px 14px}
+.qk-art{order:-1;position:relative}
+.qk-art::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,#FCFAF9)}
+.qk-art img{-webkit-mask-image:none;mask-image:none}
+.qk-body{position:relative;gap:14px;margin-top:-4px;padding:0 16px 18px;text-align:center}
+.pub .qk h3{font-size:24px}
+.pub .qk .qk-lead{font-size:13px;line-height:1.9;padding-bottom:12px}
+.qk-fields{gap:10px;text-align:start}.qk-fields label{gap:6px}.qk-fields label>span{gap:6px;font-size:13px;white-space:nowrap}.qk-fields svg{width:16px;height:16px}
+.pub .qk .qk-fields input{height:54px;padding:0 12px;border-radius:14px;font-size:18px}
+.qk-fields input::placeholder{font-size:14px}
+.pub .qk .qk-btn{min-height:56px;font-size:17px}
+.qk-result b{font-size:30px}}
+@media(max-width:350px){.qk-fields{grid-template-columns:minmax(0,1fr)}}
+.q-carried{margin:0;background:#FFF2BD;border-radius:12px;padding:10px 14px;font-weight:700}
+/* استعلام دقیق */
+.q-detail{max-width:1120px;margin:18px auto 0;background:#fff;border-radius:24px;padding:22px;text-align:start;color:#25282B}
+.q-detail h4{margin:0 0 6px;font-size:20px;font-weight:900}.q-detail p{margin:0 0 12px;color:#5F666C}
+.q-tablewrap{overflow-x:auto}.q-detail table{width:100%;border-collapse:collapse;min-width:560px}
+.q-detail th,.q-detail td{padding:10px;border-bottom:1px solid #E2DFD6;text-align:start}
+.q-detail tfoot th{background:#FFF2BD;font-weight:900}
+.pub .q .q-nav button.q-btn{padding-inline:26px}

@@ -350,3 +350,9 @@
   .pub .p-up-navlink { padding: 0 12px; font-size: 13px; }
   .pub .p-up-call { display: none; }
 }
+
+.pub .p-up-facts{margin:0;display:grid;gap:8px}
+.pub .p-up-facts div{display:flex;gap:12px;justify-content:space-between}
+.pub .p-up-facts dd{margin:0;text-align:end}
+@media (max-width:1500px){.pub .p-up-nav .p-up-navlink svg{display:none}.pub .p-up-nav .p-up-navlink{padding-inline:9px}}
+.pub .p-up-nav{overflow-x:auto;scrollbar-width:thin}

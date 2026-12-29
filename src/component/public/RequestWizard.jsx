@@ -93,6 +93,10 @@ export default function RequestWizard({ compact = false }) {
   };
 
   const doSubmit = (user) => {
+    if (f.type === "install" && user?.roles?.includes("customer")) {
+      navigate(`/my/request?type=install`);
+      return;
+    }
     try {
       const dev = device?.label || "";
       const row = submitInquiry("service", {

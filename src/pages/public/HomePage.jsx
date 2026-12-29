@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Calculator, ShieldCheck, Wrench, Award, BadgeCheck, Users, ThumbsUp, Quote, Check } from "lucide-react";
 import RequestWizard from "../../component/public/RequestWizard";
-import QuoteCalculator from "../../component/public/QuoteCalculator";
+import QuickQuote from "../../component/public/QuickQuote";
 import Icon from "../../component/public/Icon";
 import { serviceLink } from "../../component/public/ServiceList";
 import useReveal from "../../hooks/useReveal";
@@ -36,6 +36,11 @@ export default function HomePage() {
           <div className="p-h-card"><RequestWizard compact /></div>
         </div>
       </section>
+          {/* ───── استعلام قیمت آنلاین ───── */}
+      <section id="calculator" className="p-sec p-sec-white">
+        <div className="p-wrap m-reveal"><QuickQuote /></div>
+      </section>
+
 
       {/* ───── چرا ماردین؟ ───── */}
       <section className="p-sec p-why">
@@ -105,11 +110,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ───── استعلام قیمت آنلاین ───── */}
-      <section id="calculator" className="p-sec p-sec-white">
-        <div className="p-wrap m-reveal"><QuoteCalculator compact /></div>
-      </section>
-
+  
       {/* ───── نظر مشتریان ───── */}
       <section className="p-sec">
         <div className="p-wrap">
